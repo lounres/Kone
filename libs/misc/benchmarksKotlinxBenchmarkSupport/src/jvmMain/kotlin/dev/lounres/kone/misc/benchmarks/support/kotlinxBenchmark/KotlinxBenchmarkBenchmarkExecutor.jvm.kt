@@ -165,12 +165,7 @@ private data object KotlinxBenchmarkBenchmarkExecutor : KoneBenchmarkExecutor<Ko
             jmhOptions.mode(it)
         }
         
-        configuration.include.forEach {
-            jmhOptions.include(it)
-        }
-        configuration.exclude.forEach {
-            jmhOptions.exclude(it)
-        }
+        jmhOptions.include(benchmark.benchmarkFqName)
         
         configuration.params.forEach { (key, value) ->
             jmhOptions.param(key, *value.toTypedArray())

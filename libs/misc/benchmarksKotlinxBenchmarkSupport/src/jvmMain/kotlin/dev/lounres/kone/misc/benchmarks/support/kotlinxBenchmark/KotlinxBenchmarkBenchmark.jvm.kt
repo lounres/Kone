@@ -6,4 +6,4 @@
 package dev.lounres.kone.misc.benchmarks.support.kotlinxBenchmark
 
 
-public actual object KotlinxBenchmarkBenchmark
+public actual class KotlinxBenchmarkBenchmark(public val benchmarkFqName: String)
