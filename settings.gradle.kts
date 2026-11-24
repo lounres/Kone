@@ -88,7 +88,7 @@ stal {
             "util"("plugins util", "kotlin compiler library", "kotlin library settings", "publishing")
             "testUtil"("plugins testUtil", "kotlin compiler library", "kotlin library settings", "publishing")
             subdirs("plugins", "kotlin compiler plugin", "publishing") {
-                "runtime"("plugins runtime", "kotlin compiler plugin runtime", "kotlin multiplatform", "kotlin library settings", "publishing", "dokka")
+                "runtime"("plugins runtime", "kotlin compiler plugin runtime", "kotlin multiplatform", "kotlin library settings", "publishing", "testBalloon", "dokka")
                 "gradleWrapper"("plugins gradleWrapper", "kotlin compiler plugin gradle wrapper", "kotlin library settings", "publishing", "testBalloon")
             }
         }
