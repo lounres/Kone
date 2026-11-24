@@ -19,8 +19,8 @@ const val kotlinxBenchmarkNativePackageFQNameString = "kotlinx.benchmark.native"
 const val koneMiscBenchmarksPackageFqNameString = "dev.lounres.kone.misc.benchmarks"
 const val koneMiscBenchmarksSupportKotlinxBenchmarkPackageFqNameString = "dev.lounres.kone.misc.benchmarks.support.kotlinxBenchmark"
 const val koneMiscBenchmarksRunnersPackageFqNameString = "dev.lounres.kone.misc.benchmarks.runners"
-const val koneMiscBenchmarksRunnersSupportKotlinxBenchmarkPackageFqNameString = "dev.lounres.kone.misc.benchmarks.runners.support.kotlinxBenchmark"
-const val koneMiscBenchmarksRunnersSupportKotlinxBenchmarkInternalPackageFqNameString = "dev.lounres.kone.misc.benchmarks.runners.support.kotlinxBenchmark.internal"
+const val konePluginsBenchmarksRunnersSupportKotlinxBenchmarkPackageFqNameString = "dev.lounres.kone.plugins.benchmarksRunners.support.kotlinxBenchmark"
+const val konePluginsBenchmarksRunnersSupportKotlinxBenchmarkInternalPackageFqNameString = "dev.lounres.kone.plugins.benchmarksRunners.support.kotlinxBenchmark.internal"
 // Library
 const val kotlinxStateAnnotationShortNameString = "State"
 const val kotlinxScopeEnumShortNameString = "Scope"
@@ -68,8 +68,8 @@ val kotlinxBenchmarkNativePackageFQName = FqName(kotlinxBenchmarkNativePackageFQ
 val koneMiscBenchmarksPackageFqName = FqName(koneMiscBenchmarksPackageFqNameString)
 val koneMiscBenchmarksSupportKotlinxBenchmarkPackageFqName = FqName(koneMiscBenchmarksSupportKotlinxBenchmarkPackageFqNameString)
 val koneMiscBenchmarksRunnersPackageFqName = FqName(koneMiscBenchmarksRunnersPackageFqNameString)
-val koneMiscBenchmarksRunnersSupportKotlinxBenchmarkPackageFqName = FqName(koneMiscBenchmarksRunnersSupportKotlinxBenchmarkPackageFqNameString)
-val koneMiscBenchmarksRunnersSupportKotlinxBenchmarkInternalPackageFqName = FqName(koneMiscBenchmarksRunnersSupportKotlinxBenchmarkInternalPackageFqNameString)
+val konePluginsBenchmarksRunnersSupportKotlinxBenchmarkPackageFqName = FqName(konePluginsBenchmarksRunnersSupportKotlinxBenchmarkPackageFqNameString)
+val konePluginsBenchmarksRunnersSupportKotlinxBenchmarkInternalPackageFqName = FqName(konePluginsBenchmarksRunnersSupportKotlinxBenchmarkInternalPackageFqNameString)
 // Library
 val kotlinxStateAnnotationShortName = FqName(kotlinxStateAnnotationShortNameString)
 val kotlinxScopeEnumShortName = FqName(kotlinxScopeEnumShortNameString)
@@ -236,23 +236,38 @@ val kotlinxNativeRunBenchmarksFunctionCallableId = CallableId(
     callableName = kotlinxNativeRunBenchmarksFunctionShortName,
 )
 // Public API
-val kotlinxBenchmarkBenchmarkClassClassId = ClassId(
-    packageFqName = koneMiscBenchmarksSupportKotlinxBenchmarkPackageFqName,
-    relativeClassName = kotlinxBenchmarkBenchmarkClassShortName,
-    isLocal = false,
-)
-val kotlinxBenchmarkConfigurationClassClassId = ClassId(
-    packageFqName = koneMiscBenchmarksSupportKotlinxBenchmarkPackageFqName,
-    relativeClassName = kotlinxBenchmarkConfigurationClassShortName,
-    isLocal = false,
-)
 val koneBenchmarkExecutorClassClassId = ClassId(
     packageFqName = koneMiscBenchmarksPackageFqName,
     relativeClassName = koneBenchmarkExecutorClassShortName,
     isLocal = false,
 )
-val kotlinxBenchmarkPropertyCallableId = CallableId(
+val libsKotlinxBenchmarkBenchmarkClassClassId = ClassId(
+    packageFqName = koneMiscBenchmarksSupportKotlinxBenchmarkPackageFqName,
+    relativeClassName = kotlinxBenchmarkBenchmarkClassShortName,
+    isLocal = false,
+)
+val pluginsKotlinxBenchmarkBenchmarkClassClassId = ClassId(
+    packageFqName = konePluginsBenchmarksRunnersSupportKotlinxBenchmarkPackageFqName,
+    relativeClassName = kotlinxBenchmarkBenchmarkClassShortName,
+    isLocal = false,
+)
+val libsKotlinxBenchmarkConfigurationClassClassId = ClassId(
+    packageFqName = koneMiscBenchmarksSupportKotlinxBenchmarkPackageFqName,
+    relativeClassName = kotlinxBenchmarkConfigurationClassShortName,
+    isLocal = false,
+)
+val pluginsKotlinxBenchmarkConfigurationClassClassId = ClassId(
+    packageFqName = konePluginsBenchmarksRunnersSupportKotlinxBenchmarkPackageFqName,
+    relativeClassName = kotlinxBenchmarkConfigurationClassShortName,
+    isLocal = false,
+)
+val libsKotlinxBenchmarkPropertyCallableId = CallableId(
     packageName = koneMiscBenchmarksSupportKotlinxBenchmarkPackageFqName,
+    className = null,
+    callableName = kotlinxBenchmarkPropertyShortName,
+)
+val pluginsKotlinxBenchmarkPropertyCallableId = CallableId(
+    packageName = konePluginsBenchmarksRunnersSupportKotlinxBenchmarkPackageFqName,
     className = null,
     callableName = kotlinxBenchmarkPropertyShortName,
 )
@@ -262,12 +277,12 @@ val koneBenchmarkRunnerAnnotationClassId = ClassId(
     isLocal = false,
 )
 val benchmarkTimeUnitWrapperClassClassId = ClassId(
-    packageFqName = koneMiscBenchmarksRunnersSupportKotlinxBenchmarkInternalPackageFqName,
+    packageFqName = konePluginsBenchmarksRunnersSupportKotlinxBenchmarkInternalPackageFqName,
     relativeClassName = benchmarkTimeUnitWrapperClassShortName,
     isLocal = false,
 )
 val modeWrapperClassClassId = ClassId(
-    packageFqName = koneMiscBenchmarksRunnersSupportKotlinxBenchmarkInternalPackageFqName,
+    packageFqName = konePluginsBenchmarksRunnersSupportKotlinxBenchmarkInternalPackageFqName,
     relativeClassName = modeWrapperClassShortName,
     isLocal = false,
 )

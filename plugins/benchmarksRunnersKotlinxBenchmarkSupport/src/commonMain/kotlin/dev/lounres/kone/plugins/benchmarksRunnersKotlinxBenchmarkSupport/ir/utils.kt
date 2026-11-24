@@ -8,12 +8,12 @@ package dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.ir
 import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.benchmarkTimeUnitWrapperClassClassId
 import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.koneBenchmarkExecutorClassClassId
 import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.koneBenchmarkRunnerAnnotationClassId
-import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.kotlinxBenchmarkBenchmarkClassClassId
-import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.kotlinxBenchmarkConfigurationClassClassId
+import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.libsKotlinxBenchmarkBenchmarkClassClassId
+import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.libsKotlinxBenchmarkConfigurationClassClassId
 import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.kotlinxBenchmarkDescriptorWithBlackholeParameterClassClassId
 import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.kotlinxBenchmarkDescriptorWithNoBlackholeParameterClassClassId
 import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.kotlinxBenchmarkModeAnnotationClassId
-import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.kotlinxBenchmarkPropertyCallableId
+import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.libsKotlinxBenchmarkPropertyCallableId
 import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.kotlinxBenchmarkTimeUnitEnumClassId
 import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.kotlinxBlackholeClassClassId
 import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.kotlinxIterationTimeClassClassId
@@ -31,6 +31,9 @@ import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.kotlinx
 import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.kotlinxWasmJsRunBenchmarksFunctionCallableId
 import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.kotlinxWasmWasiRunBenchmarksFunctionCallableId
 import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.modeWrapperClassClassId
+import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.pluginsKotlinxBenchmarkBenchmarkClassClassId
+import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.pluginsKotlinxBenchmarkConfigurationClassClassId
+import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.pluginsKotlinxBenchmarkPropertyCallableId
 import org.jetbrains.kotlin.backend.common.extensions.DeclarationFinder
 import org.jetbrains.kotlin.backend.common.extensions.IrPluginContext
 import org.jetbrains.kotlin.ir.declarations.IrConstructor
@@ -193,14 +196,20 @@ class IrRuntimeReferences(private val pluginContext: IrPluginContext) {
     val kotlinxWasmJsRunBenchmarksFunctionIrSimpleFunctionSymbol by lazy { finder.referenceFunctionThatOrFail(kotlinxWasmJsRunBenchmarksFunctionCallableId) }
     val kotlinxWasmWasiRunBenchmarksFunctionIrSimpleFunctionSymbol by lazy { finder.referenceFunctionThatOrFail(kotlinxWasmWasiRunBenchmarksFunctionCallableId) }
     val kotlinxNativeRunBenchmarksFunctionIrSimpleFunctionSymbol by lazy { finder.referenceFunctionThatOrFail(kotlinxNativeRunBenchmarksFunctionCallableId) }
-    val kotlinxBenchmarkBenchmarkClassIrClassSymbol by lazy { finder.referenceClassOrFail(kotlinxBenchmarkBenchmarkClassClassId) }
-    val kotlinxBenchmarkBenchmarkConstructorIrConstructorSymbol by lazy { kotlinxBenchmarkBenchmarkClassIrClassSymbol.constructors.single() }
-    val kotlinxBenchmarkConfigurationClassIrClassSymbol by lazy { finder.referenceClassOrFail(kotlinxBenchmarkConfigurationClassClassId) }
-    val kotlinxBenchmarkConfigurationConstructorIrConstructorSymbol by lazy { kotlinxBenchmarkConfigurationClassIrClassSymbol.constructors.single() }
     val koneBenchmarkExecutorClassIrClassSymbol by lazy { finder.referenceClassOrFail(koneBenchmarkExecutorClassClassId) }
     val koneBenchmarkExecutorExecuteFunctionIrSimpleFunctionSymbol by lazy { koneBenchmarkExecutorClassIrClassSymbol.referenceFunctionThatOrFail("execute") }
-    val kotlinxBenchmarkPropertyIrPropertySymbol by lazy { finder.referencePropertyThatOrFail(kotlinxBenchmarkPropertyCallableId) }
-    val kotlinxBenchmarkPropertyGetterIrSimpleFunctionSymbol by lazy { kotlinxBenchmarkPropertyIrPropertySymbol.owner.getter!!.symbol }
+    val libsKotlinxBenchmarkBenchmarkClassIrClassSymbol by lazy { finder.referenceClassOrFail(libsKotlinxBenchmarkBenchmarkClassClassId) }
+    val libsKotlinxBenchmarkBenchmarkConstructorIrConstructorSymbol by lazy { libsKotlinxBenchmarkBenchmarkClassIrClassSymbol.constructors.single() }
+    val pluginsKotlinxBenchmarkBenchmarkClassIrClassSymbol by lazy { finder.referenceClassOrFail(pluginsKotlinxBenchmarkBenchmarkClassClassId) }
+    val pluginsKotlinxBenchmarkBenchmarkConstructorIrConstructorSymbol by lazy { pluginsKotlinxBenchmarkBenchmarkClassIrClassSymbol.constructors.single() }
+    val libsKotlinxBenchmarkConfigurationClassIrClassSymbol by lazy { finder.referenceClassOrFail(libsKotlinxBenchmarkConfigurationClassClassId) }
+    val libsKotlinxBenchmarkConfigurationConstructorIrConstructorSymbol by lazy { libsKotlinxBenchmarkConfigurationClassIrClassSymbol.constructors.single() }
+    val pluginsKotlinxBenchmarkConfigurationClassIrClassSymbol by lazy { finder.referenceClassOrFail(pluginsKotlinxBenchmarkConfigurationClassClassId) }
+    val pluginsKotlinxBenchmarkConfigurationConstructorIrConstructorSymbol by lazy { pluginsKotlinxBenchmarkConfigurationClassIrClassSymbol.constructors.single() }
+    val libsKotlinxBenchmarkPropertyIrPropertySymbol by lazy { finder.referencePropertyThatOrFail(libsKotlinxBenchmarkPropertyCallableId) }
+    val libsKotlinxBenchmarkPropertyGetterIrSimpleFunctionSymbol by lazy { libsKotlinxBenchmarkPropertyIrPropertySymbol.owner.getter!!.symbol }
+    val pluginsKotlinxBenchmarkPropertyIrPropertySymbol by lazy { finder.referencePropertyThatOrFail(pluginsKotlinxBenchmarkPropertyCallableId) }
+    val pluginsKotlinxBenchmarkPropertyGetterIrSimpleFunctionSymbol by lazy { pluginsKotlinxBenchmarkPropertyIrPropertySymbol.owner.getter!!.symbol }
     val koneBenchmarkRunnerAnnotationIrClassSymbol by lazy { finder.referenceClassOrFail(koneBenchmarkRunnerAnnotationClassId) }
     val benchmarkTimeUnitWrapperClassIrClassSymbol by lazy { finder.referenceClassOrFail(benchmarkTimeUnitWrapperClassClassId) }
     val benchmarkTimeUnitWrapperValuePropertyIrPropertySymbol by lazy { benchmarkTimeUnitWrapperClassIrClassSymbol.referencePropertyThatOrFail("value") }

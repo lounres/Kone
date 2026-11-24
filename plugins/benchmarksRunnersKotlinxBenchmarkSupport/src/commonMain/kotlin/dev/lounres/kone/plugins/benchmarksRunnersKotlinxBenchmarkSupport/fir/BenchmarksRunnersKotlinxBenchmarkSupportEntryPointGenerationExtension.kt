@@ -5,8 +5,10 @@
 
 package dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.fir
 
+import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.benchmarkTimeUnitWrapperClassClassId
 import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.koneBenchmarkRunnerAnnotationClassId
 import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.kotlinxBenchmarkSupportEntryPointCallableId
+import dev.lounres.kone.plugins.benchmarksRunnersKotlinxBenchmarkSupport.modeWrapperClassClassId
 import org.jetbrains.kotlin.GeneratedDeclarationKey
 import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.descriptors.Visibilities
@@ -186,11 +188,7 @@ class BenchmarksRunnersKotlinxBenchmarkSupportEntryPointGenerationExtension(sess
                         if (
                             !it.valueParameterSymbols[10].resolvedReturnType.equalTypes(
                                 otherType = session.symbolProvider.getClassLikeSymbolByClassId(
-                                    ClassId(
-                                        packageFqName = FqName("dev.lounres.kone.misc.benchmarks.runners.support.kotlinxBenchmark.internal"),
-                                        relativeClassName = FqName("BenchmarkTimeUnitWrapper"),
-                                        isLocal = false,
-                                    ),
+                                    benchmarkTimeUnitWrapperClassClassId
                                 )!!.constructType(
                                     typeArguments = arrayOf(),
                                     isMarkedNullable = true,
@@ -221,11 +219,7 @@ class BenchmarksRunnersKotlinxBenchmarkSupportEntryPointGenerationExtension(sess
                         if (
                             !it.valueParameterSymbols[12].resolvedReturnType.equalTypes(
                                 otherType = session.symbolProvider.getClassLikeSymbolByClassId(
-                                    ClassId(
-                                        packageFqName = FqName("dev.lounres.kone.misc.benchmarks.runners.support.kotlinxBenchmark.internal"),
-                                        relativeClassName = FqName("BenchmarkTimeUnitWrapper"),
-                                        isLocal = false,
-                                    ),
+                                    benchmarkTimeUnitWrapperClassClassId
                                 )!!.constructType(
                                     typeArguments = arrayOf(),
                                     isMarkedNullable = true,
@@ -247,11 +241,7 @@ class BenchmarksRunnersKotlinxBenchmarkSupportEntryPointGenerationExtension(sess
                         if (
                             !it.valueParameterSymbols[14].resolvedReturnType.equalTypes(
                                 otherType = session.symbolProvider.getClassLikeSymbolByClassId(
-                                    ClassId(
-                                        packageFqName = FqName("dev.lounres.kone.misc.benchmarks.runners.support.kotlinxBenchmark.internal"),
-                                        relativeClassName = FqName("ModeWrapper"),
-                                        isLocal = false,
-                                    ),
+                                    modeWrapperClassClassId
                                 )!!.constructType(
                                     typeArguments = arrayOf(),
                                     isMarkedNullable = true,
@@ -468,11 +458,7 @@ class BenchmarksRunnersKotlinxBenchmarkSupportEntryPointGenerationExtension(sess
                     origin = Key.origin
                     returnTypeRef = buildResolvedTypeRef {
                         coneType = session.symbolProvider.getClassLikeSymbolByClassId(
-                            ClassId(
-                                packageFqName = FqName("dev.lounres.kone.misc.benchmarks.runners.support.kotlinxBenchmark.internal"),
-                                relativeClassName = FqName("BenchmarkTimeUnitWrapper"),
-                                isLocal = false,
-                            ),
+                            benchmarkTimeUnitWrapperClassClassId
                         )!!.constructType(
                             typeArguments = arrayOf(),
                             isMarkedNullable = true,
@@ -509,11 +495,7 @@ class BenchmarksRunnersKotlinxBenchmarkSupportEntryPointGenerationExtension(sess
                     origin = Key.origin
                     returnTypeRef = buildResolvedTypeRef {
                         coneType = session.symbolProvider.getClassLikeSymbolByClassId(
-                            ClassId(
-                                packageFqName = FqName("dev.lounres.kone.misc.benchmarks.runners.support.kotlinxBenchmark.internal"),
-                                relativeClassName = FqName("BenchmarkTimeUnitWrapper"),
-                                isLocal = false,
-                            ),
+                            benchmarkTimeUnitWrapperClassClassId
                         )!!.constructType(
                             typeArguments = arrayOf(),
                             isMarkedNullable = true,
@@ -541,11 +523,7 @@ class BenchmarksRunnersKotlinxBenchmarkSupportEntryPointGenerationExtension(sess
                     origin = Key.origin
                     returnTypeRef = buildResolvedTypeRef {
                         coneType = session.symbolProvider.getClassLikeSymbolByClassId(
-                            ClassId(
-                                packageFqName = FqName("dev.lounres.kone.misc.benchmarks.runners.support.kotlinxBenchmark.internal"),
-                                relativeClassName = FqName("ModeWrapper"),
-                                isLocal = false,
-                            ),
+                            modeWrapperClassClassId
                         )!!.constructType(
                             typeArguments = arrayOf(),
                             isMarkedNullable = true,

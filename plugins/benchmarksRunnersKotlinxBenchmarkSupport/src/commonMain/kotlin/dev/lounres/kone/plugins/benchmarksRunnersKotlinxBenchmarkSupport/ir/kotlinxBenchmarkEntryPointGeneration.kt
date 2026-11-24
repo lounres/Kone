@@ -560,10 +560,10 @@ fun IrBlockBodyBuilder.jvmRunBenchmarkExecutor(
     benchmarkClasses: List<KotlinxBenchmarkClass>,
 ): IrCall = irCall(irRuntimeReferences.koneBenchmarkExecutorExecuteFunctionIrSimpleFunctionSymbol).apply {
     type = pluginContext.irBuiltIns.unitType
-    arguments[0] = irCall(irRuntimeReferences.kotlinxBenchmarkPropertyGetterIrSimpleFunctionSymbol).apply {
+    arguments[0] = irCall(irRuntimeReferences.pluginsKotlinxBenchmarkPropertyGetterIrSimpleFunctionSymbol).apply {
         arguments[0] = irGetObject(irRuntimeReferences.koneBenchmarkExecutorClassIrClassSymbol.owner.companionObject()!!.symbol)
     }
-    arguments[1] = irCall(irRuntimeReferences.kotlinxBenchmarkConfigurationConstructorIrConstructorSymbol).apply {
+    arguments[1] = irCall(irRuntimeReferences.pluginsKotlinxBenchmarkConfigurationConstructorIrConstructorSymbol).apply {
         arguments[0] = irGet(valueParameters[0])
         arguments[1] = irGet(valueParameters[1])
         arguments[2] = irGet(valueParameters[2])
@@ -621,7 +621,7 @@ fun IrBlockBodyBuilder.jvmRunBenchmarkExecutor(
         arguments[15] = irGet(valueParameters[15])
         arguments[16] = irGet(valueParameters[16])
     }
-    arguments[2] = irGetObject(irRuntimeReferences.kotlinxBenchmarkBenchmarkClassIrClassSymbol)
+    arguments[2] = irGetObject(irRuntimeReferences.pluginsKotlinxBenchmarkBenchmarkClassIrClassSymbol)
 }
 
 fun IrBlockBodyBuilder.jsRunBenchmarkExecutor(
@@ -631,10 +631,10 @@ fun IrBlockBodyBuilder.jsRunBenchmarkExecutor(
     benchmarkClasses: List<KotlinxBenchmarkClass>,
 ): IrCall = irCall(irRuntimeReferences.koneBenchmarkExecutorExecuteFunctionIrSimpleFunctionSymbol).apply {
     type = pluginContext.irBuiltIns.unitType
-    arguments[0] = irCall(irRuntimeReferences.kotlinxBenchmarkPropertyGetterIrSimpleFunctionSymbol).apply {
+    arguments[0] = irCall(irRuntimeReferences.pluginsKotlinxBenchmarkPropertyGetterIrSimpleFunctionSymbol).apply {
         arguments[0] = irGetObject(irRuntimeReferences.koneBenchmarkExecutorClassIrClassSymbol.owner.companionObject()!!.symbol)
     }
-    arguments[1] = irCall(irRuntimeReferences.kotlinxBenchmarkConfigurationConstructorIrConstructorSymbol).apply {
+    arguments[1] = irCall(irRuntimeReferences.pluginsKotlinxBenchmarkConfigurationConstructorIrConstructorSymbol).apply {
         arguments[0] = irGet(valueParameters[0])
         arguments[1] = irGet(valueParameters[1])
         arguments[2] = irGet(valueParameters[2])
@@ -692,7 +692,7 @@ fun IrBlockBodyBuilder.jsRunBenchmarkExecutor(
         arguments[15] = irGet(valueParameters[15])
         arguments[16] = irGet(valueParameters[16])
     }
-    arguments[2] = irCall(irRuntimeReferences.kotlinxBenchmarkBenchmarkConstructorIrConstructorSymbol).apply {
+    arguments[2] = irCall(irRuntimeReferences.pluginsKotlinxBenchmarkBenchmarkConstructorIrConstructorSymbol).apply {
         arguments[0] = irCall(irRuntimeReferences.listOfIrSimpleFunction).apply {
             type = irRuntimeReferences.listIrClassSymbol.createType(
                 hasQuestionMark = false,
@@ -749,10 +749,10 @@ fun IrBlockBodyBuilder.wasmJsRunBenchmarkExecutor(
     benchmarkClasses: List<KotlinxBenchmarkClass>,
 ): IrCall = irCall(irRuntimeReferences.koneBenchmarkExecutorExecuteFunctionIrSimpleFunctionSymbol).apply {
     type = pluginContext.irBuiltIns.unitType
-    arguments[0] = irCall(irRuntimeReferences.kotlinxBenchmarkPropertyGetterIrSimpleFunctionSymbol).apply {
+    arguments[0] = irCall(irRuntimeReferences.pluginsKotlinxBenchmarkPropertyGetterIrSimpleFunctionSymbol).apply {
         arguments[0] = irGetObject(irRuntimeReferences.koneBenchmarkExecutorClassIrClassSymbol.owner.companionObject()!!.symbol)
     }
-    arguments[1] = irCall(irRuntimeReferences.kotlinxBenchmarkConfigurationConstructorIrConstructorSymbol).apply {
+    arguments[1] = irCall(irRuntimeReferences.pluginsKotlinxBenchmarkConfigurationConstructorIrConstructorSymbol).apply {
         arguments[0] = irGet(valueParameters[0])
         arguments[1] = irGet(valueParameters[1])
         arguments[2] = irGet(valueParameters[2])
@@ -810,7 +810,7 @@ fun IrBlockBodyBuilder.wasmJsRunBenchmarkExecutor(
         arguments[15] = irGet(valueParameters[15])
         arguments[16] = irGet(valueParameters[16])
     }
-    arguments[2] = irCall(irRuntimeReferences.kotlinxBenchmarkBenchmarkConstructorIrConstructorSymbol).apply {
+    arguments[2] = irCall(irRuntimeReferences.pluginsKotlinxBenchmarkBenchmarkConstructorIrConstructorSymbol).apply {
         arguments[0] = irCall(irRuntimeReferences.listOfIrSimpleFunction).apply {
             type = irRuntimeReferences.listIrClassSymbol.createType(
                 hasQuestionMark = false,
@@ -867,10 +867,10 @@ fun IrBlockBodyBuilder.wasmWasiRunBenchmarkExecutor(
     benchmarkClasses: List<KotlinxBenchmarkClass>,
 ): IrCall = irCall(irRuntimeReferences.koneBenchmarkExecutorExecuteFunctionIrSimpleFunctionSymbol).apply {
     type = pluginContext.irBuiltIns.unitType
-    arguments[0] = irCall(irRuntimeReferences.kotlinxBenchmarkPropertyGetterIrSimpleFunctionSymbol).apply {
+    arguments[0] = irCall(irRuntimeReferences.pluginsKotlinxBenchmarkPropertyGetterIrSimpleFunctionSymbol).apply {
         arguments[0] = irGetObject(irRuntimeReferences.koneBenchmarkExecutorClassIrClassSymbol.owner.companionObject()!!.symbol)
     }
-    arguments[1] = irCall(irRuntimeReferences.kotlinxBenchmarkConfigurationConstructorIrConstructorSymbol).apply {
+    arguments[1] = irCall(irRuntimeReferences.pluginsKotlinxBenchmarkConfigurationConstructorIrConstructorSymbol).apply {
         arguments[0] = irGet(valueParameters[0])
         arguments[1] = irGet(valueParameters[1])
         arguments[2] = irGet(valueParameters[2])
@@ -928,7 +928,7 @@ fun IrBlockBodyBuilder.wasmWasiRunBenchmarkExecutor(
         arguments[15] = irGet(valueParameters[15])
         arguments[16] = irGet(valueParameters[16])
     }
-    arguments[2] = irCall(irRuntimeReferences.kotlinxBenchmarkBenchmarkConstructorIrConstructorSymbol).apply {
+    arguments[2] = irCall(irRuntimeReferences.pluginsKotlinxBenchmarkBenchmarkConstructorIrConstructorSymbol).apply {
         arguments[0] = irCall(irRuntimeReferences.listOfIrSimpleFunction).apply {
             type = irRuntimeReferences.listIrClassSymbol.createType(
                 hasQuestionMark = false,
@@ -985,10 +985,10 @@ fun IrBlockBodyBuilder.nativeRunBenchmarkExecutor(
     benchmarkClasses: List<KotlinxBenchmarkClass>,
 ): IrCall = irCall(irRuntimeReferences.koneBenchmarkExecutorExecuteFunctionIrSimpleFunctionSymbol).apply {
     type = pluginContext.irBuiltIns.unitType
-    arguments[0] = irCall(irRuntimeReferences.kotlinxBenchmarkPropertyGetterIrSimpleFunctionSymbol).apply {
+    arguments[0] = irCall(irRuntimeReferences.pluginsKotlinxBenchmarkPropertyGetterIrSimpleFunctionSymbol).apply {
         arguments[0] = irGetObject(irRuntimeReferences.koneBenchmarkExecutorClassIrClassSymbol.owner.companionObject()!!.symbol)
     }
-    arguments[1] = irCall(irRuntimeReferences.kotlinxBenchmarkConfigurationConstructorIrConstructorSymbol).apply {
+    arguments[1] = irCall(irRuntimeReferences.pluginsKotlinxBenchmarkConfigurationConstructorIrConstructorSymbol).apply {
         // name: String
         arguments[0] = irGet(valueParameters[0])
         // reportFile: String
@@ -1063,7 +1063,7 @@ fun IrBlockBodyBuilder.nativeRunBenchmarkExecutor(
         // configurationName: String
         arguments[16] = irGet(valueParameters[16])
     }
-    arguments[2] = irCall(irRuntimeReferences.kotlinxBenchmarkBenchmarkConstructorIrConstructorSymbol).apply {
+    arguments[2] = irCall(irRuntimeReferences.pluginsKotlinxBenchmarkBenchmarkConstructorIrConstructorSymbol).apply {
         arguments[0] = irCall(irRuntimeReferences.listOfIrSimpleFunction).apply {
             type = irRuntimeReferences.listIrClassSymbol.createType(
                 hasQuestionMark = false,
