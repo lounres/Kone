@@ -1,0 +1,124 @@
+FILE: test.kt
+    package foo.bar
+
+    @R|dev/lounres/kone/misc/benchmarks/declarative/KoneBenchmarkDeclaration|() public final fun <Injection1, Benchmark> R|dev/lounres/kone/misc/benchmarks/declarative/KoneBenchmarkDeclarationContext<Injection1, Benchmark>|.myLovelyBenchmark(times: R|kotlin/UInt|): R|Benchmark| {
+        local final class KoneGeneratedBenchmarkDescriptionImplementation<Outer(Injection1), Outer(Benchmark)> : R|dev/lounres/kone/misc/benchmarks/declarative/KoneGeneratedBenchmarkDescription<Injection1>| {
+            public constructor(): R|<local>/KoneGeneratedBenchmarkDescriptionImplementation<Injection1, Benchmark>| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final var injection0: R|dev/lounres/kone/misc/benchmarks/declarative/internal/InjectedValue<kotlin/UInt>?| = Null(null)
+                public get(): R|dev/lounres/kone/misc/benchmarks/declarative/internal/InjectedValue<kotlin/UInt>?|
+                public set(value: R|dev/lounres/kone/misc/benchmarks/declarative/internal/InjectedValue<kotlin/UInt>?|): R|kotlin/Unit|
+
+            public open override fun afterBenchmark(): R|kotlin/Unit| {
+                this@R|<local>/KoneGeneratedBenchmarkDescriptionImplementation|.R|<local>/injection0| = Null(null)
+            }
+
+            public open override fun beforeBenchmark(): R|kotlin/Unit| {
+                this@R|<local>/KoneGeneratedBenchmarkDescriptionImplementation|.R|<local>/injection0| = R|dev/lounres/kone/misc/benchmarks/declarative/internal/InjectedValue.InjectedValue|<R|kotlin/UInt|>(this@R|<local>/KoneGeneratedBenchmarkDescriptionImplementation|.R|kotlin/run|<R|<local>/KoneGeneratedBenchmarkDescriptionImplementation<Injection1, Benchmark>|, R|kotlin/UInt|>(<L> = run@fun R|<local>/KoneGeneratedBenchmarkDescriptionImplementation<Injection1, Benchmark>|.<anonymous>(): R|kotlin/UInt| <inline=Inline, kind=EXACTLY_ONCE>  {
+                    ^ R|<local>/times|
+                }
+                ), Null(null))
+            }
+
+            public open override fun runBenchmark(injection: R|Injection1|): R|kotlin/Unit| {
+                 {
+                    lval <iterator>: R|kotlin/collections/Iterator<kotlin/UInt>| = UInt(0).R|kotlin/UInt.rangeUntil|(this@R|<local>/KoneGeneratedBenchmarkDescriptionImplementation|.R|<local>/injection0|!!.R|SubstitutionOverride<dev/lounres/kone/misc/benchmarks/declarative/internal/InjectedValue.value: R|kotlin/UInt|>|).R|kotlin/ranges/UIntProgression.iterator|()
+                    while(R|<local>/<iterator>|.R|SubstitutionOverride<kotlin/collections/Iterator.hasNext: R|kotlin/Boolean|>|()) {
+                        lval <unused var>: R|kotlin/UInt| = R|<local>/<iterator>|.R|SubstitutionOverride<kotlin/collections/Iterator.next: R|kotlin/UInt|>|()
+                         {
+                            R|kotlin/io/println|(R|kotlin/math/tanh|(Double(57.179)))
+                            R|kotlin/io/println|(R|<local>/injection|)
+                        }
+
+                    }
+
+                }
+
+                ^runBenchmark Q|kotlin/Unit|
+            }
+
+        }
+
+        ^myLovelyBenchmark this@R|foo/bar/myLovelyBenchmark|.R|SubstitutionOverride<dev/lounres/kone/misc/benchmarks/declarative/KoneBenchmarkDeclarationContext.assembleBenchmark: R|Benchmark|>|(R|SubstitutionOverride<<local>/KoneGeneratedBenchmarkDescriptionImplementation.KoneGeneratedBenchmarkDescriptionImplementation>|())
+    }
+    @R|dev/lounres/kone/misc/benchmarks/declarative/KoneBenchmarkExecutionDeclaration|() public final fun <Configuration, Injection2, Result> R|dev/lounres/kone/misc/benchmarks/declarative/KoneBenchmarkExecutionDeclarationContext<Configuration, Injection2, Result>|.myLovelyBenchmarkExecution(configuration: R|Configuration|, times: R|kotlin/UInt|): R|Result| {
+        local final class KoneGeneratedBenchmarkDescriptionImplementation<Outer(Configuration), Outer(Injection2), Outer(Result)> : R|dev/lounres/kone/misc/benchmarks/declarative/KoneGeneratedBenchmarkDescription<Injection2>| {
+            public constructor(): R|<local>/KoneGeneratedBenchmarkDescriptionImplementation<Configuration, Injection2, Result>| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final var injection0: R|dev/lounres/kone/misc/benchmarks/declarative/internal/InjectedValue<kotlin/UInt>?| = Null(null)
+                public get(): R|dev/lounres/kone/misc/benchmarks/declarative/internal/InjectedValue<kotlin/UInt>?|
+                public set(value: R|dev/lounres/kone/misc/benchmarks/declarative/internal/InjectedValue<kotlin/UInt>?|): R|kotlin/Unit|
+
+            public open override fun afterBenchmark(): R|kotlin/Unit| {
+                this@R|<local>/KoneGeneratedBenchmarkDescriptionImplementation|.R|<local>/injection0| = Null(null)
+            }
+
+            public open override fun beforeBenchmark(): R|kotlin/Unit| {
+                this@R|<local>/KoneGeneratedBenchmarkDescriptionImplementation|.R|<local>/injection0| = R|dev/lounres/kone/misc/benchmarks/declarative/internal/InjectedValue.InjectedValue|<R|kotlin/UInt|>(this@R|<local>/KoneGeneratedBenchmarkDescriptionImplementation|.R|kotlin/run|<R|<local>/KoneGeneratedBenchmarkDescriptionImplementation<Configuration, Injection2, Result>|, R|kotlin/UInt|>(<L> = run@fun R|<local>/KoneGeneratedBenchmarkDescriptionImplementation<Configuration, Injection2, Result>|.<anonymous>(): R|kotlin/UInt| <inline=Inline, kind=EXACTLY_ONCE>  {
+                    ^ R|<local>/times|
+                }
+                ), Null(null))
+            }
+
+            public open override fun runBenchmark(injection: R|Injection2|): R|kotlin/Unit| {
+                 {
+                    lval <iterator>: R|kotlin/collections/Iterator<kotlin/UInt>| = UInt(0).R|kotlin/UInt.rangeUntil|(this@R|<local>/KoneGeneratedBenchmarkDescriptionImplementation|.R|<local>/injection0|!!.R|SubstitutionOverride<dev/lounres/kone/misc/benchmarks/declarative/internal/InjectedValue.value: R|kotlin/UInt|>|).R|kotlin/ranges/UIntProgression.iterator|()
+                    while(R|<local>/<iterator>|.R|SubstitutionOverride<kotlin/collections/Iterator.hasNext: R|kotlin/Boolean|>|()) {
+                        lval <unused var>: R|kotlin/UInt| = R|<local>/<iterator>|.R|SubstitutionOverride<kotlin/collections/Iterator.next: R|kotlin/UInt|>|()
+                         {
+                            R|kotlin/io/println|(R|kotlin/math/tanh|(Double(57.179)))
+                            R|kotlin/io/println|(R|<local>/injection|)
+                        }
+
+                    }
+
+                }
+
+                ^runBenchmark Q|kotlin/Unit|
+            }
+
+        }
+
+        ^myLovelyBenchmarkExecution this@R|foo/bar/myLovelyBenchmarkExecution|.R|SubstitutionOverride<dev/lounres/kone/misc/benchmarks/declarative/KoneBenchmarkExecutionDeclarationContext.runBenchmark: R|Result|>|(R|<local>/configuration|, R|SubstitutionOverride<<local>/KoneGeneratedBenchmarkDescriptionImplementation.KoneGeneratedBenchmarkDescriptionImplementation>|())
+    }
+    public final fun box(): R|kotlin/String| {
+        lval benchmarkDeclarationContext: R|foo/bar/<anonymous>| = object : R|dev/lounres/kone/misc/benchmarks/declarative/KoneBenchmarkDeclarationContext<kotlin/Nothing?, kotlin/String>| {
+            private constructor(): R|foo/bar/<anonymous>| {
+                super<R|kotlin/Any|>()
+            }
+
+            public open override fun assembleBenchmark(description: R|dev/lounres/kone/misc/benchmarks/declarative/KoneGeneratedBenchmarkDescription<kotlin/Nothing?>|): R|kotlin/String| {
+                ^assembleBenchmark String(TEST 1)
+            }
+
+        }
+
+        when () {
+            !=(R|<local>/benchmarkDeclarationContext|.R|foo/bar/myLovelyBenchmark|<R|kotlin/Nothing?|, R|kotlin/String|>(UInt(57)), String(TEST 1)) ->  {
+                ^box String(INCORRECT)
+            }
+        }
+
+        lval benchmarkExecutionDeclarationContext: R|foo/bar/<anonymous>| = object : R|dev/lounres/kone/misc/benchmarks/declarative/KoneBenchmarkExecutionDeclarationContext<kotlin/Nothing?, kotlin/Nothing?, kotlin/String>| {
+            private constructor(): R|foo/bar/<anonymous>| {
+                super<R|kotlin/Any|>()
+            }
+
+            public open override fun runBenchmark(configuration: R|kotlin/Nothing?|, description: R|dev/lounres/kone/misc/benchmarks/declarative/KoneGeneratedBenchmarkDescription<kotlin/Nothing?>|): R|kotlin/String| {
+                ^runBenchmark String(TEST 2)
+            }
+
+        }
+
+        when () {
+            !=(R|<local>/benchmarkExecutionDeclarationContext|.R|foo/bar/myLovelyBenchmarkExecution|<R|kotlin/Nothing?|, R|kotlin/Nothing?|, R|kotlin/String|>(Null(null), UInt(57)), String(TEST 2)) ->  {
+                ^box String(INCORRECT)
+            }
+        }
+
+        ^box String(OK)
+    }

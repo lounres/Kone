@@ -1,0 +1,14 @@
+FILE: test.kt
+    public abstract interface Foo : R|kotlin/Any| {
+    }
+    public final fun foo(foo: R|Foo|): R|kotlin/Unit| {
+    }
+    public final fun bar(): R|kotlin/Unit| {
+        R|/foo|(object : R|Foo| {
+            private constructor(): R|<anonymous>| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+        )
+    }
