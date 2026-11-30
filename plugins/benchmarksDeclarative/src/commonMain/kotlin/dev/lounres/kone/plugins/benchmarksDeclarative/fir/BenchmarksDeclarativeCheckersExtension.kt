@@ -10,11 +10,13 @@ import dev.lounres.kone.plugins.utils.KtDiagnosticFactory0Delegate
 import dev.lounres.kone.plugins.utils.KtDiagnosticFactory1Delegate
 import org.jetbrains.kotlin.diagnostics.*
 import org.jetbrains.kotlin.diagnostics.rendering.BaseDiagnosticRendererFactory
+import org.jetbrains.kotlin.fir.BuiltinTypes
 import org.jetbrains.kotlin.fir.FirElement
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.analysis.checkers.MppCheckerKind
 import org.jetbrains.kotlin.fir.analysis.checkers.context.CheckerContext
 import org.jetbrains.kotlin.fir.analysis.checkers.declaration.DeclarationCheckers
+import org.jetbrains.kotlin.fir.analysis.checkers.declaration.FirCallableDeclarationChecker
 import org.jetbrains.kotlin.fir.analysis.checkers.declaration.FirFileChecker
 import org.jetbrains.kotlin.fir.analysis.checkers.declaration.FirNamedFunctionChecker
 import org.jetbrains.kotlin.fir.analysis.checkers.expression.ExpressionCheckers
@@ -26,33 +28,40 @@ import org.jetbrains.kotlin.fir.analysis.extensions.FirAdditionalCheckersExtensi
 import org.jetbrains.kotlin.fir.declarations.*
 import org.jetbrains.kotlin.fir.expressions.*
 import org.jetbrains.kotlin.fir.references.symbol
-import org.jetbrains.kotlin.fir.resolve.defaultType
+import org.jetbrains.kotlin.fir.resolve.fullyExpandedType
+import org.jetbrains.kotlin.fir.resolve.getContainingClassSymbol
+import org.jetbrains.kotlin.fir.resolve.lookupSuperTypes
 import org.jetbrains.kotlin.fir.resolve.providers.symbolProvider
+import org.jetbrains.kotlin.fir.resolve.substitution.substitutorByMap
+import org.jetbrains.kotlin.fir.resolve.toRegularClassSymbol
 import org.jetbrains.kotlin.fir.symbols.FirBasedSymbol
+import org.jetbrains.kotlin.fir.symbols.SymbolInternals
 import org.jetbrains.kotlin.fir.symbols.impl.*
+import org.jetbrains.kotlin.fir.types.ConeClassLikeType
 import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.fir.types.coneType
-import org.jetbrains.kotlin.fir.types.constructStarProjectedType
+import org.jetbrains.kotlin.fir.types.coneTypeOrNull
 import org.jetbrains.kotlin.fir.types.isSubtypeOf
+import org.jetbrains.kotlin.fir.types.type
 import org.jetbrains.kotlin.fir.visitors.FirVisitorVoid
-import org.jetbrains.kotlin.utils.addToStdlib.UnsafeCastFunction
-import org.jetbrains.kotlin.utils.addToStdlib.safeAs
+import org.jetbrains.kotlin.name.ClassId
+import kotlin.collections.forEach
 
 
 class BenchmarksDeclarativeCheckersExtension(session: FirSession) : FirAdditionalCheckersExtension(session) {
     companion object {
         context(context: CheckerContext)
         private val FirNamedFunction.isBenchmarkDeclaration: Boolean
-            get() = /*!symbol.isLocal && !(symbol.getContainingClassSymbol()?.isLocal ?: false) &&*/ hasAnnotation(koneBenchmarkDeclarationAnnotationClassId, context.session)
+            get() = hasAnnotation(koneBenchmarkDeclarationAnnotationClassId, context.session)
         context(context: CheckerContext)
         private val FirNamedFunctionSymbol.isBenchmarkDeclaration: Boolean
-            get() = /*!isLocal && !(getContainingClassSymbol()?.isLocal ?: false) &&*/ hasAnnotation(koneBenchmarkDeclarationAnnotationClassId, context.session)
+            get() = hasAnnotation(koneBenchmarkDeclarationAnnotationClassId, context.session)
         context(context: CheckerContext)
         private val FirNamedFunction.isBenchmarkExecutionDeclaration: Boolean
-            get() = /*!symbol.isLocal && !(symbol.getContainingClassSymbol()?.isLocal ?: false) &&*/ hasAnnotation(koneBenchmarkExecutionDeclarationAnnotationClassId, context.session)
+            get() = hasAnnotation(koneBenchmarkExecutionDeclarationAnnotationClassId, context.session)
         context(context: CheckerContext)
         private val FirNamedFunctionSymbol.isBenchmarkExecutionDeclaration: Boolean
-            get() = /*!isLocal && !(getContainingClassSymbol()?.isLocal ?: false) &&*/ hasAnnotation(koneBenchmarkExecutionDeclarationAnnotationClassId, context.session)
+            get() = hasAnnotation(koneBenchmarkExecutionDeclarationAnnotationClassId, context.session)
         context(context: CheckerContext)
         private val FirCallableDeclaration.isBenchmarkInjectable: Boolean
             get() = (this is FirNamedFunction || this is FirProperty) && hasAnnotation(koneBenchmarkInjectableAnnotationClassId, context.session)
@@ -70,9 +79,232 @@ class BenchmarksDeclarativeCheckersExtension(session: FirSession) : FirAdditiona
                     setupDisposableValueFunctionCallableId.callableName,
                 ).single(),
             )
-        
         context(context: CheckerContext)
         private val setupFunctions: List<FirNamedFunctionSymbol> @JvmName("getSetupFunctionsContextual") get() = context.setupFunctions
+        context(context: CheckerContext)
+        private fun ConeKotlinType.asClassLikeTypeForClass(classId: ClassId): ConeClassLikeType? {
+            val benchmarkDeclarationContextExpanded = this.fullyExpandedType()
+            
+            // Case 1: the type *is* KoneBenchmarkDeclarationContext<A, B>
+            if (
+                benchmarkDeclarationContextExpanded is ConeClassLikeType
+                && benchmarkDeclarationContextExpanded.lookupTag.classId == classId
+            ) {
+                return benchmarkDeclarationContextExpanded
+            }
+            
+            // Case 2: it's a class/interface that inherits from it
+            val classSymbol = benchmarkDeclarationContextExpanded.toRegularClassSymbol() ?: return null
+            
+            // Map the class's own type parameters to the use-site arguments
+            val substitutor = substitutorByMap(
+                classSymbol.typeParameterSymbols
+                    .zip(benchmarkDeclarationContextExpanded.typeArguments.map { it.type ?: context.session.builtinTypes.nullableAnyType.coneType })
+                    .toMap(),
+                context.session
+            )
+            
+            @OptIn(SymbolInternals::class)
+            val superType = lookupSuperTypes(
+                classSymbol.fir,
+                lookupInterfaces = true,
+                deep = true,
+                useSiteSession = context.session,
+                substituteTypes = true
+            )
+                .firstOrNull { it.fullyExpandedType().lookupTag.classId == classId }
+                .let { it ?: return null }
+                .fullyExpandedType()
+            
+            return substitutor.substituteOrSelf(superType) as? ConeClassLikeType
+        }
+        
+        private class BenchmarkDeclarationParametersDescription(
+            val theBenchmarkFunction: FirNamedFunctionSymbol,
+            private val context: CheckerContext,
+        ) {
+            class Parameter(
+                val theParameter: FirBasedSymbol<*>,
+                val type: ConeKotlinType,
+            )
+            
+            val parameters: List<Parameter> by lazy {
+                @OptIn(SymbolInternals::class)
+                buildList {
+                    theBenchmarkFunction.dispatchReceiverType?.let {
+                        add(Parameter(theBenchmarkFunction.getContainingClassSymbol()!!, it))
+                    }
+                    theBenchmarkFunction.contextParameterSymbols.forEach {
+                        val contextType = it.fir.returnTypeRef.coneTypeOrNull
+                        if (contextType != null) add(Parameter(it, contextType))
+                    }
+                    val receiverParameterSymbol = theBenchmarkFunction.receiverParameterSymbol
+                    receiverParameterSymbol?.fir?.typeRef?.coneTypeOrNull?.let {
+                        add(Parameter(receiverParameterSymbol, it))
+                    }
+                    theBenchmarkFunction.valueParameterSymbols.forEach {
+                        val contextType = it.fir.returnTypeRef.coneTypeOrNull
+                        if (contextType != null) add(Parameter(it, contextType))
+                    }
+                }
+            }
+            
+            class ContextParameter(
+                val theParameter: FirBasedSymbol<*>,
+                val contextType: ConeClassLikeType,
+                private val builtinTypes: BuiltinTypes,
+            ) {
+                val injectionType: ConeKotlinType by lazy { contextType.typeArguments[0].type ?: builtinTypes.nullableAnyType.coneType }
+                val benchmarkType: ConeKotlinType by lazy { contextType.typeArguments[1].type ?: builtinTypes.nullableAnyType.coneType }
+            }
+            
+            val contextParameters: List<ContextParameter> by lazy {
+                parameters.mapNotNull {
+                    ContextParameter(
+                        theParameter = it.theParameter,
+                        contextType = context(context) { it.type.asClassLikeTypeForClass(koneBenchmarkDeclarationContextClassClassId) } ?: return@mapNotNull null,
+                        builtinTypes = context.session.builtinTypes
+                    )
+                }
+            }
+            
+            val contextType: ConeClassLikeType by lazy { contextParameters.single().contextType }
+            val injectionType: ConeKotlinType by lazy { contextParameters.single().injectionType }
+            val benchmarkType: ConeKotlinType by lazy { contextParameters.single().benchmarkType }
+        }
+        context(context: CheckerContext)
+        private val FirNamedFunctionSymbol.benchmarkDeclarationParametersDescription: BenchmarkDeclarationParametersDescription
+            get() = BenchmarkDeclarationParametersDescription(this, context)
+        context(context: CheckerContext)
+        private val FirNamedFunction.benchmarkDeclarationParametersDescription: BenchmarkDeclarationParametersDescription
+            get() = symbol.benchmarkDeclarationParametersDescription
+        
+        private class BenchmarkExecutionDeclarationParametersDescription(
+            val theBenchmarkFunction: FirNamedFunctionSymbol,
+            private val context: CheckerContext,
+        ) {
+            class Parameter(
+                val theParameter: FirBasedSymbol<*>,
+                val type: ConeKotlinType,
+            )
+            
+            val parameters: List<Parameter> by lazy {
+                @OptIn(SymbolInternals::class)
+                buildList {
+                    theBenchmarkFunction.dispatchReceiverType?.let {
+                        add(Parameter(theBenchmarkFunction.getContainingClassSymbol()!!, it))
+                    }
+                    theBenchmarkFunction.contextParameterSymbols.forEach {
+                        val contextType = it.fir.returnTypeRef.coneTypeOrNull
+                        if (contextType != null) add(Parameter(it, contextType))
+                    }
+                    val receiverParameterSymbol = theBenchmarkFunction.receiverParameterSymbol
+                    receiverParameterSymbol?.fir?.typeRef?.coneTypeOrNull?.let {
+                        add(Parameter(receiverParameterSymbol, it))
+                    }
+                    theBenchmarkFunction.valueParameterSymbols.forEach {
+                        val contextType = it.fir.returnTypeRef.coneTypeOrNull
+                        if (contextType != null) add(Parameter(it, contextType))
+                    }
+                }
+            }
+            
+            class ContextParameter(
+                val theParameter: FirBasedSymbol<*>,
+                val contextType: ConeClassLikeType,
+                private val builtinTypes: BuiltinTypes,
+            ) {
+                val configurationType: ConeKotlinType by lazy { contextType.typeArguments[0].type ?: builtinTypes.nullableAnyType.coneType }
+                val injectionType: ConeKotlinType by lazy { contextType.typeArguments[1].type ?: builtinTypes.nullableAnyType.coneType }
+                val resultType: ConeKotlinType by lazy { contextType.typeArguments[2].type ?: builtinTypes.nullableAnyType.coneType }
+            }
+            
+            val contextParameters: List<ContextParameter> by lazy {
+                parameters.mapNotNull {
+                    ContextParameter(
+                        theParameter = it.theParameter,
+                        contextType = context(context) { it.type.asClassLikeTypeForClass(koneBenchmarkExecutionDeclarationContextClassClassId) } ?: return@mapNotNull null,
+                        builtinTypes = context.session.builtinTypes
+                    )
+                }
+            }
+            
+            val contextType: ConeClassLikeType by lazy { contextParameters.single().contextType }
+            val configurationType: ConeKotlinType by lazy { contextParameters.single().configurationType }
+            val injectionType: ConeKotlinType by lazy { contextParameters.single().injectionType }
+            val resultType: ConeKotlinType by lazy { contextParameters.single().resultType }
+            
+            val configurationParameters: List<FirBasedSymbol<*>> by lazy {
+                parameters.mapNotNull {
+                    if (!it.type.isSubtypeOf(configurationType, context.session)) return@mapNotNull null
+                    it.theParameter
+                }
+            }
+        }
+        context(context: CheckerContext)
+        private val FirNamedFunctionSymbol.benchmarkExecutionDeclarationParametersDescription: BenchmarkExecutionDeclarationParametersDescription
+            get() = BenchmarkExecutionDeclarationParametersDescription(this, context)
+        context(context: CheckerContext)
+        private val FirNamedFunction.benchmarkExecutionDeclarationParametersDescription: BenchmarkExecutionDeclarationParametersDescription
+            get() = symbol.benchmarkExecutionDeclarationParametersDescription
+        
+        private class BenchmarkInjectableParametersDescription(
+            val theInjectableCallable: FirCallableSymbol<*>,
+            private val context: CheckerContext,
+        ) {
+            class Parameter(
+                val theParameter: FirBasedSymbol<*>,
+                val type: ConeKotlinType,
+            )
+            
+            val parameters: List<Parameter> by lazy {
+                @OptIn(SymbolInternals::class)
+                buildList {
+                    theInjectableCallable.dispatchReceiverType?.let {
+                        add(Parameter(theInjectableCallable.getContainingClassSymbol()!!, it))
+                    }
+                    theInjectableCallable.contextParameterSymbols.forEach {
+                        val contextType = it.fir.returnTypeRef.coneTypeOrNull
+                        if (contextType != null) add(Parameter(it, contextType))
+                    }
+                    val receiverParameterSymbol = theInjectableCallable.receiverParameterSymbol
+                    receiverParameterSymbol?.fir?.typeRef?.coneTypeOrNull?.let {
+                        add(Parameter(receiverParameterSymbol, it))
+                    }
+                    if (theInjectableCallable is FirNamedFunctionSymbol) theInjectableCallable.valueParameterSymbols.forEach {
+                        val contextType = it.fir.returnTypeRef.coneTypeOrNull
+                        if (contextType != null) add(Parameter(it, contextType))
+                    }
+                }
+            }
+            
+            class ContextParameter(
+                val theParameter: FirBasedSymbol<*>,
+                val contextType: ConeClassLikeType,
+                private val builtinTypes: BuiltinTypes,
+            ) {
+                val injectionType: ConeKotlinType by lazy { contextType.typeArguments[0].type ?: builtinTypes.nullableAnyType.coneType }
+            }
+            
+            val contextParameters: List<ContextParameter> by lazy {
+                parameters.mapNotNull {
+                    ContextParameter(
+                        theParameter = it.theParameter,
+                        contextType = context(context) { it.type.asClassLikeTypeForClass(koneBenchmarkInjectionContextClassClassId) } ?: return@mapNotNull null,
+                        builtinTypes = context.session.builtinTypes
+                    )
+                }
+            }
+            
+            val contextType: ConeClassLikeType by lazy { contextParameters.single().contextType }
+            val injectionType: ConeKotlinType by lazy { contextParameters.single().injectionType }
+        }
+        context(context: CheckerContext)
+        private val FirCallableSymbol<*>.benchmarkInjectableParametersDescription: BenchmarkInjectableParametersDescription
+            get() = BenchmarkInjectableParametersDescription(this, context)
+        context(context: CheckerContext)
+        private val FirCallableDeclaration.benchmarkInjectableParametersDescription: BenchmarkInjectableParametersDescription
+            get() = symbol.benchmarkInjectableParametersDescription
     }
     
     override val declarationCheckers: DeclarationCheckers get() = BenchmarksDeclarationCheckers
@@ -80,10 +312,12 @@ class BenchmarksDeclarativeCheckersExtension(session: FirSession) : FirAdditiona
     
     object BenchmarksDeclarationCheckers : DeclarationCheckers() {
         override val namedFunctionCheckers: Set<FirNamedFunctionChecker> = setOf(
-//            BenchmarkDeclarationMarkedNonGlobalFunctionChecker,
             BenchmarkDeclarationParametersChecker,
+            BenchmarkExecutionDeclarationParametersChecker,
         )
-        
+        override val callableDeclarationCheckers: Set<FirCallableDeclarationChecker> = setOf(
+            BenchmarkInjectableParametersChecker,
+        )
         override val fileCheckers: Set<FirFileChecker> = setOf(
         )
     }
@@ -91,26 +325,15 @@ class BenchmarksDeclarativeCheckersExtension(session: FirSession) : FirAdditiona
     object BenchmarksExpressionCheckers : ExpressionCheckers() {
         override val qualifiedAccessExpressionCheckers: Set<FirQualifiedAccessExpressionChecker> = setOf(
             SetupabilityInsideSetupChecker,
+            BenchmarkInjectableContextArgumentChecker,
         )
         override val functionCallCheckers: Set<FirFunctionCallChecker> = setOf(
             SetupFunctionCallArgumentIsLambdaChecker,
+            BenchmarkSetupCallPlacementChecker,
         )
         override val propertyAccessExpressionCheckers: Set<FirPropertyAccessExpressionChecker> = setOf(
-            BenchmarkDeclarationContextParameterAccessChecker,
+        
         )
-    }
-    
-    object BenchmarkDeclarationMarkedNonGlobalFunctionChecker : FirNamedFunctionChecker(MppCheckerKind.Common) {
-        context(context: CheckerContext, reporter: DiagnosticReporter)
-        override fun check(declaration: FirNamedFunction) {
-            if (!declaration.hasAnnotation(koneBenchmarkDeclarationAnnotationClassId, context.session)) return
-//            if (declaration.symbol.isLocal /*|| declaration.symbol.getContainingClassSymbol()?.isLocal ?: false*/)
-//                reporter.reportOn(
-//                    source = declaration.source,
-//                    factory = Errors.BENCHMARK_DECLARATION_CANNOT_BE_LOCAL_OR_MEMBER_LOCAL_CLASS,
-//                    context = context,
-//                )
-        }
     }
     
     object BenchmarkDeclarationParametersChecker : FirNamedFunctionChecker(MppCheckerKind.Common) {
@@ -118,34 +341,12 @@ class BenchmarksDeclarativeCheckersExtension(session: FirSession) : FirAdditiona
         override fun check(declaration: FirNamedFunction) {
             if (!declaration.isBenchmarkDeclaration) return
             
-            val benchmarkConfigurationConeClassLikeType = context.session.symbolProvider
-                .getClassLikeSymbolByClassId(koneBenchmarkDeclarationContextClassClassId)!!
-                .constructStarProjectedType()
+            val parametersDescription = declaration.benchmarkDeclarationParametersDescription
             
-            val dispatchReceiver = declaration.dispatchReceiverType
-            val contextParameters = declaration.contextParameters
-            val receiverParameter = declaration.receiverParameter
-            val valueParameters = declaration.valueParameters
-            
-            val benchmarkDeclarationContexts = buildList {
-                contextParameters.filterTo(this) {
-                    it.returnTypeRef.coneType.isSubtypeOf(benchmarkConfigurationConeClassLikeType, context.session)
-                }
-                if (
-                    receiverParameter?.typeRef?.coneType?.isSubtypeOf(benchmarkConfigurationConeClassLikeType, context.session) ?: false
-                ) add(receiverParameter)
-                valueParameters.filterTo(this) {
-                    it.returnTypeRef.coneType.isSubtypeOf(benchmarkConfigurationConeClassLikeType, context.session)
-                }
-            }
-            
-            val numberOfBenchmarkDeclarationContexts = benchmarkDeclarationContexts.size +
-                    if (dispatchReceiver?.isSubtypeOf(benchmarkConfigurationConeClassLikeType, context.session) ?: false) 1 else 0
-            
-            if (numberOfBenchmarkDeclarationContexts > 1) {
-                benchmarkDeclarationContexts.forEach {
+            if (parametersDescription.contextParameters.size > 1) {
+                parametersDescription.contextParameters.forEach { (parameter = theParameter) ->
                     reporter.reportOn(
-                        source = it.source,
+                        source = parameter.source,
                         factory = Errors.BENCHMARK_DECLARATION_NOT_ONLY_CONTEXT_PARAMETER,
 //                        a = it.symbol,
                         context = context,
@@ -154,10 +355,94 @@ class BenchmarksDeclarativeCheckersExtension(session: FirSession) : FirAdditiona
                 return
             }
             
-            if (numberOfBenchmarkDeclarationContexts == 0) {
+            if (parametersDescription.contextParameters.size == 0) {
                 reporter.reportOn(
                     source = declaration.source,
                     factory = Errors.BENCHMARK_DECLARATION_WITHOUT_CONTEXT_PARAMETER,
+//                    a = declaration.symbol,
+                    context = context,
+                )
+                return
+            }
+        }
+    }
+    
+    object BenchmarkExecutionDeclarationParametersChecker : FirNamedFunctionChecker(MppCheckerKind.Common) {
+        context(context: CheckerContext, reporter: DiagnosticReporter)
+        override fun check(declaration: FirNamedFunction) {
+            if (!declaration.isBenchmarkExecutionDeclaration) return
+            
+            val parametersDescription = declaration.benchmarkExecutionDeclarationParametersDescription
+            
+            if (parametersDescription.contextParameters.size > 1) {
+                parametersDescription.contextParameters.forEach { (parameter = theParameter) ->
+                    reporter.reportOn(
+                        source = parameter.source,
+                        factory = Errors.BENCHMARK_EXECUTION_DECLARATION_NOT_ONLY_CONTEXT_PARAMETER,
+//                        a = it.symbol,
+                        context = context,
+                    )
+                }
+                return
+            }
+            
+            if (parametersDescription.contextParameters.size == 0) {
+                reporter.reportOn(
+                    source = declaration.source,
+                    factory = Errors.BENCHMARK_EXECUTION_DECLARATION_WITHOUT_CONTEXT_PARAMETER,
+//                    a = declaration.symbol,
+                    context = context,
+                )
+                return
+            }
+            
+            if (parametersDescription.configurationParameters.size > 1) {
+                parametersDescription.configurationParameters.forEach { parameter ->
+                    reporter.reportOn(
+                        source = parameter.source,
+                        factory = Errors.BENCHMARK_EXECUTION_DECLARATION_NOT_ONLY_CONFIGURATION_PARAMETER,
+//                        a = it.symbol,
+                        context = context,
+                    )
+                }
+                return
+            }
+            
+            if (parametersDescription.configurationParameters.size == 0) {
+                reporter.reportOn(
+                    source = declaration.source,
+                    factory = Errors.BENCHMARK_EXECUTION_DECLARATION_WITHOUT_CONFIGURATION_PARAMETER,
+//                    a = declaration.symbol,
+                    context = context,
+                )
+                return
+            }
+        }
+    }
+    
+    object BenchmarkInjectableParametersChecker : FirCallableDeclarationChecker(MppCheckerKind.Common) {
+        context(context: CheckerContext, reporter: DiagnosticReporter)
+        override fun check(declaration: FirCallableDeclaration) {
+            if (!declaration.isBenchmarkInjectable) return
+            
+            val parametersDescription = declaration.benchmarkInjectableParametersDescription
+            
+            if (parametersDescription.contextParameters.size > 1) {
+                parametersDescription.contextParameters.forEach { (parameter = theParameter) ->
+                    reporter.reportOn(
+                        source = parameter.source,
+                        factory = Errors.BENCHMARK_INJECTABLE_NOT_ONLY_CONTEXT_PARAMETER,
+//                        a = it.symbol,
+                        context = context,
+                    )
+                }
+                return
+            }
+            
+            if (parametersDescription.contextParameters.size == 0) {
+                reporter.reportOn(
+                    source = declaration.source,
+                    factory = Errors.BENCHMARK_INJECTABLE_WITHOUT_CONTEXT_PARAMETER,
 //                    a = declaration.symbol,
                     context = context,
                 )
@@ -194,43 +479,7 @@ class BenchmarksDeclarativeCheckersExtension(session: FirSession) : FirAdditiona
 //
 //            val benchmarkDeclarationContext = benchmarkDeclarationContextsCandidates.singleOrNull() ?: return
 //
-//            val expectedBenchmarkType = scope {
-//                val benchmarkDeclarationContextExpanded = benchmarkDeclarationContext.fullyExpandedType()
-//
-//                // Case 1: the type *is* KoneBenchmarkDeclarationContext<A, B>
-//                if (
-//                    benchmarkDeclarationContextExpanded is ConeClassLikeType
-//                    && benchmarkDeclarationContextExpanded.lookupTag.classId == koneBenchmarkDeclarationContextClassClassId
-//                ) {
-//                    return@scope benchmarkDeclarationContextExpanded.typeArguments.getOrNull(1)?.type
-//                }
-//
-//                // Case 2: it's a class/interface that inherits from it
-//                val classSymbol = benchmarkDeclarationContextExpanded.toRegularClassSymbol()!!
-//
-//                // Map the class's own type parameters to the use-site arguments
-//                val substitutor = substitutorByMap(
-//                    classSymbol.typeParameterSymbols
-//                        .zip(benchmarkDeclarationContextExpanded.typeArguments.map { it.type ?: context.session.builtinTypes.nullableAnyType.coneType })
-//                        .toMap(),
-//                    context.session
-//                )
-//
-//                @OptIn(SymbolInternals::class)
-//                val superType = lookupSuperTypes(
-//                    classSymbol.fir,
-//                    lookupInterfaces = true,
-//                    deep = true,
-//                    useSiteSession = context.session,
-//                    substituteTypes = true
-//                )
-//                    .first { it.fullyExpandedType().lookupTag.classId == koneBenchmarkDeclarationContextClassClassId }
-//                    .fullyExpandedType()
-//
-//                val substituted = substitutor.substituteOrSelf(superType) as ConeClassLikeType
-//
-//                substituted.typeArguments[1].type ?: context.session.builtinTypes.nullableAnyType.coneType
-//            }
+//            val expectedBenchmarkType = benchmarkDeclarationContext.asClassLikeTypeForClass(koneBenchmarkDeclarationContextClassClassId)
 //
 //            if (declaration.returnTypeRef.coneTypeOrNull != expectedBenchmarkType)
 //                reporter.reportOn(
@@ -242,38 +491,234 @@ class BenchmarksDeclarativeCheckersExtension(session: FirSession) : FirAdditiona
 //        }
 //    }
     
-    object BenchmarkDeclarationContextParameterAccessChecker : FirPropertyAccessExpressionChecker(MppCheckerKind.Common) {
-        @OptIn(UnsafeCastFunction::class)
+    object BenchmarkSetupCallPlacementChecker : FirFunctionCallChecker(MppCheckerKind.Common) {
+        private enum class Context {
+            BenchmarkDeclaration,
+            BenchmarkExecutionDeclaration,
+            BenchmarkInjectable,
+            SetupCall,
+            ;
+        }
+        
         context(context: CheckerContext, reporter: DiagnosticReporter)
-        override fun check(expression: FirPropertyAccessExpression) {
-            val calleeSymbol = expression.calleeReference.symbol ?: return
-            val containingDeclarationSymbol: FirBasedSymbol<FirDeclaration>
-            val calleeType: ConeKotlinType
-            when (calleeSymbol) {
-                is FirReceiverParameterSymbol -> {
-                    containingDeclarationSymbol = calleeSymbol.containingDeclarationSymbol
-                    calleeType = calleeSymbol.resolvedType
+        override fun check(expression: FirFunctionCall) {
+            val setupFunctions = setupFunctions
+            if (expression.calleeReference.symbol !in setupFunctions) return
+            val contexts = context.containingElements.dropLast(1).map {
+                when {
+                    it is FirNamedFunction && it.isBenchmarkDeclaration -> Context.BenchmarkDeclaration
+                    it is FirNamedFunction && it.isBenchmarkExecutionDeclaration -> Context.BenchmarkExecutionDeclaration
+                    it is FirCallableDeclaration && it.isBenchmarkInjectable -> Context.BenchmarkInjectable
+                    it is FirFunctionCall && it.calleeReference.symbol in setupFunctions -> Context.SetupCall
+                    else -> null
                 }
-                is FirValueParameterSymbol -> {
-                    containingDeclarationSymbol = calleeSymbol.containingDeclarationSymbol
-                    calleeType = calleeSymbol.resolvedReturnType
+            }
+            if (contexts.all { it != BenchmarkDeclaration && it != BenchmarkExecutionDeclaration }) {
+                reporter.reportOn(
+                    source = expression.source,
+                    factory = Errors.BENCHMARK_SETUP_OUTSIDE_BENCHMARK_DECLARATION_OR_BENCHMARK_EXECUTION_DECLARATION,
+                    context = context,
+                )
+                return
+            }
+            if (contexts.last { it != null } == BenchmarkInjectable) {
+                reporter.reportOn(
+                    source = expression.source,
+                    factory = Errors.BENCHMARK_SETUP_INSIDE_BENCHMARK_INJECTABLE,
+                    context = context,
+                )
+                return
+            }
+        }
+    }
+    
+    object BenchmarkInjectableCallPlacementChecker : FirFunctionCallChecker(MppCheckerKind.Common) {
+        private enum class Context {
+            BenchmarkDeclaration,
+            BenchmarkExecutionDeclaration,
+            BenchmarkInjectable,
+            SetupCall,
+            ;
+        }
+        
+        context(context: CheckerContext, reporter: DiagnosticReporter)
+        override fun check(expression: FirFunctionCall) {
+            val setupFunctions = setupFunctions
+            val calleeSymbol = expression.calleeReference.symbol
+            if (calleeSymbol !is FirCallableSymbol || !calleeSymbol.isBenchmarkInjectable) return
+            val contexts = context.containingElements.dropLast(1).map {
+                when {
+                    it is FirNamedFunction && it.isBenchmarkDeclaration -> Context.BenchmarkDeclaration
+                    it is FirNamedFunction && it.isBenchmarkExecutionDeclaration -> Context.BenchmarkExecutionDeclaration
+                    it is FirCallableDeclaration && it.isBenchmarkInjectable -> Context.BenchmarkInjectable
+                    it is FirFunctionCall && it.calleeReference.symbol in setupFunctions -> Context.SetupCall
+                    else -> null
+                }
+            }
+            if (contexts.all { it != BenchmarkDeclaration && it != BenchmarkExecutionDeclaration && it != BenchmarkInjectable }) {
+                reporter.reportOn(
+                    source = expression.source,
+                    factory = Errors.BENCHMARK_INJECTABLE_CALL_OUTSIDE_BENCHMARK_DECLARATION_OR_BENCHMARK_EXECUTION_DECLARATION_OR_BENCHMARK_INJECTABLE,
+                    context = context,
+                )
+                return
+            }
+            if (contexts.last { it != null } == SetupCall) {
+                reporter.reportOn(
+                    source = expression.source,
+                    factory = Errors.BENCHMARK_INJECTABLE_INSIDE_BENCHMARK_SETUP,
+                    context = context,
+                )
+                return
+            }
+            // TODO: There is an attempt to check correspondence of the containing benchmark entity's context argument and this expression's context argument.
+//            val contextIndex = contexts.indexOfLast { it != null }
+//            val benchmarkEntity = context.containingElements[contextIndex]
+//            when {
+//                benchmarkEntity is FirNamedFunction && benchmarkEntity.isBenchmarkDeclaration -> {
+//
+//                }
+//            }
+        }
+    }
+    
+    object BenchmarkInjectableContextArgumentChecker : FirQualifiedAccessExpressionChecker(MppCheckerKind.Common) {
+        context(context: CheckerContext)
+        private fun FirPropertyAccessExpression.isCorrectInjectableContextAccess(): Boolean {
+            val calleeSymbol = this.calleeReference.symbol ?: return false
+            val containingDeclarationSymbol = when (calleeSymbol) {
+                is FirReceiverParameterSymbol -> calleeSymbol.containingDeclarationSymbol
+                is FirValueParameterSymbol -> calleeSymbol.containingDeclarationSymbol
+                else -> return false
+            }
+            return when {
+                containingDeclarationSymbol is FirNamedFunctionSymbol ->
+                    when {
+                        containingDeclarationSymbol.isBenchmarkDeclaration ->
+                            containingDeclarationSymbol.benchmarkDeclarationParametersDescription.contextParameters.singleOrNull()?.theParameter == calleeSymbol
+                        containingDeclarationSymbol.isBenchmarkExecutionDeclaration ->
+                            containingDeclarationSymbol.benchmarkExecutionDeclarationParametersDescription.contextParameters.singleOrNull()?.theParameter == calleeSymbol
+                        containingDeclarationSymbol.isBenchmarkInjectable ->
+                            containingDeclarationSymbol.benchmarkInjectableParametersDescription.contextParameters.singleOrNull()?.theParameter == calleeSymbol
+                        else -> false
+                    }
+                containingDeclarationSymbol is FirPropertySymbol ->
+                    when {
+                        containingDeclarationSymbol.isBenchmarkInjectable ->
+                            containingDeclarationSymbol.benchmarkInjectableParametersDescription.contextParameters.singleOrNull()?.theParameter == calleeSymbol
+                        else -> false
+                    }
+                else -> false
+            }
+        }
+        
+        context(context: CheckerContext, reporter: DiagnosticReporter)
+        override fun check(expression: FirQualifiedAccessExpression) {
+            val calleeSymbol = expression.calleeReference.symbol
+            if (calleeSymbol !is FirCallableSymbol<*> || !calleeSymbol.isBenchmarkInjectable) return
+            when {
+                calleeSymbol is FirNamedFunctionSymbol -> {
+                    expression as FirFunctionCall
+                    
+                    val contextParameters = calleeSymbol.contextParameterSymbols
+                    val receiverParameter = calleeSymbol.receiverParameterSymbol
+                    val valueParameters = calleeSymbol.valueParameterSymbols
+                    
+                    val theContext = calleeSymbol.benchmarkInjectableParametersDescription.contextParameters.singleOrNull()?.theParameter ?: return
+                    
+                    when {
+                        theContext in contextParameters -> {
+                            val contextArgument = expression.contextArguments[contextParameters.indexOf(theContext)]
+                            if (
+                                contextArgument !is FirPropertyAccessExpression
+                                || !contextArgument.isCorrectInjectableContextAccess()
+                            ) reporter.reportOn(
+                                source = contextArgument.source,
+                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
+                                context = context,
+                            )
+                        }
+                        theContext == receiverParameter -> {
+                            val extensionReceiverArgument = expression.extensionReceiver
+                            if (
+                                extensionReceiverArgument !is FirPropertyAccessExpression
+                                || !extensionReceiverArgument.isCorrectInjectableContextAccess()
+                            ) reporter.reportOn(
+                                source = extensionReceiverArgument?.source,
+                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
+                                context = context,
+                            )
+                        }
+                        theContext in valueParameters -> {
+                            val contextArgument = expression.arguments[valueParameters.indexOf(theContext)]
+                            if (
+                                contextArgument !is FirPropertyAccessExpression
+                                || !contextArgument.isCorrectInjectableContextAccess()
+                            ) reporter.reportOn(
+                                source = contextArgument.source,
+                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
+                                context = context,
+                            )
+                        }
+                        else -> {
+                            val dispatchReceiverArgument = expression.dispatchReceiver
+                            if (
+                                dispatchReceiverArgument !is FirPropertyAccessExpression
+                                || !dispatchReceiverArgument.isCorrectInjectableContextAccess()
+                            ) reporter.reportOn(
+                                source = expression.source,
+                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
+                                context = context,
+                            )
+                        }
+                    }
+                }
+                calleeSymbol is FirPropertySymbol -> {
+                    expression as FirPropertyAccessExpression
+                    
+                    val contextParameters = calleeSymbol.contextParameterSymbols
+                    val receiverParameter = calleeSymbol.receiverParameterSymbol
+                    
+                    val theContext = calleeSymbol.benchmarkInjectableParametersDescription.contextParameters.singleOrNull()?.theParameter ?: return
+                    
+                    when {
+                        theContext in contextParameters -> {
+                            val contextArgument = expression.contextArguments[contextParameters.indexOf(theContext)]
+                            if (
+                                contextArgument !is FirPropertyAccessExpression
+                                || !contextArgument.isCorrectInjectableContextAccess()
+                            ) reporter.reportOn(
+                                source = contextArgument.source,
+                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
+                                context = context,
+                            )
+                        }
+                        theContext == receiverParameter -> {
+                            val extensionReceiverArgument = expression.extensionReceiver
+                            if (
+                                extensionReceiverArgument !is FirPropertyAccessExpression
+                                || !extensionReceiverArgument.isCorrectInjectableContextAccess()
+                            ) reporter.reportOn(
+                                source = extensionReceiverArgument?.source,
+                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
+                                context = context,
+                            )
+                        }
+                        else -> {
+                            val dispatchReceiverArgument = expression.dispatchReceiver
+                            if (
+                                dispatchReceiverArgument !is FirPropertyAccessExpression
+                                || !dispatchReceiverArgument.isCorrectInjectableContextAccess()
+                            ) reporter.reportOn(
+                                source = expression.source,
+                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
+                                context = context,
+                            )
+                        }
+                    }
                 }
                 else -> return
             }
-            val benchmarkConfigurationConeClassLikeType = context.session.symbolProvider
-                .getClassLikeSymbolByClassId(koneBenchmarkDeclarationContextClassClassId)!!
-                .defaultType()
-            if (calleeType.isSubtypeOf(benchmarkConfigurationConeClassLikeType, context.session)) return
-            if (containingDeclarationSymbol !is FirNamedFunctionSymbol) return
-            if (!(containingDeclarationSymbol.isBenchmarkDeclaration || containingDeclarationSymbol.isBenchmarkExecutionDeclaration || containingDeclarationSymbol.isBenchmarkInjectable)) return
-            if (context.containingElements.size < 3) return
-            if (context.containingElements.asReversed()[1] !is FirArgumentList) return
-            if (context.containingElements.asReversed()[2].safeAs<FirQualifiedAccessExpression>()?.calleeReference?.symbol.safeAs<FirCallableSymbol<*>>()?.isBenchmarkInjectable != false) return
-            reporter.reportOn(
-                source = expression.source,
-                factory = Errors.BENCHMARK_DECLARATION_CONTEXT_PARAMETER_ACCESS,
-                context = context,
-            )
         }
     }
     
@@ -490,9 +935,6 @@ class BenchmarksDeclarativeCheckersExtension(session: FirSession) : FirAdditiona
     }
     
     object Errors : KtDiagnosticsContainer() {
-        val BENCHMARK_DECLARATION_CANNOT_BE_LOCAL_OR_MEMBER_LOCAL_CLASS by KtDiagnosticFactory0Delegate(
-            severity = ERROR,
-        )
         val BENCHMARK_DECLARATION_NOT_ONLY_CONTEXT_PARAMETER by KtDiagnosticFactory0Delegate(
             severity = ERROR,
         )
@@ -500,11 +942,44 @@ class BenchmarksDeclarativeCheckersExtension(session: FirSession) : FirAdditiona
             severity = ERROR,
             defaultPositioningStrategy = SourceElementPositioningStrategies.DECLARATION_NAME,
         )
+        val BENCHMARK_EXECUTION_DECLARATION_NOT_ONLY_CONTEXT_PARAMETER by KtDiagnosticFactory0Delegate(
+            severity = ERROR,
+        )
+        val BENCHMARK_EXECUTION_DECLARATION_WITHOUT_CONTEXT_PARAMETER by KtDiagnosticFactory0Delegate(
+            severity = ERROR,
+            defaultPositioningStrategy = SourceElementPositioningStrategies.DECLARATION_NAME,
+        )
+        val BENCHMARK_EXECUTION_DECLARATION_NOT_ONLY_CONFIGURATION_PARAMETER by KtDiagnosticFactory0Delegate(
+            severity = ERROR,
+        )
+        val BENCHMARK_EXECUTION_DECLARATION_WITHOUT_CONFIGURATION_PARAMETER by KtDiagnosticFactory0Delegate(
+            severity = ERROR,
+            defaultPositioningStrategy = SourceElementPositioningStrategies.DECLARATION_NAME,
+        )
+        val BENCHMARK_INJECTABLE_NOT_ONLY_CONTEXT_PARAMETER by KtDiagnosticFactory0Delegate(
+            severity = ERROR,
+        )
+        val BENCHMARK_INJECTABLE_WITHOUT_CONTEXT_PARAMETER by KtDiagnosticFactory0Delegate(
+            severity = ERROR,
+            defaultPositioningStrategy = SourceElementPositioningStrategies.DECLARATION_NAME,
+        )
 //        val BENCHMARK_INCORRECT_RETURN_TYPE by KtDiagnosticFactory1Delegate<FirBasedSymbol<*>>(
 //            severity = ERROR,
 //            defaultPositioningStrategy = SourceElementPositioningStrategies.DECLARATION_RETURN_TYPE,
 //        )
-        val BENCHMARK_DECLARATION_CONTEXT_PARAMETER_ACCESS by KtDiagnosticFactory0Delegate(
+        val BENCHMARK_SETUP_OUTSIDE_BENCHMARK_DECLARATION_OR_BENCHMARK_EXECUTION_DECLARATION by KtDiagnosticFactory0Delegate(
+            severity = ERROR,
+        )
+        val BENCHMARK_SETUP_INSIDE_BENCHMARK_INJECTABLE by KtDiagnosticFactory0Delegate(
+            severity = ERROR,
+        )
+        val BENCHMARK_INJECTABLE_CALL_OUTSIDE_BENCHMARK_DECLARATION_OR_BENCHMARK_EXECUTION_DECLARATION_OR_BENCHMARK_INJECTABLE by KtDiagnosticFactory0Delegate(
+            severity = ERROR,
+        )
+        val BENCHMARK_INJECTABLE_INSIDE_BENCHMARK_SETUP by KtDiagnosticFactory0Delegate(
+            severity = ERROR,
+        )
+        val BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY by KtDiagnosticFactory0Delegate(
             severity = ERROR,
         )
         val SETUP_FUNCTION_CALL_WITH_NON_LAMBDA_ARGUMENT by KtDiagnosticFactory1Delegate<FirFunctionCall>(
@@ -513,9 +988,6 @@ class BenchmarksDeclarativeCheckersExtension(session: FirSession) : FirAdditiona
         val NON_SETUPABLE_ACCESS_INSIDE_SETUP_BLOCK by KtDiagnosticFactory1Delegate<FirBasedSymbol<*>>(
             severity = ERROR,
         )
-//        val BENCHMARK_CALL_INSIDE_BENCHMARK by KtDiagnosticFactory1Delegate<FirBasedSymbol<*>>(
-//            severity = ERROR,
-//        )
 //        val BLACKHOLE_CALL_INSIDE_INJECTION by KtDiagnosticFactory1Delegate<FirBasedSymbol<*>>(
 //            severity = ERROR,
 //        )
@@ -545,10 +1017,6 @@ class BenchmarksDeclarativeCheckersExtension(session: FirSession) : FirAdditiona
         object DefaultMessages : BaseDiagnosticRendererFactory() {
             override val MAP: KtDiagnosticFactoryToRendererMap by KtDiagnosticFactoryToRendererMap("KONE_BENCHMARKS_DECLARATIVE") { map ->
                 map.put(
-                    BENCHMARK_DECLARATION_CANNOT_BE_LOCAL_OR_MEMBER_LOCAL_CLASS,
-                    "Benchmark declaration ('@KoneBenchmarkDeclaration'-annotated function) cannot be local or member of local class.",
-                )
-                map.put(
                     BENCHMARK_DECLARATION_NOT_ONLY_CONTEXT_PARAMETER,
                     "Benchmark declaration ('@KoneBenchmarkDeclaration'-annotated function) must have exactly one benchmark declaration context parameter (parameter that inherits 'KoneBenchmarkDeclarationContext'), but found several of them.",
 //                    FirDiagnosticRenderers.DECLARATION_NAME,
@@ -558,14 +1026,60 @@ class BenchmarksDeclarativeCheckersExtension(session: FirSession) : FirAdditiona
                     "Benchmark declaration ('@KoneBenchmarkDeclaration'-annotated function) must have exactly one benchmark declaration context parameter (parameter that inherits 'KoneBenchmarkDeclarationContext'), but found none.",
 //                    FirDiagnosticRenderers.DECLARATION_NAME,
                 )
+                map.put(
+                    BENCHMARK_EXECUTION_DECLARATION_NOT_ONLY_CONTEXT_PARAMETER,
+                    "Benchmark execution declaration ('@KoneBenchmarkExecutionDeclaration'-annotated function) must have exactly one benchmark execution declaration context parameter (parameter that inherits 'KoneBenchmarkExecutionDeclarationContext'), but found several of them.",
+//                    FirDiagnosticRenderers.DECLARATION_NAME,
+                )
+                map.put(
+                    BENCHMARK_EXECUTION_DECLARATION_WITHOUT_CONTEXT_PARAMETER,
+                    "Benchmark execution declaration ('@KoneBenchmarkExecutionDeclaration'-annotated function) must have exactly one benchmark execution declaration context parameter (parameter that inherits 'KoneBenchmarkExecutionDeclarationContext'), but found none.",
+//                    FirDiagnosticRenderers.DECLARATION_NAME,
+                )
+                map.put(
+                    BENCHMARK_EXECUTION_DECLARATION_NOT_ONLY_CONFIGURATION_PARAMETER,
+                    "Benchmark execution declaration ('@KoneBenchmarkExecutionDeclaration'-annotated function) must have exactly one benchmark execution declaration configuration parameter, but found several of them.",
+//                    FirDiagnosticRenderers.DECLARATION_NAME,
+                )
+                map.put(
+                    BENCHMARK_EXECUTION_DECLARATION_WITHOUT_CONFIGURATION_PARAMETER,
+                    "Benchmark execution declaration ('@KoneBenchmarkExecutionDeclaration'-annotated function) must have exactly one benchmark execution declaration configuration parameter, but found none.",
+//                    FirDiagnosticRenderers.DECLARATION_NAME,
+                )
+                map.put(
+                    BENCHMARK_INJECTABLE_NOT_ONLY_CONTEXT_PARAMETER,
+                    "Benchmark injectable ('@KoneBenchmarkInjectable'-annotated function) must have exactly one benchmark injectable context parameter (parameter that inherits 'KoneBenchmarkInjectionContext'), but found several of them.",
+//                    FirDiagnosticRenderers.DECLARATION_NAME,
+                )
+                map.put(
+                    BENCHMARK_INJECTABLE_WITHOUT_CONTEXT_PARAMETER,
+                    "Benchmark injectable ('@KoneBenchmarkInjectable'-annotated function) must have exactly one benchmark injectable context parameter (parameter that inherits 'KoneBenchmarkInjectionContext'), but found none.",
+//                    FirDiagnosticRenderers.DECLARATION_NAME,
+                )
 //                map.put(
 //                    BENCHMARK_INCORRECT_RETURN_TYPE,
 //                    "Benchmark ('@Benchmark'-annotated function) must have 'BenchmarkResult' as its return type.",
 //                    FirDiagnosticRenderers.DECLARATION_NAME,
 //                )
                 map.put(
-                    BENCHMARK_DECLARATION_CONTEXT_PARAMETER_ACCESS,
-                    "Context parameter (parameter of type 'KoneBenchmarkDeclarationContext') of benchmark declaration ('@KoneBenchmarkDeclaration'-annotated function) must not be accessed inside the benchmark by not a injectable property or function ('@KoneBenchmarkInjectable'-annotated property or function).",
+                    BENCHMARK_SETUP_OUTSIDE_BENCHMARK_DECLARATION_OR_BENCHMARK_EXECUTION_DECLARATION,
+                    "Benchmark setup call ('setupValue' or 'setupDisposableValue' call) must be used inside benchmark declaration ('@KoneBenchmarkDeclaration'-annotated function) or benchmark execution declaration ('@KoneBenchmarkExecutionDeclaration'-annotated function)."
+                )
+                map.put(
+                    BENCHMARK_SETUP_INSIDE_BENCHMARK_INJECTABLE,
+                    "Benchmark setup call ('setupValue' or 'setupDisposableValue' call) must not be used inside benchmark injectable ('@KoneBenchmarkInjectable'-annotated function)."
+                )
+                map.put(
+                    BENCHMARK_INJECTABLE_CALL_OUTSIDE_BENCHMARK_DECLARATION_OR_BENCHMARK_EXECUTION_DECLARATION_OR_BENCHMARK_INJECTABLE,
+                    "Benchmark injectable call ('@KoneBenchmarkInjectable'-annotated function call) must be used inside benchmark declaration ('@KoneBenchmarkDeclaration'-annotated function), or benchmark execution declaration ('@KoneBenchmarkExecutionDeclaration'-annotated function), or benchmark injectable call ('@KoneBenchmarkInjectable'-annotated function call)."
+                )
+                map.put(
+                    BENCHMARK_INJECTABLE_INSIDE_BENCHMARK_SETUP,
+                    "Benchmark injectable call ('@KoneBenchmarkInjectable'-annotated function call) must not be used inside benchmark setup call ('setupValue' or 'setupDisposableValue' call)."
+                )
+                map.put(
+                    BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
+                    "Benchmark injectable function/property ('@KoneBenchmarkInjectable'-annotated function/property) has incorrect injection context argument. It must use one of benchmark declaration, benchmark execution declaration, or other benchmark injectable function/property as-is."
                 )
                 map.put(
                     SETUP_FUNCTION_CALL_WITH_NON_LAMBDA_ARGUMENT,
@@ -577,11 +1091,6 @@ class BenchmarksDeclarativeCheckersExtension(session: FirSession) : FirAdditiona
                     "Non-setupable entities (functions, properties, variables, classes, etc.) must not be accessed inside setup block. {0} is not setupable.",
                     FirDiagnosticRenderers.SYMBOL,
                 )
-//                map.put(
-//                    BENCHMARK_CALL_INSIDE_BENCHMARK,
-//                    "{0} must not be called inside benchmark ('@Benchmark'-annotated function) because it is benchmark itself.",
-//                    FirDiagnosticRenderers.SYMBOL,
-//                )
 //                map.put(
 //                    BLACKHOLE_CALL_INSIDE_INJECTION,
 //                    "{0} must not be called inside injection block.",
