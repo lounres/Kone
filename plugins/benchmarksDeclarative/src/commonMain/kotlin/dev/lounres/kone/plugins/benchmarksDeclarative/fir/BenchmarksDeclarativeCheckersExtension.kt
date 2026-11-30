@@ -325,11 +325,12 @@ class BenchmarksDeclarativeCheckersExtension(session: FirSession) : FirAdditiona
     object BenchmarksExpressionCheckers : ExpressionCheckers() {
         override val qualifiedAccessExpressionCheckers: Set<FirQualifiedAccessExpressionChecker> = setOf(
             SetupabilityInsideSetupChecker,
-            BenchmarkInjectableContextArgumentChecker,
+//            BenchmarkInjectableContextArgumentChecker,
         )
         override val functionCallCheckers: Set<FirFunctionCallChecker> = setOf(
             SetupFunctionCallArgumentIsLambdaChecker,
             BenchmarkSetupCallPlacementChecker,
+            BenchmarkInjectableCallPlacementChecker,
         )
         override val propertyAccessExpressionCheckers: Set<FirPropertyAccessExpressionChecker> = setOf(
         
@@ -582,145 +583,145 @@ class BenchmarksDeclarativeCheckersExtension(session: FirSession) : FirAdditiona
         }
     }
     
-    object BenchmarkInjectableContextArgumentChecker : FirQualifiedAccessExpressionChecker(MppCheckerKind.Common) {
-        context(context: CheckerContext)
-        private fun FirPropertyAccessExpression.isCorrectInjectableContextAccess(): Boolean {
-            val calleeSymbol = this.calleeReference.symbol ?: return false
-            val containingDeclarationSymbol = when (calleeSymbol) {
-                is FirReceiverParameterSymbol -> calleeSymbol.containingDeclarationSymbol
-                is FirValueParameterSymbol -> calleeSymbol.containingDeclarationSymbol
-                else -> return false
-            }
-            return when {
-                containingDeclarationSymbol is FirNamedFunctionSymbol ->
-                    when {
-                        containingDeclarationSymbol.isBenchmarkDeclaration ->
-                            containingDeclarationSymbol.benchmarkDeclarationParametersDescription.contextParameters.singleOrNull()?.theParameter == calleeSymbol
-                        containingDeclarationSymbol.isBenchmarkExecutionDeclaration ->
-                            containingDeclarationSymbol.benchmarkExecutionDeclarationParametersDescription.contextParameters.singleOrNull()?.theParameter == calleeSymbol
-                        containingDeclarationSymbol.isBenchmarkInjectable ->
-                            containingDeclarationSymbol.benchmarkInjectableParametersDescription.contextParameters.singleOrNull()?.theParameter == calleeSymbol
-                        else -> false
-                    }
-                containingDeclarationSymbol is FirPropertySymbol ->
-                    when {
-                        containingDeclarationSymbol.isBenchmarkInjectable ->
-                            containingDeclarationSymbol.benchmarkInjectableParametersDescription.contextParameters.singleOrNull()?.theParameter == calleeSymbol
-                        else -> false
-                    }
-                else -> false
-            }
-        }
-        
-        context(context: CheckerContext, reporter: DiagnosticReporter)
-        override fun check(expression: FirQualifiedAccessExpression) {
-            val calleeSymbol = expression.calleeReference.symbol
-            if (calleeSymbol !is FirCallableSymbol<*> || !calleeSymbol.isBenchmarkInjectable) return
-            when {
-                calleeSymbol is FirNamedFunctionSymbol -> {
-                    expression as FirFunctionCall
-                    
-                    val contextParameters = calleeSymbol.contextParameterSymbols
-                    val receiverParameter = calleeSymbol.receiverParameterSymbol
-                    val valueParameters = calleeSymbol.valueParameterSymbols
-                    
-                    val theContext = calleeSymbol.benchmarkInjectableParametersDescription.contextParameters.singleOrNull()?.theParameter ?: return
-                    
-                    when {
-                        theContext in contextParameters -> {
-                            val contextArgument = expression.contextArguments[contextParameters.indexOf(theContext)]
-                            if (
-                                contextArgument !is FirPropertyAccessExpression
-                                || !contextArgument.isCorrectInjectableContextAccess()
-                            ) reporter.reportOn(
-                                source = contextArgument.source,
-                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
-                                context = context,
-                            )
-                        }
-                        theContext == receiverParameter -> {
-                            val extensionReceiverArgument = expression.extensionReceiver
-                            if (
-                                extensionReceiverArgument !is FirPropertyAccessExpression
-                                || !extensionReceiverArgument.isCorrectInjectableContextAccess()
-                            ) reporter.reportOn(
-                                source = extensionReceiverArgument?.source,
-                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
-                                context = context,
-                            )
-                        }
-                        theContext in valueParameters -> {
-                            val contextArgument = expression.arguments[valueParameters.indexOf(theContext)]
-                            if (
-                                contextArgument !is FirPropertyAccessExpression
-                                || !contextArgument.isCorrectInjectableContextAccess()
-                            ) reporter.reportOn(
-                                source = contextArgument.source,
-                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
-                                context = context,
-                            )
-                        }
-                        else -> {
-                            val dispatchReceiverArgument = expression.dispatchReceiver
-                            if (
-                                dispatchReceiverArgument !is FirPropertyAccessExpression
-                                || !dispatchReceiverArgument.isCorrectInjectableContextAccess()
-                            ) reporter.reportOn(
-                                source = expression.source,
-                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
-                                context = context,
-                            )
-                        }
-                    }
-                }
-                calleeSymbol is FirPropertySymbol -> {
-                    expression as FirPropertyAccessExpression
-                    
-                    val contextParameters = calleeSymbol.contextParameterSymbols
-                    val receiverParameter = calleeSymbol.receiverParameterSymbol
-                    
-                    val theContext = calleeSymbol.benchmarkInjectableParametersDescription.contextParameters.singleOrNull()?.theParameter ?: return
-                    
-                    when {
-                        theContext in contextParameters -> {
-                            val contextArgument = expression.contextArguments[contextParameters.indexOf(theContext)]
-                            if (
-                                contextArgument !is FirPropertyAccessExpression
-                                || !contextArgument.isCorrectInjectableContextAccess()
-                            ) reporter.reportOn(
-                                source = contextArgument.source,
-                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
-                                context = context,
-                            )
-                        }
-                        theContext == receiverParameter -> {
-                            val extensionReceiverArgument = expression.extensionReceiver
-                            if (
-                                extensionReceiverArgument !is FirPropertyAccessExpression
-                                || !extensionReceiverArgument.isCorrectInjectableContextAccess()
-                            ) reporter.reportOn(
-                                source = extensionReceiverArgument?.source,
-                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
-                                context = context,
-                            )
-                        }
-                        else -> {
-                            val dispatchReceiverArgument = expression.dispatchReceiver
-                            if (
-                                dispatchReceiverArgument !is FirPropertyAccessExpression
-                                || !dispatchReceiverArgument.isCorrectInjectableContextAccess()
-                            ) reporter.reportOn(
-                                source = expression.source,
-                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
-                                context = context,
-                            )
-                        }
-                    }
-                }
-                else -> return
-            }
-        }
-    }
+//    object BenchmarkInjectableContextArgumentChecker : FirQualifiedAccessExpressionChecker(MppCheckerKind.Common) {
+//        context(context: CheckerContext)
+//        private fun FirPropertyAccessExpression.isCorrectInjectableContextAccess(): Boolean {
+//            val calleeSymbol = this.calleeReference.symbol ?: return false
+//            val containingDeclarationSymbol = when (calleeSymbol) {
+//                is FirReceiverParameterSymbol -> calleeSymbol.containingDeclarationSymbol
+//                is FirValueParameterSymbol -> calleeSymbol.containingDeclarationSymbol
+//                else -> return false
+//            }
+//            return when {
+//                containingDeclarationSymbol is FirNamedFunctionSymbol ->
+//                    when {
+//                        containingDeclarationSymbol.isBenchmarkDeclaration ->
+//                            containingDeclarationSymbol.benchmarkDeclarationParametersDescription.contextParameters.singleOrNull()?.theParameter == calleeSymbol
+//                        containingDeclarationSymbol.isBenchmarkExecutionDeclaration ->
+//                            containingDeclarationSymbol.benchmarkExecutionDeclarationParametersDescription.contextParameters.singleOrNull()?.theParameter == calleeSymbol
+//                        containingDeclarationSymbol.isBenchmarkInjectable ->
+//                            containingDeclarationSymbol.benchmarkInjectableParametersDescription.contextParameters.singleOrNull()?.theParameter == calleeSymbol
+//                        else -> false
+//                    }
+//                containingDeclarationSymbol is FirPropertySymbol ->
+//                    when {
+//                        containingDeclarationSymbol.isBenchmarkInjectable ->
+//                            containingDeclarationSymbol.benchmarkInjectableParametersDescription.contextParameters.singleOrNull()?.theParameter == calleeSymbol
+//                        else -> false
+//                    }
+//                else -> false
+//            }
+//        }
+//
+//        context(context: CheckerContext, reporter: DiagnosticReporter)
+//        override fun check(expression: FirQualifiedAccessExpression) {
+//            val calleeSymbol = expression.calleeReference.symbol
+//            if (calleeSymbol !is FirCallableSymbol<*> || !calleeSymbol.isBenchmarkInjectable) return
+//            when {
+//                calleeSymbol is FirNamedFunctionSymbol -> {
+//                    expression as FirFunctionCall
+//
+//                    val contextParameters = calleeSymbol.contextParameterSymbols
+//                    val receiverParameter = calleeSymbol.receiverParameterSymbol
+//                    val valueParameters = calleeSymbol.valueParameterSymbols
+//
+//                    val theContext = calleeSymbol.benchmarkInjectableParametersDescription.contextParameters.singleOrNull()?.theParameter ?: return
+//
+//                    when {
+//                        theContext in contextParameters -> {
+//                            val contextArgument = expression.contextArguments[contextParameters.indexOf(theContext)]
+//                            if (
+//                                contextArgument !is FirPropertyAccessExpression
+//                                || !contextArgument.isCorrectInjectableContextAccess()
+//                            ) reporter.reportOn(
+//                                source = contextArgument.source,
+//                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
+//                                context = context,
+//                            )
+//                        }
+//                        theContext == receiverParameter -> {
+//                            val extensionReceiverArgument = expression.extensionReceiver
+//                            if (
+//                                extensionReceiverArgument !is FirPropertyAccessExpression
+//                                || !extensionReceiverArgument.isCorrectInjectableContextAccess()
+//                            ) reporter.reportOn(
+//                                source = extensionReceiverArgument?.source,
+//                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
+//                                context = context,
+//                            )
+//                        }
+//                        theContext in valueParameters -> {
+//                            val contextArgument = expression.arguments[valueParameters.indexOf(theContext)]
+//                            if (
+//                                contextArgument !is FirPropertyAccessExpression
+//                                || !contextArgument.isCorrectInjectableContextAccess()
+//                            ) reporter.reportOn(
+//                                source = contextArgument.source,
+//                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
+//                                context = context,
+//                            )
+//                        }
+//                        else -> {
+//                            val dispatchReceiverArgument = expression.dispatchReceiver
+//                            if (
+//                                dispatchReceiverArgument !is FirPropertyAccessExpression
+//                                || !dispatchReceiverArgument.isCorrectInjectableContextAccess()
+//                            ) reporter.reportOn(
+//                                source = expression.source,
+//                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
+//                                context = context,
+//                            )
+//                        }
+//                    }
+//                }
+//                calleeSymbol is FirPropertySymbol -> {
+//                    expression as FirPropertyAccessExpression
+//
+//                    val contextParameters = calleeSymbol.contextParameterSymbols
+//                    val receiverParameter = calleeSymbol.receiverParameterSymbol
+//
+//                    val theContext = calleeSymbol.benchmarkInjectableParametersDescription.contextParameters.singleOrNull()?.theParameter ?: return
+//
+//                    when {
+//                        theContext in contextParameters -> {
+//                            val contextArgument = expression.contextArguments[contextParameters.indexOf(theContext)]
+//                            if (
+//                                contextArgument !is FirPropertyAccessExpression
+//                                || !contextArgument.isCorrectInjectableContextAccess()
+//                            ) reporter.reportOn(
+//                                source = contextArgument.source,
+//                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
+//                                context = context,
+//                            )
+//                        }
+//                        theContext == receiverParameter -> {
+//                            val extensionReceiverArgument = expression.extensionReceiver
+//                            if (
+//                                extensionReceiverArgument !is FirPropertyAccessExpression
+//                                || !extensionReceiverArgument.isCorrectInjectableContextAccess()
+//                            ) reporter.reportOn(
+//                                source = extensionReceiverArgument?.source,
+//                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
+//                                context = context,
+//                            )
+//                        }
+//                        else -> {
+//                            val dispatchReceiverArgument = expression.dispatchReceiver
+//                            if (
+//                                dispatchReceiverArgument !is FirPropertyAccessExpression
+//                                || !dispatchReceiverArgument.isCorrectInjectableContextAccess()
+//                            ) reporter.reportOn(
+//                                source = expression.source,
+//                                factory = Errors.BENCHMARK_INJECTABLE_CONTEXT_ARGUMENT_IS_NOT_PROPAGATED_CORRECTLY,
+//                                context = context,
+//                            )
+//                        }
+//                    }
+//                }
+//                else -> return
+//            }
+//        }
+//    }
     
     object SetupFunctionCallArgumentIsLambdaChecker : FirFunctionCallChecker(MppCheckerKind.Common) {
         context(context: CheckerContext, reporter: DiagnosticReporter)
