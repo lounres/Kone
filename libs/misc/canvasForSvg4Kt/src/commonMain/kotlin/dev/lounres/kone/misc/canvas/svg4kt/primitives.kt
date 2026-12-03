@@ -40,7 +40,7 @@ import dev.lounres.kone.registry.correspondsTo
 import dev.lounres.kone.registry.getOrNull
 import dev.lounres.kone.scope
 import kotlin.jvm.JvmInline
-import kotlin.math.PI
+import kotlin.math.TAU
 import kotlin.math.abs
 import kotlin.math.sqrt
 
@@ -446,7 +446,7 @@ internal class KoneCanvasSvg4ktPathContext(
     override fun arcRelative(size: Vector2<Double>, rotation: Angle, startAngle: Angle, sweepAngle: Angle) {
         KoneContext.localUnwrap(euclideanSpace)
         val size = size * zoom
-        val isMoreThanHalf = abs(sweepAngle.inRadians()) >= PI
+        val isMoreThanHalf = abs(sweepAngle.inRadians()) >= TAU / 2
         val isPositiveArc = sweepAngle.inRadians() > 0.0
         val startVector = Vector2(cos(startAngle), sin(startAngle)) / sqrt((cos(startAngle - rotation) / size.x).let { it * it } + (sin(startAngle - rotation) / size.y).let { it * it })
         val endVector = Vector2(cos(startAngle + sweepAngle), sin(startAngle + sweepAngle)) / sqrt((cos(startAngle + sweepAngle - rotation) / size.x).let { it * it } + (sin(startAngle + sweepAngle - rotation) / size.y).let { it * it })

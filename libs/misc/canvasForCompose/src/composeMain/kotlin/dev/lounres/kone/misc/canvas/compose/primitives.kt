@@ -39,7 +39,7 @@ import dev.lounres.kone.registry.RegistryKey
 import dev.lounres.kone.registry.correspondsTo
 import dev.lounres.kone.registry.getOrNull
 import kotlin.jvm.JvmInline
-import kotlin.math.PI
+import kotlin.math.TAU
 import kotlin.math.abs
 import kotlin.math.sqrt
 
@@ -493,7 +493,7 @@ internal class KoneCanvasComposeMultiplatformPathContext(
             a = size.x.toFloat(),
             b = size.y.toFloat(),
             theta = rotation.inDegrees().toFloat(),
-            isMoreThanHalf = abs(sweepAngle.inRadians()) >= PI,
+            isMoreThanHalf = abs(sweepAngle.inRadians()) >= TAU / 2,
             isPositiveArc = sweepAngle.inRadians() > 0.0,
             dx1 = finalPoint.x.toFloat(),
             dy1 = finalPoint.y.toFloat(),

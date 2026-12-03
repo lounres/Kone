@@ -10,7 +10,7 @@ import dev.lounres.kone.computationalGeometry.angles.inRadians
 import dev.lounres.kone.computationalGeometry.angles.radians
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline
-import kotlin.math.PI
+import kotlin.math.TAU
 import kotlin.math.abs
 import kotlin.text.toString
 import kotlin.toUInt
@@ -74,7 +74,7 @@ public fun KoneColor.Companion.fromHslaUInt(value: UInt): KoneColor {
     return KoneColor((finalRed shl 24) + (finalGreen shl 16) + (finalBlue shl 8) + (alpha shl 0))
 }
 public fun KoneColor.Companion.fromHsla(hue: Angle, saturation: Float, lightness: Float, alpha: Float = 1f): KoneColor {
-    val renormedHue = (hue.inRadians() / 2 / PI * 6).toFloat()
+    val renormedHue = (hue.inRadians() / TAU * 6).toFloat()
     
     val chroma = saturation * minOf(lightness, 1 - lightness) * 2
     val value = chroma * (1 - abs(renormedHue.mod(2f) - 1))
@@ -126,9 +126,9 @@ public val KoneColor.hslHue: Angle
         val chroma = value - minOf(red, green, blue)
         return when {
             chroma == 0f -> 0f
-            value == red -> ((green - blue) / chroma).mod(6f) / 6 * 2 * PI
-            value == green -> ((blue - red) / chroma + 2f) / 6 * 2 * PI
-            value == blue -> ((blue - red) / chroma + 2f) / 6 * 2 * PI
+            value == red -> ((green - blue) / chroma).mod(6f) / 6 * TAU
+            value == green -> ((blue - red) / chroma + 2f) / 6 * TAU
+            value == blue -> ((blue - red) / chroma + 2f) / 6 * TAU
             else -> error("Unexpected situation when calculating Hue from RGBA (${this.value.toString(16).padStart(8, '0')})")
         }.toDouble().radians
     }
@@ -194,7 +194,7 @@ public fun KoneColor.Companion.fromHsvaUInt(value: UInt): KoneColor {
     return KoneColor((finalRed shl 24) + (finalGreen shl 16) + (finalBlue shl 8) + (alpha shl 0))
 }
 public fun KoneColor.Companion.fromHsva(hue: Angle, saturation: Float, value: Float, alpha: Float = 1f): KoneColor {
-    val renormedHue = (hue.inRadians() / 2 / PI * 6).toFloat()
+    val renormedHue = (hue.inRadians() / TAU * 6).toFloat()
     
     val chroma = value * saturation
     val valueX = chroma * (1 - abs(renormedHue.mod(2f) - 1))
@@ -245,9 +245,9 @@ public val KoneColor.hsvHue: Angle
         val chroma = value - minOf(red, green, blue)
         return when {
             chroma == 0f -> 0f
-            value == red -> ((green - blue) / chroma).mod(6f) / 6 * 2 * PI
-            value == green -> ((blue - red) / chroma + 2f) / 6 * 2 * PI
-            value == blue -> ((blue - red) / chroma + 2f) / 6 * 2 * PI
+            value == red -> ((green - blue) / chroma).mod(6f) / 6 * TAU
+            value == green -> ((blue - red) / chroma + 2f) / 6 * TAU
+            value == blue -> ((blue - red) / chroma + 2f) / 6 * TAU
             else -> error("Unexpected situation when calculating Hue from RGBA (${this.value.toString(16).padStart(8, '0')})")
         }.toDouble().radians
     }

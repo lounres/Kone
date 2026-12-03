@@ -528,14 +528,11 @@ stal {
                         when (platformType) {
                             KotlinPlatformType.common, KotlinPlatformType.androidJvm -> {}
                             KotlinPlatformType.jvm -> {
-                                val benchmarkTarget = KotlinJvmBenchmarkTarget(
-                                    extension = benchmarksExtension,
-                                    name = benchmarksSourceSetName,
-                                    compilation = main as KotlinJvmCompilation
-                                )
-                                benchmarksExtension.targets.add(benchmarkTarget)
+                                benchmarksExtension.targets.register(benchmarksSourceSetName) {
+                                    this as KotlinJvmBenchmarkTarget
 
-                                benchmarkTarget.jmhVersion = versions.versions.jmh.get()
+                                    jmhVersion = versions.versions.jmh.get()
+                                }
 
                                 // Fix kotlinx-benchmarks bug
                                 afterEvaluate {

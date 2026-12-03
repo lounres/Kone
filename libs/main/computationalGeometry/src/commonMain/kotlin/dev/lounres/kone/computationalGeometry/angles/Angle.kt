@@ -7,7 +7,7 @@ package dev.lounres.kone.computationalGeometry.angles
 
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline
-import kotlin.math.PI
+import kotlin.math.TAU
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -17,9 +17,9 @@ import kotlin.math.sin
 public value class Angle internal constructor(internal val value: Double) {
     public companion object {
         public val zero: Angle = Angle(0.0)
-        public val right: Angle = Angle(PI / 2)
-        public val straight: Angle = Angle(PI)
-        public val full: Angle = Angle(PI * 2)
+        public val right: Angle = Angle(TAU / 4)
+        public val straight: Angle = Angle(TAU / 2)
+        public val full: Angle = Angle(TAU)
     }
 }
 
@@ -31,10 +31,10 @@ public operator fun Double.times(other: Angle): Angle = Angle(this * other.value
 public operator fun Angle.div(other: Double): Angle = Angle(this.value / other)
 
 public val Double.radians: Angle get() = Angle(this)
-public val Double.degrees: Angle get() = Angle(this / 180.0 * PI)
+public val Double.degrees: Angle get() = Angle(this / 360.0 * TAU)
 
 public fun Angle.inRadians(): Double = value
-public fun Angle.inDegrees(): Double = value / PI * 180.0
+public fun Angle.inDegrees(): Double = value / TAU * 360.0
 
 public fun cos(angle: Angle): Double = cos(angle.inRadians())
 public fun sin(angle: Angle): Double = sin(angle.inRadians())
