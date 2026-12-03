@@ -18,12 +18,12 @@ import org.jetbrains.kotlin.gradle.targets.js.ir.*
 import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsExec
 
 
-class KoneBenchmarksJsRunnerConfiguration(
-    val configurationName: String,
+public class KoneBenchmarksJsRunnerConfiguration(
+    public val configurationName: String,
     private val kotlinCompilation: KotlinJsIrCompilation,
 ) : KoneBenchmarkRunnerConfiguration {
-    companion object {
-        fun namedDomainObjectFactory(kotlinCompilation: KotlinJsIrCompilation) =
+    public companion object {
+        public fun namedDomainObjectFactory(kotlinCompilation: KotlinJsIrCompilation): NamedDomainObjectFactory<KoneBenchmarksJsRunnerConfiguration> =
             NamedDomainObjectFactory { KoneBenchmarksJsRunnerConfiguration(it, kotlinCompilation) }
     }
     
@@ -33,9 +33,9 @@ class KoneBenchmarksJsRunnerConfiguration(
     
     override fun getName(): String = configurationName
     
-    val taskName: Property<String> = kotlinCompilation.project.objects.property()
+    public val taskName: Property<String> = kotlinCompilation.project.objects.property()
     
-    fun configureRunnersTasks(block: DefaultTask.() -> Unit) {
+    public fun configureRunnersTasks(block: DefaultTask.() -> Unit) {
         val taskProviders = taskProviders
         if (taskProviders != null) {
             taskProviders.forEach { it.configure(block) }

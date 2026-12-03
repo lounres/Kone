@@ -9,7 +9,7 @@ import org.gradle.api.Project
 import org.jetbrains.kotlin.compiler.plugin.devkit.DevKitSupportPlugin
 
 
-class KoneCompilerPluginGradleWrapper : DevKitSupportPlugin(KonePluginInfo.PLUGIN_INFO) {
+public class KoneCompilerPluginGradleWrapper : DevKitSupportPlugin(KonePluginInfo.PLUGIN_INFO) {
     override fun apply(target: Project) {
         val extension = KoneBenchmarksRunnersGradleExtension(target)
         target.extensions.add("koneBenchmarksRunners", extension)

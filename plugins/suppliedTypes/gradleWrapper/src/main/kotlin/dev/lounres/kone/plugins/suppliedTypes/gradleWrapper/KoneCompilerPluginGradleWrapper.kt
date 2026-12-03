@@ -8,4 +8,4 @@ package dev.lounres.kone.plugins.suppliedTypes.gradleWrapper
 import org.jetbrains.kotlin.compiler.plugin.devkit.DevKitSupportPlugin
 
 
-class KoneCompilerPluginGradleWrapper : DevKitSupportPlugin(KonePluginInfo.PLUGIN_INFO)
+public class KoneCompilerPluginGradleWrapper : DevKitSupportPlugin(KonePluginInfo.PLUGIN_INFO)

@@ -20,31 +20,31 @@ import org.jetbrains.kotlin.gradle.targets.jvm.KotlinJvmTarget
 
 
 @JvmName("koneBenchmarksRunnersJvm")
-fun KotlinJvmCompilation.koneBenchmarksRunners(block: NamedDomainObjectContainer<KoneBenchmarksJvmRunnerConfiguration>.() -> Unit) {
+public fun KotlinJvmCompilation.koneBenchmarksRunners(block: NamedDomainObjectContainer<KoneBenchmarksJvmRunnerConfiguration>.() -> Unit) {
     project.the<KoneBenchmarksRunnersGradleExtension>()[this, KoneBenchmarksJvmRunnerConfiguration.namedDomainObjectFactory(this)].block()
 }
 
 @JvmName("koneBenchmarksRunnersJvm")
-fun KotlinJvmTarget.koneBenchmarksRunners(block: NamedDomainObjectContainer<KoneBenchmarksJvmRunnerConfiguration>.() -> Unit) {
+public fun KotlinJvmTarget.koneBenchmarksRunners(block: NamedDomainObjectContainer<KoneBenchmarksJvmRunnerConfiguration>.() -> Unit) {
     this.compilations.named(KotlinCompilation.MAIN_COMPILATION_NAME) { koneBenchmarksRunners(block) }
 }
 
 @JvmName("koneBenchmarksRunnersJs")
-fun KotlinJsIrCompilation.koneBenchmarksRunners(block: NamedDomainObjectContainer<KoneBenchmarksJsRunnerConfiguration>.() -> Unit) {
+public fun KotlinJsIrCompilation.koneBenchmarksRunners(block: NamedDomainObjectContainer<KoneBenchmarksJsRunnerConfiguration>.() -> Unit) {
     project.the<KoneBenchmarksRunnersGradleExtension>()[this, KoneBenchmarksJsRunnerConfiguration.namedDomainObjectFactory(this)].block()
 }
 
 @JvmName("koneBenchmarksRunnersJs")
-fun KotlinJsTargetDsl.koneBenchmarksRunners(block: NamedDomainObjectContainer<KoneBenchmarksJsRunnerConfiguration>.() -> Unit) {
+public fun KotlinJsTargetDsl.koneBenchmarksRunners(block: NamedDomainObjectContainer<KoneBenchmarksJsRunnerConfiguration>.() -> Unit) {
     this.compilations.named(KotlinCompilation.MAIN_COMPILATION_NAME) { this.koneBenchmarksRunners(block) }
 }
 
 @JvmName("koneBenchmarksRunnersNative")
-fun KotlinNativeCompilation.koneBenchmarksRunners(block: NamedDomainObjectContainer<KoneBenchmarksNativeRunnerConfiguration>.() -> Unit) {
+public fun KotlinNativeCompilation.koneBenchmarksRunners(block: NamedDomainObjectContainer<KoneBenchmarksNativeRunnerConfiguration>.() -> Unit) {
     project.the<KoneBenchmarksRunnersGradleExtension>()[this, KoneBenchmarksNativeRunnerConfiguration.namedDomainObjectFactory(this)].block()
 }
 
 @JvmName("koneBenchmarksRunnersNative")
-fun KotlinNativeTarget.koneBenchmarksRunners(block: NamedDomainObjectContainer<KoneBenchmarksNativeRunnerConfiguration>.() -> Unit) {
+public fun KotlinNativeTarget.koneBenchmarksRunners(block: NamedDomainObjectContainer<KoneBenchmarksNativeRunnerConfiguration>.() -> Unit) {
     this.compilations.named(KotlinCompilation.MAIN_COMPILATION_NAME) { this.koneBenchmarksRunners(block) }
 }

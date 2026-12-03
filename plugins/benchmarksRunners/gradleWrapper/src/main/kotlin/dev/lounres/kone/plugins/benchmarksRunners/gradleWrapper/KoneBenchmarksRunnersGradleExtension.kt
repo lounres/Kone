@@ -11,14 +11,14 @@ import org.jetbrains.kotlin.gradle.plugin.KotlinCompilation
 import kotlin.reflect.KClass
 
 
-open class KoneBenchmarksRunnersGradleExtension(val project: Project) {
+public open class KoneBenchmarksRunnersGradleExtension(public val project: Project) {
     private data class RunnersConfigurations(
         val container: ExtensiblePolymorphicDomainObjectContainer<KoneBenchmarkRunnerConfiguration>,
         val registeredClasses: MutableSet<Class<*>>
     )
     private val compilationToRunnersConfigurations = mutableMapOf<KotlinCompilation<*>, RunnersConfigurations>()
     
-    operator fun <C: KoneBenchmarkRunnerConfiguration> get(
+    public operator fun <C: KoneBenchmarkRunnerConfiguration> get(
         kotlinCompilation: KotlinCompilation<*>,
         configurationClass: Class<C>,
         configurationFactory: NamedDomainObjectFactory<C>,
@@ -38,7 +38,7 @@ open class KoneBenchmarksRunnersGradleExtension(val project: Project) {
                 container.containerWithType(configurationClass)
             }
     
-    operator fun <C: KoneBenchmarkRunnerConfiguration> get(
+    public operator fun <C: KoneBenchmarkRunnerConfiguration> get(
         kotlinCompilation: KotlinCompilation<*>,
         configurationKClass: KClass<C>,
         configurationFactory: NamedDomainObjectFactory<C>,
@@ -48,7 +48,7 @@ open class KoneBenchmarksRunnersGradleExtension(val project: Project) {
         configurationFactory = configurationFactory,
     )
     
-    inline operator fun <reified C: KoneBenchmarkRunnerConfiguration> get(
+    public inline operator fun <reified C: KoneBenchmarkRunnerConfiguration> get(
         kotlinCompilation: KotlinCompilation<*>,
         configurationFactory: NamedDomainObjectFactory<C>,
     ): NamedDomainObjectContainer<C> = get(
@@ -57,24 +57,24 @@ open class KoneBenchmarksRunnersGradleExtension(val project: Project) {
         configurationFactory = configurationFactory,
     )
     
-    inline operator fun <C: KoneBenchmarkRunnerConfiguration> KotlinCompilation<*>.invoke(
+    public inline operator fun <C: KoneBenchmarkRunnerConfiguration> KotlinCompilation<*>.invoke(
         configurationClass: Class<C>,
         configurationFactory: NamedDomainObjectFactory<C>,
         configurator: NamedDomainObjectContainer<C>.() -> Unit
     ): NamedDomainObjectContainer<C> = get(this, configurationClass, configurationFactory).apply(configurator)
     
-    inline operator fun <C: KoneBenchmarkRunnerConfiguration> KotlinCompilation<*>.invoke(
+    public inline operator fun <C: KoneBenchmarkRunnerConfiguration> KotlinCompilation<*>.invoke(
         configurationClass: KClass<C>,
         configurationFactory: NamedDomainObjectFactory<C>,
         configurator: NamedDomainObjectContainer<C>.() -> Unit
     ): NamedDomainObjectContainer<C> = get(this, configurationClass, configurationFactory).apply(configurator)
     
-    inline operator fun <reified C: KoneBenchmarkRunnerConfiguration> KotlinCompilation<*>.invoke(
+    public inline operator fun <reified C: KoneBenchmarkRunnerConfiguration> KotlinCompilation<*>.invoke(
         configurationFactory: NamedDomainObjectFactory<C>,
         configurator: NamedDomainObjectContainer<C>.() -> Unit
     ): NamedDomainObjectContainer<C> = get(this, configurationFactory).apply(configurator)
     
-    fun finalizeCurrentConfigurations() {
+    public fun finalizeCurrentConfigurations() {
         for ((runnerConfigurationsContainer = container) in compilationToRunnersConfigurations.values) {
             for (configuration in runnerConfigurationsContainer.names.map { runnerConfigurationsContainer[it] }) {
                 configuration.finalize()

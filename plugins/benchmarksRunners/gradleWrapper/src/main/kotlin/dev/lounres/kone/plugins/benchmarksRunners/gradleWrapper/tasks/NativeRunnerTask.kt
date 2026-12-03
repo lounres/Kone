@@ -20,12 +20,12 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType
 import org.jetbrains.kotlin.konan.target.HostManager
 
 
-class KoneBenchmarksNativeRunnerConfiguration(
-    val configurationName: String,
+public class KoneBenchmarksNativeRunnerConfiguration(
+    public val configurationName: String,
     private val kotlinCompilation: KotlinNativeCompilation,
 ) : KoneBenchmarkRunnerConfiguration {
-    companion object {
-        fun namedDomainObjectFactory(kotlinCompilation: KotlinNativeCompilation) =
+    public companion object {
+        public fun namedDomainObjectFactory(kotlinCompilation: KotlinNativeCompilation): NamedDomainObjectFactory<KoneBenchmarksNativeRunnerConfiguration> =
             NamedDomainObjectFactory { KoneBenchmarksNativeRunnerConfiguration(it, kotlinCompilation) }
         
         private val buildTypes: List<NativeBuildType> = NativeBuildType.entries
@@ -38,9 +38,9 @@ class KoneBenchmarksNativeRunnerConfiguration(
     
     override fun getName(): String = configurationName
     
-    val taskName: Property<String> = kotlinCompilation.project.objects.property()
+    public val taskName: Property<String> = kotlinCompilation.project.objects.property()
     
-    fun configureRunnersTasks(block: Exec.() -> Unit) {
+    public fun configureRunnersTasks(block: Exec.() -> Unit) {
         val taskProviders = taskProviders
         if (taskProviders != null) {
             taskProviders.forEach { it.configure(block) }

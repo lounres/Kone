@@ -18,12 +18,12 @@ import org.gradle.kotlin.dsl.register
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinJvmCompilation
 
 
-class KoneBenchmarksJvmRunnerConfiguration(
-    val configurationName: String,
+public class KoneBenchmarksJvmRunnerConfiguration(
+    public val configurationName: String,
     private val kotlinCompilation: KotlinJvmCompilation,
 ) : KoneBenchmarkRunnerConfiguration {
-    companion object {
-        fun namedDomainObjectFactory(kotlinCompilation: KotlinJvmCompilation) =
+    public companion object {
+        public fun namedDomainObjectFactory(kotlinCompilation: KotlinJvmCompilation): NamedDomainObjectFactory<KoneBenchmarksJvmRunnerConfiguration> =
             NamedDomainObjectFactory { KoneBenchmarksJvmRunnerConfiguration(it, kotlinCompilation) }
     }
     
@@ -33,9 +33,9 @@ class KoneBenchmarksJvmRunnerConfiguration(
     
     override fun getName(): String = configurationName
     
-    val taskName: Property<String> = kotlinCompilation.project.objects.property()
+    public val taskName: Property<String> = kotlinCompilation.project.objects.property()
     
-    fun configureRunnersTasks(block: JavaExec.() -> Unit) {
+    public fun configureRunnersTasks(block: JavaExec.() -> Unit) {
         val taskProviders = taskProviders
         if (taskProviders != null) {
             taskProviders.forEach { it.configure(block) }

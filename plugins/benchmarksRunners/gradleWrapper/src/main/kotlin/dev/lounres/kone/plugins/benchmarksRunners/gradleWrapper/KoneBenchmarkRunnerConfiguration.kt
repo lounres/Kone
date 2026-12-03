@@ -10,10 +10,10 @@ import org.gradle.api.provider.MapProperty
 import org.gradle.api.provider.Property
 
 
-interface KoneBenchmarkRunnerConfiguration : Named {
-    val runnerName: Property<String>
+public interface KoneBenchmarkRunnerConfiguration : Named {
+    public val runnerName: Property<String>
     
-    val rawArguments: MapProperty<String, String>
+    public val rawArguments: MapProperty<String, String>
     
-    fun finalize()
+    public fun finalize()
 }
