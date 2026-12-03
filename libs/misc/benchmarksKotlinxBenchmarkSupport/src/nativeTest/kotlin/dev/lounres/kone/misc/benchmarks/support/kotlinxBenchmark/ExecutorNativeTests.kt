@@ -43,27 +43,20 @@ val ExecutorNativeTests by testSuite {
                 configurationName = "testConfiguration",
             ),
             benchmark = KotlinxBenchmarkBenchmark(
-                listOf(
-                    SuiteDescriptor(
-                        name = "testSuite",
-                        factory = { Test() },
-                        parametrize = { _, _ -> },
-                        setup = {},
-                        teardown = {},
-                        parameters = listOf(),
-                        defaultParameters = mapOf(),
-                    ).apply {
-                        add(
-                            BenchmarkDescriptorWithBlackholeParameter(
-                                name = "testBenchmark",
-                                suite = this,
-                                blackhole = Blackhole(),
-                                function = { blackhole ->
-                                    repeat(57) { blackhole.consume(it) }
-                                }
-                            )
-                        )
-                    }
+                KotlinxBenchmarkBenchmark.Suite(
+                    name = "testSuite",
+                    factory = { Test() },
+                    parametrize = { _, _ -> },
+                    setup = {},
+                    teardown = {},
+                    
+                    benchmarkName = "testBenchmark",
+                    function = { blackhole ->
+                        repeat(57) { blackhole.consume(it) }
+                    },
+                    
+                    parameters = listOf(),
+                    defaultParameters = mapOf(),
                 )
             ),
         )

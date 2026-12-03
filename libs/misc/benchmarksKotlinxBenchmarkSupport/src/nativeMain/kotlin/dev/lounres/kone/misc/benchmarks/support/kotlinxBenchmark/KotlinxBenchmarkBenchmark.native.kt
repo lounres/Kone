@@ -8,7 +8,6 @@ package dev.lounres.kone.misc.benchmarks.support.kotlinxBenchmark
 import kotlinx.benchmark.BenchmarkDescriptorWithBlackholeParameter
 import kotlinx.benchmark.BenchmarkTimeUnit
 import kotlinx.benchmark.Blackhole
-import kotlinx.benchmark.DefaultDescriptorParameters
 import kotlinx.benchmark.IterationTime
 import kotlinx.benchmark.Mode
 import kotlinx.benchmark.SuiteDescriptor
@@ -28,12 +27,12 @@ public actual class KotlinxBenchmarkBenchmark(public val suite: Suite<*>) {
         public val parameters: List<String>,
         public val defaultParameters: Map<String, List<String>>,
         
-        public val iterations: Int = DefaultDescriptorParameters.iterations,
-        public val warmups: Int = DefaultDescriptorParameters.warmups,
+        public val iterations: Int = 5,
+        public val warmups: Int = 5,
         
-        public val iterationTime: IterationTime = DefaultDescriptorParameters.iterationTime,
-        public val outputTimeUnit: BenchmarkTimeUnit = DefaultDescriptorParameters.outputTimeUnit,
-        public val mode: Mode = DefaultDescriptorParameters.mode,
+        public val iterationTime: IterationTime = IterationTime(10, BenchmarkTimeUnit.SECONDS),
+        public val outputTimeUnit: BenchmarkTimeUnit = BenchmarkTimeUnit.SECONDS,
+        public val mode: Mode = Mode.Throughput,
     )
 }
 
