@@ -8,7 +8,6 @@
 package dev.lounres.kone.plugins.benchmarksRunners.support.kotlinxBenchmark
 
 import dev.lounres.kone.misc.benchmarks.KoneBenchmarkExecutor
-import kotlinx.benchmark.BenchmarkProgress
 import org.openjdk.jmh.infra.BenchmarkParams
 import org.openjdk.jmh.infra.IterationParams
 import org.openjdk.jmh.results.BenchmarkResult
