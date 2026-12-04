@@ -41,10 +41,7 @@ import dev.lounres.kone.relations.Order
 
 val SchurDecompositionImplementationsTests by testSuite {
     testSuite("real case") {
-        typealias Number = Double
-        typealias Matrix = MDList2<Number>
-
-        val inputs = KoneList.of<Matrix>(
+        val inputs = KoneList.of<RMatrix>(
             MDList2.of(
                 rowNumber = 2u,
                 columnNumber = 2u,
@@ -114,29 +111,29 @@ val SchurDecompositionImplementationsTests by testSuite {
             Algorithm(
                 name = "via Golub and Van Loan",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
-                    MatrixFactory.setViaDefault<Number>()
-                    MatrixCategoryOverField.setViaDefault<Number, Matrix>()
-                    MatrixProductComputer.setViaDefault<Number, Matrix>()
-                    TransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    HessenbergDecompositionComputer.setViaHouseholder<Number, Matrix>()
-                    SchurDecompositionComputer.setViaGolubVanLoan<Number, Matrix>(tolerance = 1E-10)
+                    MatrixFactory.setViaDefault<RNumber>()
+                    MatrixCategoryOverField.setViaDefault<RNumber, RMatrix>()
+                    MatrixProductComputer.setViaDefault<RNumber, RMatrix>()
+                    TransposeMatrixComputer.setViaDefault<RNumber, RMatrix>()
+                    HessenbergDecompositionComputer.setViaHouseholder<RNumber, RMatrix>()
+                    SchurDecompositionComputer.setViaGolubVanLoan<RNumber, RMatrix>(tolerance = 1E-10)
                 }
             )
         )
         
         for ((name, koneContextRegistry) in algorithms) testSuite(name) {
             koneContextRegistry.koneLocalUnwrap(
-                Field.Key<Number>(),
-                Equality.Key<Number>(),
-                Order.Key<Number>(),
-                MatrixCategoryOverField.Key<Number, Matrix>(),
-                MatrixProductComputer.Key<Number, Matrix>(),
-                TransposeMatrixComputer.Key<Number, Matrix>(),
-                SchurDecompositionComputer.Key<Number, Matrix>(),
+                Field.Key<RNumber>(),
+                Equality.Key<RNumber>(),
+                Order.Key<RNumber>(),
+                MatrixCategoryOverField.Key<RNumber, RMatrix>(),
+                MatrixProductComputer.Key<RNumber, RMatrix>(),
+                TransposeMatrixComputer.Key<RNumber, RMatrix>(),
+                SchurDecompositionComputer.Key<RNumber, RMatrix>(),
             )
             for ((val index, val input = value) in inputs.withIndex()) test("input #$index") {
                 AssertionScope.withClue(
@@ -189,11 +186,7 @@ val SchurDecompositionImplementationsTests by testSuite {
     }
 
     testSuite("complex case") {
-        typealias Number = Double
-        typealias CNumber = ComplexNumber<Number>
-        typealias Matrix = MDList2<CNumber>
-
-        val inputs = KoneList.of<Matrix>(
+        val inputs = KoneList.of<CMatrix>(
             MDList2.of(
                 rowNumber = 2u,
                 columnNumber = 2u,
@@ -287,34 +280,34 @@ val SchurDecompositionImplementationsTests by testSuite {
             Algorithm(
                 name = "via Golub and Van Loan",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    ComplexNumber.setFieldExtensionOver<Number>()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
-                    ComplexNumber.setEquality<Number>()
+                    RNumber.setSafeField()
+                    ComplexNumber.setFieldExtensionOver<RNumber>()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
+                    ComplexNumber.setEquality<RNumber>()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
-                    SquareRootsComputer.setViaDefaultForComplexNumbers<Number>()
+                    SquareRootsComputer.setViaDefaultForComplexNumbers<RNumber>()
                     MatrixFactory.setViaDefault<CNumber>()
-                    MatrixCategoryOverField.setViaDefault<CNumber, Matrix>()
-                    MatrixProductComputer.setViaDefault<CNumber, Matrix>()
-                    ConjugateTransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    HessenbergDecompositionComputer.setViaHouseholderForComplexNumbers<Number, Matrix>()
-                    SchurDecompositionComputer.setViaGolubVanLoanForComplexNumbers<Number, Matrix>(tolerance = 1E-17)
+                    MatrixCategoryOverField.setViaDefault<CNumber, CMatrix>()
+                    MatrixProductComputer.setViaDefault<CNumber, CMatrix>()
+                    ConjugateTransposeMatrixComputer.setViaDefault<RNumber, CMatrix>()
+                    HessenbergDecompositionComputer.setViaHouseholderForComplexNumbers<RNumber, CMatrix>()
+                    SchurDecompositionComputer.setViaGolubVanLoanForComplexNumbers<RNumber, CMatrix>(tolerance = 1E-17)
                 }
             )
         )
         
         for ((name, koneContextRegistry) in algorithms) testSuite(name) {
             koneContextRegistry.koneLocalUnwrap(
-                Field.Key<Number>(),
-                Order.Key<Number>(),
-                PositiveSquareRootComputer.Key<Number>(),
+                Field.Key<RNumber>(),
+                Order.Key<RNumber>(),
+                PositiveSquareRootComputer.Key<RNumber>(),
                 Equality.Key<CNumber>(),
-                FieldExtension.Key<Number, CNumber>(),
-                MatrixCategoryOverField.Key<CNumber, Matrix>(),
-                MatrixProductComputer.Key<CNumber, Matrix>(),
-                ConjugateTransposeMatrixComputer.Key<Number, Matrix>(),
-                SchurDecompositionComputer.Key<CNumber, Matrix>(),
+                FieldExtension.Key<RNumber, CNumber>(),
+                MatrixCategoryOverField.Key<CNumber, CMatrix>(),
+                MatrixProductComputer.Key<CNumber, CMatrix>(),
+                ConjugateTransposeMatrixComputer.Key<RNumber, CMatrix>(),
+                SchurDecompositionComputer.Key<CNumber, CMatrix>(),
             )
             for ((val index, val input = value) in inputs.withIndex()) test("input #$index") {
                 AssertionScope.withClue(

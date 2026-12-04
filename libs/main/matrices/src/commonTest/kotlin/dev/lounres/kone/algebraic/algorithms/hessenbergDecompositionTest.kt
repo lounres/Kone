@@ -37,9 +37,7 @@ import dev.lounres.kone.relations.Order
 
 val HessenbergDecompositionImplementationsTests by testSuite {
     testSuite("real case") {
-        typealias Number = Double
-        
-        val inputs = KoneList.of<MDList2<Number>>(
+        val inputs = KoneList.of<MDList2<RNumber>>(
             MDList2.of(
                 rowNumber = 2u,
                 columnNumber = 2u,
@@ -79,30 +77,30 @@ val HessenbergDecompositionImplementationsTests by testSuite {
             Algorithm(
                 name = "via Householder",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
-                    MatrixFactory.setViaDefault<Number>()
-                    MatrixCategoryOverField.setViaDefault<Number, MDList2<Number>>()
-                    MatrixProductComputer.setViaDefault<Number, MDList2<Number>>()
-                    TransposeMatrixComputer.setViaDefault<Number, MDList2<Number>>()
-                    InverseMatrixComputer.setViaGaussianElimination<Number, MDList2<Number>>()
-                    HessenbergDecompositionComputer.setViaHouseholder<Number, MDList2<Number>>()
+                    MatrixFactory.setViaDefault<RNumber>()
+                    MatrixCategoryOverField.setViaDefault<RNumber, MDList2<RNumber>>()
+                    MatrixProductComputer.setViaDefault<RNumber, MDList2<RNumber>>()
+                    TransposeMatrixComputer.setViaDefault<RNumber, MDList2<RNumber>>()
+                    InverseMatrixComputer.setViaGaussianElimination<RNumber, MDList2<RNumber>>()
+                    HessenbergDecompositionComputer.setViaHouseholder<RNumber, MDList2<RNumber>>()
                 },
             ),
         )
         
         for ((name, koneContextRegistry) in algorithms) testSuite(name) {
             koneContextRegistry.koneLocalUnwrap(
-                Field.Key<Number>(),
-                Equality.Key<Number>(),
-                Order.Key<Number>(),
-                MatrixCategoryOverField.Key<Number, MDList2<Number>>(),
-                MatrixProductComputer.Key<Number, MDList2<Number>>(),
-                TransposeMatrixComputer.Key<Number, MDList2<Number>>(),
-                InverseMatrixComputer.Key<Number, MDList2<Number>>(),
-                HessenbergDecompositionComputer.Key<Number, MDList2<Number>>(),
+                Field.Key<RNumber>(),
+                Equality.Key<RNumber>(),
+                Order.Key<RNumber>(),
+                MatrixCategoryOverField.Key<RNumber, MDList2<RNumber>>(),
+                MatrixProductComputer.Key<RNumber, MDList2<RNumber>>(),
+                TransposeMatrixComputer.Key<RNumber, MDList2<RNumber>>(),
+                InverseMatrixComputer.Key<RNumber, MDList2<RNumber>>(),
+                HessenbergDecompositionComputer.Key<RNumber, MDList2<RNumber>>(),
             )
             for ((val index, val input = value) in inputs.withIndex()) test("input #$index") {
                 AssertionScope.withClue(
@@ -155,11 +153,7 @@ val HessenbergDecompositionImplementationsTests by testSuite {
     }
     
     testSuite("complex case") {
-        typealias Number = Double
-        typealias CNumber = ComplexNumber<Number>
-        typealias Matrix = MDList2<CNumber>
-        
-        val inputs = KoneList.of<Matrix>(
+        val inputs = KoneList.of<CMatrix>(
             MDList2.of(
                 rowNumber = 2u,
                 columnNumber = 2u,
@@ -241,34 +235,34 @@ val HessenbergDecompositionImplementationsTests by testSuite {
             Algorithm(
                 name = "via Householder",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
-                    ComplexNumber.setFieldExtensionOver<Number>()
-                    ComplexNumber.setEquality<Number>()
+                    ComplexNumber.setFieldExtensionOver<RNumber>()
+                    ComplexNumber.setEquality<RNumber>()
                     MatrixFactory.setViaDefault<CNumber>()
-                    MatrixCategoryOverField.setViaDefault<CNumber, Matrix>()
-                    MatrixProductComputer.setViaDefault<CNumber, Matrix>()
-                    ConjugateTransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    InverseMatrixComputer.setViaGaussianElimination<CNumber, Matrix>()
-                    HessenbergDecompositionComputer.setViaHouseholderForComplexNumbers<Number, Matrix>()
+                    MatrixCategoryOverField.setViaDefault<CNumber, CMatrix>()
+                    MatrixProductComputer.setViaDefault<CNumber, CMatrix>()
+                    ConjugateTransposeMatrixComputer.setViaDefault<RNumber, CMatrix>()
+                    InverseMatrixComputer.setViaGaussianElimination<CNumber, CMatrix>()
+                    HessenbergDecompositionComputer.setViaHouseholderForComplexNumbers<RNumber, CMatrix>()
                 }
             ),
         )
         
         for ((name, koneContextRegistry) in algorithms) testSuite(name) {
             koneContextRegistry.koneLocalUnwrap(
-                Field.Key<Number>(),
-                Order.Key<Number>(),
-                PositiveSquareRootComputer.Key<Number>(),
+                Field.Key<RNumber>(),
+                Order.Key<RNumber>(),
+                PositiveSquareRootComputer.Key<RNumber>(),
                 Equality.Key<CNumber>(),
-                FieldExtension.Key<Number, CNumber>(),
-                MatrixCategoryOverField.Key<CNumber, Matrix>(),
-                MatrixProductComputer.Key<CNumber, Matrix>(),
-                ConjugateTransposeMatrixComputer.Key<Number, Matrix>(),
-                InverseMatrixComputer.Key<CNumber, Matrix>(),
-                HessenbergDecompositionComputer.Key<CNumber, Matrix>(),
+                FieldExtension.Key<RNumber, CNumber>(),
+                MatrixCategoryOverField.Key<CNumber, CMatrix>(),
+                MatrixProductComputer.Key<CNumber, CMatrix>(),
+                ConjugateTransposeMatrixComputer.Key<RNumber, CMatrix>(),
+                InverseMatrixComputer.Key<CNumber, CMatrix>(),
+                HessenbergDecompositionComputer.Key<CNumber, CMatrix>(),
             )
             for ((val index, val input = value) in inputs.withIndex()) test("input #$index") {
                 AssertionScope.withClue(

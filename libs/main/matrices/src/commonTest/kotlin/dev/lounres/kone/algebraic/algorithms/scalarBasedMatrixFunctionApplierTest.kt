@@ -198,12 +198,10 @@ val ScalarBasedMatrixFunctionApplierImplementationsTests by testSuite {
 //    }
     
     testSuite("complex case") {
-        typealias Number = Double
-        
         data class TestData(
-            val input: MDList2<ComplexNumber<Number>>,
-            val exponentOutput: MDList2<ComplexNumber<Number>>,
-            val squareOutput: MDList2<ComplexNumber<Number>>,
+            val input: CMatrix,
+            val exponentOutput: CMatrix,
+            val squareOutput: CMatrix,
         )
         
         val inputs = KoneList.of<TestData>(
@@ -489,22 +487,22 @@ val ScalarBasedMatrixFunctionApplierImplementationsTests by testSuite {
                 name = "via Schur and Parlett",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
                     val koneContextRegistry by lazy { contextOf<KoneContextRegistry.Provider>().get() }
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
-                    ComplexNumber.setFieldExtensionOver<Number>()
-                    ComplexNumber.setEquality<Number>()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
+                    ComplexNumber.setFieldExtensionOver<RNumber>()
+                    ComplexNumber.setEquality<RNumber>()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
-                    SquareRootsComputer.setViaDefaultForComplexNumbers<Number>()
-                    MatrixFactory.setViaDefault<ComplexNumber<Number>>()
-                    MatrixCategoryOverField.setViaDefault<ComplexNumber<Number>, MDList2<ComplexNumber<Number>>>()
-                    MatrixProductComputer.setViaDefault<ComplexNumber<Number>, MDList2<ComplexNumber<Number>>>()
-                    IsDiagonalMatrixChecker.setViaDefault<ComplexNumber<Number>, MDList2<ComplexNumber<Number>>>()
-                    InverseMatrixComputer.setViaGaussianElimination<ComplexNumber<Number>, MDList2<ComplexNumber<Number>>>()
-                    ConjugateTransposeMatrixComputer.setViaDefault<Number, MDList2<ComplexNumber<Number>>>()
-                    HessenbergDecompositionComputer.setViaHouseholderForComplexNumbers<Number, MDList2<ComplexNumber<Number>>>()
-                    SchurDecompositionComputer.setViaGolubVanLoanForComplexNumbers<Number, MDList2<ComplexNumber<Number>>>(tolerance = 1E-17)
-                    ScalarBasedMatrixFunctionApplier.setViaSchurParlettForComplexNumbers<Number, MDList2<ComplexNumber<Number>>, ScalarBaseForMatrixFunctionWithComplexNumberConvexHullBound<Number>>(
+                    SquareRootsComputer.setViaDefaultForComplexNumbers<RNumber>()
+                    MatrixFactory.setViaDefault<CNumber>()
+                    MatrixCategoryOverField.setViaDefault<CNumber, CMatrix>()
+                    MatrixProductComputer.setViaDefault<CNumber, CMatrix>()
+                    IsDiagonalMatrixChecker.setViaDefault<CNumber, CMatrix>()
+                    InverseMatrixComputer.setViaGaussianElimination<CNumber, CMatrix>()
+                    ConjugateTransposeMatrixComputer.setViaDefault<RNumber, CMatrix>()
+                    HessenbergDecompositionComputer.setViaHouseholderForComplexNumbers<RNumber, CMatrix>()
+                    SchurDecompositionComputer.setViaGolubVanLoanForComplexNumbers<RNumber, CMatrix>(tolerance = 1E-17)
+                    ScalarBasedMatrixFunctionApplier.setViaSchurParlettForComplexNumbers<RNumber, CMatrix, ScalarBaseForMatrixFunctionWithComplexNumberConvexHullBound<RNumber>>(
                         atomicBlockImageComputationTolerance = 1E-17,
                         blockingParameter = 0.1,
                     )
@@ -513,21 +511,21 @@ val ScalarBasedMatrixFunctionApplierImplementationsTests by testSuite {
         )
         
         val scalarFunctionsKoneContextRegistry = KoneContextRegistry.buildWithProvider {
-            Number.setSafeField()
-            Number.setSafeOrder()
+            RNumber.setSafeField()
+            RNumber.setSafeOrder()
             ExponentComputer.setViaDefaultForDouble()
             SineComputer.setViaDefaultForDouble()
             CosineComputer.setViaDefaultForDouble()
-            ExponentComputer.setViaDefaultForComplexNumbers<Number>()
-            ScalarBaseForMatrixFunctionWithComplexNumberConvexHullBound.setExponentViaDefault<Number>()
+            ExponentComputer.setViaDefaultForComplexNumbers<RNumber>()
+            ScalarBaseForMatrixFunctionWithComplexNumberConvexHullBound.setExponentViaDefault<RNumber>()
         }
         
-        val exponentFunction = scalarFunctionsKoneContextRegistry[ScalarBaseForMatrixExponentWithComplexNumberConvexHullBoundKey<Number>()]
-        val squareFunction = object : ScalarBaseForMatrixFunctionWithComplexNumberConvexHullBound<Number> {
+        val exponentFunction = scalarFunctionsKoneContextRegistry[ScalarBaseForMatrixExponentWithComplexNumberConvexHullBoundKey<RNumber>()]
+        val squareFunction = object : ScalarBaseForMatrixFunctionWithComplexNumberConvexHullBound<RNumber> {
             private val numberField = Double.safeField()
             private val complexNumberFieldExtension = ComplexNumber.fieldExtensionOver(numberField)
             private val positiveSquareRootComputer = PositiveSquareRootComputer.viaDefaultForDouble()
-            override fun evaluate(derivativeOrder: UInt, value: ComplexNumber<Number>): ComplexNumber<Number> {
+            override fun evaluate(derivativeOrder: UInt, value: CNumber): CNumber {
                 KoneContext.localUnwrap(complexNumberFieldExtension)
                 return when (derivativeOrder) {
                     0u -> value * value
@@ -535,7 +533,7 @@ val ScalarBasedMatrixFunctionApplierImplementationsTests by testSuite {
                     else -> complexNumberFieldExtension.zero
                 }
             }
-            override fun bound(derivativeOrder: UInt, convexHullVertices: KoneIterable<ComplexNumber<Number>>): Number =
+            override fun bound(derivativeOrder: UInt, convexHullVertices: KoneIterable<CNumber>): RNumber =
                 context(numberField, positiveSquareRootComputer) {
                     when (derivativeOrder) {
                         0u -> convexHullVertices.maxOf { it.norm() }
@@ -547,12 +545,12 @@ val ScalarBasedMatrixFunctionApplierImplementationsTests by testSuite {
         
         for (algorithm in algorithms) testSuite(algorithm.name) {
             algorithm.koneContextRegistry.koneLocalUnwrap(
-                Field.Key<Number>(),
-                Order.Key<Number>(),
-                PositiveSquareRootComputer.Key<Number>(),
-                FieldExtension.Key<Number, ComplexNumber<Number>>(),
-                SchurDecompositionComputer.Key<ComplexNumber<Number>, MDList2<ComplexNumber<Number>>>(),
-                ScalarBasedMatrixFunctionApplier.Key<ComplexNumber<Number>, MDList2<ComplexNumber<Number>>, ScalarBaseForMatrixFunctionWithComplexNumberConvexHullBound<Number>>(),
+                Field.Key<RNumber>(),
+                Order.Key<RNumber>(),
+                PositiveSquareRootComputer.Key<RNumber>(),
+                FieldExtension.Key<RNumber, CNumber>(),
+                SchurDecompositionComputer.Key<CNumber, CMatrix>(),
+                ScalarBasedMatrixFunctionApplier.Key<CNumber, CMatrix, ScalarBaseForMatrixFunctionWithComplexNumberConvexHullBound<RNumber>>(),
             )
             for ((val index, val input = value) in inputs.withIndex()) testSuite("input #$index") {
                 (val input, val exponentOutput, val squareOutput) = input

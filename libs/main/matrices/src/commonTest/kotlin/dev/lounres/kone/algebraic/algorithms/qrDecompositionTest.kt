@@ -39,10 +39,7 @@ import dev.lounres.kone.relations.Order
 
 val QRDecompositionImplementationsTests by testSuite {
     testSuite("real case") {
-        typealias Number = Double
-        typealias Matrix = MDList2<Number>
-        
-        val inputs = KoneList.of<Matrix>(
+        val inputs = KoneList.of<RMatrix>(
             MDList2.of(
                 rowNumber = 2u,
                 columnNumber = 2u,
@@ -82,45 +79,45 @@ val QRDecompositionImplementationsTests by testSuite {
             Algorithm(
                 name = "via Gram-Schmidt",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
-                    MatrixFactory.setViaDefault<Number>()
-                    MatrixCategoryOverField.setViaDefault<Number, Matrix>()
-                    MatrixProductComputer.setViaDefault<Number, Matrix>()
-                    TransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    InverseMatrixComputer.setViaGaussianElimination<Number, Matrix>()
-                    QRDecompositionComputer.setViaGramSchmidt<Number, Matrix>()
+                    MatrixFactory.setViaDefault<RNumber>()
+                    MatrixCategoryOverField.setViaDefault<RNumber, RMatrix>()
+                    MatrixProductComputer.setViaDefault<RNumber, RMatrix>()
+                    TransposeMatrixComputer.setViaDefault<RNumber, RMatrix>()
+                    InverseMatrixComputer.setViaGaussianElimination<RNumber, RMatrix>()
+                    QRDecompositionComputer.setViaGramSchmidt<RNumber, RMatrix>()
                 },
             ),
             Algorithm(
                 name = "via Householder",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
-                    MatrixFactory.setViaDefault<Number>()
-                    MatrixCategoryOverField.setViaDefault<Number, Matrix>()
-                    MatrixProductComputer.setViaDefault<Number, Matrix>()
-                    TransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    InverseMatrixComputer.setViaGaussianElimination<Number, Matrix>()
-                    QRDecompositionComputer.setViaHouseholder<Number, Matrix>()
+                    MatrixFactory.setViaDefault<RNumber>()
+                    MatrixCategoryOverField.setViaDefault<RNumber, RMatrix>()
+                    MatrixProductComputer.setViaDefault<RNumber, RMatrix>()
+                    TransposeMatrixComputer.setViaDefault<RNumber, RMatrix>()
+                    InverseMatrixComputer.setViaGaussianElimination<RNumber, RMatrix>()
+                    QRDecompositionComputer.setViaHouseholder<RNumber, RMatrix>()
                 },
             ),
         )
         
         for ((name, koneContextRegistry) in algorithms) testSuite(name) {
             koneContextRegistry.koneLocalUnwrap(
-                Field.Key<Number>(),
-                Equality.Key<Number>(),
-                Order.Key<Number>(),
-                MatrixCategoryOverField.Key<Number, Matrix>(),
-                MatrixProductComputer.Key<Number, Matrix>(),
-                TransposeMatrixComputer.Key<Number, Matrix>(),
-                InverseMatrixComputer.Key<Number, Matrix>(),
-                QRDecompositionComputer.Key<Number, Matrix>(),
+                Field.Key<RNumber>(),
+                Equality.Key<RNumber>(),
+                Order.Key<RNumber>(),
+                MatrixCategoryOverField.Key<RNumber, RMatrix>(),
+                MatrixProductComputer.Key<RNumber, RMatrix>(),
+                TransposeMatrixComputer.Key<RNumber, RMatrix>(),
+                InverseMatrixComputer.Key<RNumber, RMatrix>(),
+                QRDecompositionComputer.Key<RNumber, RMatrix>(),
             )
             for ((val index, val input = value) in inputs.withIndex()) test("input #$index") {
                 AssertionScope.withClue(
@@ -166,11 +163,7 @@ val QRDecompositionImplementationsTests by testSuite {
     }
     
     testSuite("complex case") {
-        typealias Number = Double
-        typealias CNumber = ComplexNumber<Number>
-        typealias Matrix = MDList2<CNumber>
-        
-        val inputs = KoneList.of<Matrix>(
+        val inputs = KoneList.of<CMatrix>(
             MDList2.of(
                 rowNumber = 2u,
                 columnNumber = 2u,
@@ -252,51 +245,51 @@ val QRDecompositionImplementationsTests by testSuite {
             Algorithm(
                 name = "via Gram-Schmidt",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
-                    ComplexNumber.setFieldExtensionOver<Number>()
-                    ComplexNumber.setEquality<Number>()
+                    ComplexNumber.setFieldExtensionOver<RNumber>()
+                    ComplexNumber.setEquality<RNumber>()
                     MatrixFactory.setViaDefault<CNumber>()
-                    MatrixCategoryOverField.setViaDefault<CNumber, Matrix>()
-                    MatrixProductComputer.setViaDefault<CNumber, Matrix>()
-                    ConjugateTransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    InverseMatrixComputer.setViaGaussianElimination<CNumber, Matrix>()
-                    QRDecompositionComputer.setViaGramSchmidtForComplexNumbers<Number, Matrix>()
+                    MatrixCategoryOverField.setViaDefault<CNumber, CMatrix>()
+                    MatrixProductComputer.setViaDefault<CNumber, CMatrix>()
+                    ConjugateTransposeMatrixComputer.setViaDefault<RNumber, CMatrix>()
+                    InverseMatrixComputer.setViaGaussianElimination<CNumber, CMatrix>()
+                    QRDecompositionComputer.setViaGramSchmidtForComplexNumbers<RNumber, CMatrix>()
                 },
             ),
             Algorithm(
                 name = "via Householder",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
-                    ComplexNumber.setFieldExtensionOver<Number>()
-                    ComplexNumber.setEquality<Number>()
+                    ComplexNumber.setFieldExtensionOver<RNumber>()
+                    ComplexNumber.setEquality<RNumber>()
                     MatrixFactory.setViaDefault<CNumber>()
-                    MatrixCategoryOverField.setViaDefault<CNumber, Matrix>()
-                    MatrixProductComputer.setViaDefault<CNumber, Matrix>()
-                    ConjugateTransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    InverseMatrixComputer.setViaGaussianElimination<CNumber, Matrix>()
-                    QRDecompositionComputer.setViaHouseholderForComplexNumbers<Number, Matrix>()
+                    MatrixCategoryOverField.setViaDefault<CNumber, CMatrix>()
+                    MatrixProductComputer.setViaDefault<CNumber, CMatrix>()
+                    ConjugateTransposeMatrixComputer.setViaDefault<RNumber, CMatrix>()
+                    InverseMatrixComputer.setViaGaussianElimination<CNumber, CMatrix>()
+                    QRDecompositionComputer.setViaHouseholderForComplexNumbers<RNumber, CMatrix>()
                 },
             ),
         )
         
         for ((name, koneContextRegistry) in algorithms) testSuite(name) {
             koneContextRegistry.koneLocalUnwrap(
-                Field.Key<Number>(),
-                Order.Key<Number>(),
-                PositiveSquareRootComputer.Key<Number>(),
+                Field.Key<RNumber>(),
+                Order.Key<RNumber>(),
+                PositiveSquareRootComputer.Key<RNumber>(),
                 Equality.Key<CNumber>(),
-                FieldExtension.Key<Number, CNumber>(),
-                MatrixCategoryOverField.Key<CNumber, Matrix>(),
-                MatrixProductComputer.Key<CNumber, Matrix>(),
-                ConjugateTransposeMatrixComputer.Key<Number, Matrix>(),
-                InverseMatrixComputer.Key<CNumber, Matrix>(),
-                QRDecompositionComputer.Key<CNumber, Matrix>(),
+                FieldExtension.Key<RNumber, CNumber>(),
+                MatrixCategoryOverField.Key<CNumber, CMatrix>(),
+                MatrixProductComputer.Key<CNumber, CMatrix>(),
+                ConjugateTransposeMatrixComputer.Key<RNumber, CMatrix>(),
+                InverseMatrixComputer.Key<CNumber, CMatrix>(),
+                QRDecompositionComputer.Key<CNumber, CMatrix>(),
             )
             for ((val index, val input = value) in inputs.withIndex()) test("input #$index") {
                 AssertionScope.withClue(

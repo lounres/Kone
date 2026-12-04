@@ -39,10 +39,7 @@ import dev.lounres.kone.relations.Order
 
 val LDLDecompositionImplementationsTests by testSuite {
     testSuite("real case") {
-        typealias Number = Double
-        typealias Matrix = MDList2<Number>
-        
-        val inputs = KoneList.of<Matrix>(
+        val inputs = KoneList.of<RMatrix>(
             MDList2.of(
                 rowNumber = 2u,
                 columnNumber = 2u,
@@ -73,52 +70,52 @@ val LDLDecompositionImplementationsTests by testSuite {
             Algorithm(
                 name = "via Cholesky",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
-                    MatrixFactory.setViaDefault<Number>()
-                    MatrixCategoryOverField.setViaDefault<Number, Matrix>()
-                    MatrixProductComputer.setViaDefault<Number, Matrix>()
-                    TransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    LDLDecompositionComputer.setViaCholesky<Number, Matrix>()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
+                    MatrixFactory.setViaDefault<RNumber>()
+                    MatrixCategoryOverField.setViaDefault<RNumber, RMatrix>()
+                    MatrixProductComputer.setViaDefault<RNumber, RMatrix>()
+                    TransposeMatrixComputer.setViaDefault<RNumber, RMatrix>()
+                    LDLDecompositionComputer.setViaCholesky<RNumber, RMatrix>()
                 },
             ),
             Algorithm(
                 name = "via Cholesky and Banachiewicz",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
-                    MatrixFactory.setViaDefault<Number>()
-                    MatrixCategoryOverField.setViaDefault<Number, Matrix>()
-                    MatrixProductComputer.setViaDefault<Number, Matrix>()
-                    TransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    LDLDecompositionComputer.setViaCholeskyBanachiewicz<Number, Matrix>()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
+                    MatrixFactory.setViaDefault<RNumber>()
+                    MatrixCategoryOverField.setViaDefault<RNumber, RMatrix>()
+                    MatrixProductComputer.setViaDefault<RNumber, RMatrix>()
+                    TransposeMatrixComputer.setViaDefault<RNumber, RMatrix>()
+                    LDLDecompositionComputer.setViaCholeskyBanachiewicz<RNumber, RMatrix>()
                 },
             ),
             Algorithm(
                 name = "via Cholesky and Crout",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
-                    MatrixFactory.setViaDefault<Number>()
-                    MatrixCategoryOverField.setViaDefault<Number, Matrix>()
-                    MatrixProductComputer.setViaDefault<Number, Matrix>()
-                    TransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    LDLDecompositionComputer.setViaCholeskyCrout<Number, Matrix>()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
+                    MatrixFactory.setViaDefault<RNumber>()
+                    MatrixCategoryOverField.setViaDefault<RNumber, RMatrix>()
+                    MatrixProductComputer.setViaDefault<RNumber, RMatrix>()
+                    TransposeMatrixComputer.setViaDefault<RNumber, RMatrix>()
+                    LDLDecompositionComputer.setViaCholeskyCrout<RNumber, RMatrix>()
                 },
             ),
         )
         
         for ((name, koneContextRegistry) in algorithms) testSuite(name) {
             koneContextRegistry.koneLocalUnwrap(
-                Field.Key<Number>(),
-                Equality.Key<Number>(),
-                Order.Key<Number>(),
-                MatrixProductComputer.Key<Number, Matrix>(),
-                TransposeMatrixComputer.Key<Number, Matrix>(),
-                LDLDecompositionComputer.Key<Number, Matrix>(),
+                Field.Key<RNumber>(),
+                Equality.Key<RNumber>(),
+                Order.Key<RNumber>(),
+                MatrixProductComputer.Key<RNumber, RMatrix>(),
+                TransposeMatrixComputer.Key<RNumber, RMatrix>(),
+                LDLDecompositionComputer.Key<RNumber, RMatrix>(),
             )
             for ((index, input = value) in inputs.withIndex()) test("input #$index") {
                 AssertionScope.withClue(
@@ -172,11 +169,7 @@ val LDLDecompositionImplementationsTests by testSuite {
     }
     
     testSuite("imaginary case") {
-        typealias Number = Double
-        typealias CNumber = ComplexNumber<Number>
-        typealias Matrix = MDList2<CNumber>
-
-        val inputs = KoneList.of<Matrix>(
+        val inputs = KoneList.of<CMatrix>(
             MDList2.of(
                 rowNumber = 2u,
                 columnNumber = 2u,
@@ -214,63 +207,63 @@ val LDLDecompositionImplementationsTests by testSuite {
             Algorithm(
                 name = "via Cholesky",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
-                    ComplexNumber.setFieldExtensionOver<Number>()
-                    ComplexNumber.setEquality<Number>()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
+                    ComplexNumber.setFieldExtensionOver<RNumber>()
+                    ComplexNumber.setEquality<RNumber>()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
                     MatrixFactory.setViaDefault<CNumber>()
-                    MatrixCategoryOverField.setViaDefault<CNumber, Matrix>()
-                    MatrixProductComputer.setViaDefault<CNumber, Matrix>()
-                    ConjugateTransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    LDLDecompositionComputer.setViaCholeskyForComplexNumbers<Number, Matrix>()
+                    MatrixCategoryOverField.setViaDefault<CNumber, CMatrix>()
+                    MatrixProductComputer.setViaDefault<CNumber, CMatrix>()
+                    ConjugateTransposeMatrixComputer.setViaDefault<RNumber, CMatrix>()
+                    LDLDecompositionComputer.setViaCholeskyForComplexNumbers<RNumber, CMatrix>()
                 },
             ),
             Algorithm(
                 name = "via Cholesky and Banachiewicz",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
-                    ComplexNumber.setFieldExtensionOver<Number>()
-                    ComplexNumber.setEquality<Number>()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
+                    ComplexNumber.setFieldExtensionOver<RNumber>()
+                    ComplexNumber.setEquality<RNumber>()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
                     MatrixFactory.setViaDefault<CNumber>()
-                    MatrixCategoryOverField.setViaDefault<CNumber, Matrix>()
-                    MatrixProductComputer.setViaDefault<CNumber, Matrix>()
-                    ConjugateTransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    LDLDecompositionComputer.setViaCholeskyBanachiewiczForComplexNumbers<Number, Matrix>()
+                    MatrixCategoryOverField.setViaDefault<CNumber, CMatrix>()
+                    MatrixProductComputer.setViaDefault<CNumber, CMatrix>()
+                    ConjugateTransposeMatrixComputer.setViaDefault<RNumber, CMatrix>()
+                    LDLDecompositionComputer.setViaCholeskyBanachiewiczForComplexNumbers<RNumber, CMatrix>()
                 },
             ),
             Algorithm(
                 name = "via Cholesky and Crout",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
-                    ComplexNumber.setFieldExtensionOver<Number>()
-                    ComplexNumber.setEquality<Number>()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
+                    ComplexNumber.setFieldExtensionOver<RNumber>()
+                    ComplexNumber.setEquality<RNumber>()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
                     MatrixFactory.setViaDefault<CNumber>()
-                    MatrixCategoryOverField.setViaDefault<CNumber, Matrix>()
-                    MatrixProductComputer.setViaDefault<CNumber, Matrix>()
-                    ConjugateTransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    LDLDecompositionComputer.setViaCholeskyCroutForComplexNumbers<Number, Matrix>()
+                    MatrixCategoryOverField.setViaDefault<CNumber, CMatrix>()
+                    MatrixProductComputer.setViaDefault<CNumber, CMatrix>()
+                    ConjugateTransposeMatrixComputer.setViaDefault<RNumber, CMatrix>()
+                    LDLDecompositionComputer.setViaCholeskyCroutForComplexNumbers<RNumber, CMatrix>()
                 },
             ),
         )
 
         for ((name, koneContextRegistry) in algorithms) testSuite(name) {
             koneContextRegistry.koneLocalUnwrap(
-                Field.Key<Number>(),
-                Order.Key<Number>(),
+                Field.Key<RNumber>(),
+                Order.Key<RNumber>(),
                 Equality.Key<CNumber>(),
-                FieldExtension.Key<Number, CNumber>(),
-                PositiveSquareRootComputer.Key<Number>(),
-                MatrixProductComputer.Key<CNumber, Matrix>(),
-                ConjugateTransposeMatrixComputer.Key<Number, Matrix>(),
-                LDLDecompositionComputer.Key<CNumber, Matrix>(),
+                FieldExtension.Key<RNumber, CNumber>(),
+                PositiveSquareRootComputer.Key<RNumber>(),
+                MatrixProductComputer.Key<CNumber, CMatrix>(),
+                ConjugateTransposeMatrixComputer.Key<RNumber, CMatrix>(),
+                LDLDecompositionComputer.Key<CNumber, CMatrix>(),
             )
             for ((index, input = value) in inputs.withIndex()) test("input #$index") {
                 AssertionScope.withClue(

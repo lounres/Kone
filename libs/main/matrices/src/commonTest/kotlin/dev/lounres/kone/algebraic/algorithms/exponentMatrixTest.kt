@@ -198,13 +198,9 @@ val ExponentMatrixTests by testSuite {
 //    }
     
     testSuite("complex case") {
-        typealias Number = Double
-        typealias CNumber = ComplexNumber<Number>
-        typealias Matrix = MDList2<CNumber>
-        
         data class TestData(
-            val input: Matrix,
-            val exponentOutput: Matrix,
+            val input: CMatrix,
+            val exponentOutput: CMatrix,
         )
         
         val inputs = KoneList.of<TestData>(
@@ -407,40 +403,40 @@ val ExponentMatrixTests by testSuite {
             Algorithm(
                 name = "via Schur and Parlett using scaling and squaring",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
-                    ComplexNumber.setFieldExtensionOver<Number>()
-                    ComplexNumber.setEquality<Number>()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
+                    ComplexNumber.setFieldExtensionOver<RNumber>()
+                    ComplexNumber.setEquality<RNumber>()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
-                    SquareRootsComputer.setViaDefaultForComplexNumbers<Number>()
+                    SquareRootsComputer.setViaDefaultForComplexNumbers<RNumber>()
                     ExponentComputer.setViaDefaultForDouble()
                     CosineComputer.setViaDefaultForDouble()
                     SineComputer.setViaDefaultForDouble()
                     HyperbolicCosineComputer.setViaDefaultForDouble()
                     HyperbolicSineComputer.setViaDefaultForDouble()
-                    ExponentComputer.setViaDefaultForComplexNumbers<Number>()
-                    HyperbolicSineOverInputComputer.setViaDefaultForComplexNumbers<Number>()
+                    ExponentComputer.setViaDefaultForComplexNumbers<RNumber>()
+                    HyperbolicSineOverInputComputer.setViaDefaultForComplexNumbers<RNumber>()
                     MatrixFactory.setViaDefault<CNumber>()
-                    MatrixCategoryOverField.setViaDefault<CNumber, Matrix>()
-                    MatrixProductComputer.setViaDefault<CNumber, Matrix>()
-                    IsDiagonalMatrixChecker.setViaDefault<CNumber, Matrix>()
-                    InverseMatrixComputer.setViaGaussianElimination<CNumber, Matrix>()
-                    ConjugateTransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    HessenbergDecompositionComputer.setViaHouseholderForComplexNumbers<Number, Matrix>()
-                    SchurDecompositionComputer.setViaGolubVanLoanForComplexNumbers<Number, Matrix>(tolerance = 1E-17)
-                    ExponentComputer.setViaSchurParlettUsingScalingAndSquaring<Matrix>(blockingParameter = 0.1)
+                    MatrixCategoryOverField.setViaDefault<CNumber, CMatrix>()
+                    MatrixProductComputer.setViaDefault<CNumber, CMatrix>()
+                    IsDiagonalMatrixChecker.setViaDefault<CNumber, CMatrix>()
+                    InverseMatrixComputer.setViaGaussianElimination<CNumber, CMatrix>()
+                    ConjugateTransposeMatrixComputer.setViaDefault<RNumber, CMatrix>()
+                    HessenbergDecompositionComputer.setViaHouseholderForComplexNumbers<RNumber, CMatrix>()
+                    SchurDecompositionComputer.setViaGolubVanLoanForComplexNumbers<RNumber, CMatrix>(tolerance = 1E-17)
+                    ExponentComputer.setViaSchurParlettUsingScalingAndSquaring<CMatrix>(blockingParameter = 0.1)
                 }
             )
         )
         
         for ((name, koneContextRegistry) in algorithms) testSuite(name) {
             koneContextRegistry.koneLocalUnwrap(
-                Field.Key<Number>(),
-                Order.Key<Number>(),
-                PositiveSquareRootComputer.Key<Number>(),
-                FieldExtension.Key<Number, CNumber>(),
-                ExponentComputer.Key<Matrix>(),
+                Field.Key<RNumber>(),
+                Order.Key<RNumber>(),
+                PositiveSquareRootComputer.Key<RNumber>(),
+                FieldExtension.Key<RNumber, CNumber>(),
+                ExponentComputer.Key<CMatrix>(),
             )
             for ((index, input = value) in inputs.withIndex()) test("input #$index") {
                 val (input, exponentOutput) = input

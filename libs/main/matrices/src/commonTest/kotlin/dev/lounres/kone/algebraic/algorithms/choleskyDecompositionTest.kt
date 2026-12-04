@@ -41,10 +41,7 @@ import dev.lounres.kone.relations.Order
 
 val CholeskyDecompositionImplementationsTests by testSuite {
     testSuite("real case") {
-        typealias Number = Double
-        typealias Matrix = MDList2<Number>
-        
-        val inputs = KoneList.of<Matrix>(
+        val inputs = KoneList.of<RMatrix>(
             MDList2.of(
                 rowNumber = 2u,
                 columnNumber = 2u,
@@ -75,55 +72,55 @@ val CholeskyDecompositionImplementationsTests by testSuite {
             Algorithm(
                 name = "via Cholesky",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
-                    MatrixFactory.setViaDefault<Number>()
-                    MatrixCategoryOverField.setViaDefault<Number, Matrix>()
-                    MatrixProductComputer.setViaDefault<Number, Matrix>()
-                    TransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    CholeskyDecompositionComputer.setViaCholesky<Number, Matrix>()
+                    MatrixFactory.setViaDefault<RNumber>()
+                    MatrixCategoryOverField.setViaDefault<RNumber, RMatrix>()
+                    MatrixProductComputer.setViaDefault<RNumber, RMatrix>()
+                    TransposeMatrixComputer.setViaDefault<RNumber, RMatrix>()
+                    CholeskyDecompositionComputer.setViaCholesky<RNumber, RMatrix>()
                 },
             ),
             Algorithm(
                 name = "via Cholesky and Banachiewicz",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
-                    MatrixFactory.setViaDefault<Number>()
-                    MatrixCategoryOverField.setViaDefault<Number, Matrix>()
-                    MatrixProductComputer.setViaDefault<Number, Matrix>()
-                    TransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    CholeskyDecompositionComputer.setViaCholeskyBanachiewicz<Number, Matrix>()
+                    MatrixFactory.setViaDefault<RNumber>()
+                    MatrixCategoryOverField.setViaDefault<RNumber, RMatrix>()
+                    MatrixProductComputer.setViaDefault<RNumber, RMatrix>()
+                    TransposeMatrixComputer.setViaDefault<RNumber, RMatrix>()
+                    CholeskyDecompositionComputer.setViaCholeskyBanachiewicz<RNumber, RMatrix>()
                 },
             ),
             Algorithm(
                 name = "via Cholesky and Crout",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
-                    MatrixFactory.setViaDefault<Number>()
-                    MatrixCategoryOverField.setViaDefault<Number, Matrix>()
-                    MatrixProductComputer.setViaDefault<Number, Matrix>()
-                    TransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    CholeskyDecompositionComputer.setViaCholeskyCrout<Number, Matrix>()
+                    MatrixFactory.setViaDefault<RNumber>()
+                    MatrixCategoryOverField.setViaDefault<RNumber, RMatrix>()
+                    MatrixProductComputer.setViaDefault<RNumber, RMatrix>()
+                    TransposeMatrixComputer.setViaDefault<RNumber, RMatrix>()
+                    CholeskyDecompositionComputer.setViaCholeskyCrout<RNumber, RMatrix>()
                 },
             ),
         )
         
         for ((name, koneContextRegistry) in algorithms) testSuite(name) {
             koneContextRegistry.koneLocalUnwrap(
-                Field.Key<Number>(),
-                Equality.Key<Number>(),
-                Order.Key<Number>(),
-                MatrixProductComputer.Key<Number, Matrix>(),
-                TransposeMatrixComputer.Key<Number, Matrix>(),
-                CholeskyDecompositionComputer.Key<Number, Matrix>(),
+                Field.Key<RNumber>(),
+                Equality.Key<RNumber>(),
+                Order.Key<RNumber>(),
+                MatrixProductComputer.Key<RNumber, RMatrix>(),
+                TransposeMatrixComputer.Key<RNumber, RMatrix>(),
+                CholeskyDecompositionComputer.Key<RNumber, RMatrix>(),
             )
             for ((index, input = value) in inputs.withIndex()) test("input #$index") {
                 AssertionScope.withClue(
@@ -172,11 +169,7 @@ val CholeskyDecompositionImplementationsTests by testSuite {
     }
     
     testSuite("imaginary case") {
-        typealias Number = Double
-        typealias CNumber = ComplexNumber<Number>
-        typealias Matrix = MDList2<CNumber>
-        
-        val inputs = KoneList.of<Matrix>(
+        val inputs = KoneList.of<CMatrix>(
             MDList2.of(
                 rowNumber = 2u,
                 columnNumber = 2u,
@@ -214,63 +207,63 @@ val CholeskyDecompositionImplementationsTests by testSuite {
             Algorithm(
                 name = "via Cholesky",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
-                    ComplexNumber.setFieldExtensionOver<Number>()
-                    ComplexNumber.setEquality<Number>()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
+                    ComplexNumber.setFieldExtensionOver<RNumber>()
+                    ComplexNumber.setEquality<RNumber>()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
                     MatrixFactory.setViaDefault<CNumber>()
-                    MatrixCategoryOverField.setViaDefault<CNumber, Matrix>()
-                    MatrixProductComputer.setViaDefault<CNumber, Matrix>()
-                    ConjugateTransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    CholeskyDecompositionComputer.setViaCholeskyForComplexNumbers<Number, Matrix>()
+                    MatrixCategoryOverField.setViaDefault<CNumber, CMatrix>()
+                    MatrixProductComputer.setViaDefault<CNumber, CMatrix>()
+                    ConjugateTransposeMatrixComputer.setViaDefault<RNumber, CMatrix>()
+                    CholeskyDecompositionComputer.setViaCholeskyForComplexNumbers<RNumber, CMatrix>()
                 },
             ),
             Algorithm(
                 name = "via Cholesky and Banachiewicz",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
-                    ComplexNumber.setFieldExtensionOver<Number>()
-                    ComplexNumber.setEquality<Number>()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
+                    ComplexNumber.setFieldExtensionOver<RNumber>()
+                    ComplexNumber.setEquality<RNumber>()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
                     MatrixFactory.setViaDefault<CNumber>()
-                    MatrixCategoryOverField.setViaDefault<CNumber, Matrix>()
-                    MatrixProductComputer.setViaDefault<CNumber, Matrix>()
-                    ConjugateTransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    CholeskyDecompositionComputer.setViaCholeskyBanachiewiczForComplexNumbers<Number, Matrix>()
+                    MatrixCategoryOverField.setViaDefault<CNumber, CMatrix>()
+                    MatrixProductComputer.setViaDefault<CNumber, CMatrix>()
+                    ConjugateTransposeMatrixComputer.setViaDefault<RNumber, CMatrix>()
+                    CholeskyDecompositionComputer.setViaCholeskyBanachiewiczForComplexNumbers<RNumber, CMatrix>()
                 },
             ),
             Algorithm(
                 name = "via Cholesky and Crout",
                 koneContextRegistry = KoneContextRegistry.buildWithProvider {
-                    Number.setSafeField()
-                    Number.setSafeEquality()
-                    Number.setSafeOrder()
-                    ComplexNumber.setFieldExtensionOver<Number>()
-                    ComplexNumber.setEquality<Number>()
+                    RNumber.setSafeField()
+                    RNumber.setSafeEquality()
+                    RNumber.setSafeOrder()
+                    ComplexNumber.setFieldExtensionOver<RNumber>()
+                    ComplexNumber.setEquality<RNumber>()
                     PositiveSquareRootComputer.setViaDefaultForDouble()
                     MatrixFactory.setViaDefault<CNumber>()
-                    MatrixCategoryOverField.setViaDefault<CNumber, Matrix>()
-                    MatrixProductComputer.setViaDefault<CNumber, Matrix>()
-                    ConjugateTransposeMatrixComputer.setViaDefault<Number, Matrix>()
-                    CholeskyDecompositionComputer.setViaCholeskyCroutForComplexNumbers<Number, Matrix>()
+                    MatrixCategoryOverField.setViaDefault<CNumber, CMatrix>()
+                    MatrixProductComputer.setViaDefault<CNumber, CMatrix>()
+                    ConjugateTransposeMatrixComputer.setViaDefault<RNumber, CMatrix>()
+                    CholeskyDecompositionComputer.setViaCholeskyCroutForComplexNumbers<RNumber, CMatrix>()
                 },
             ),
         )
         
         for ((name, koneContextRegistry) in algorithms) testSuite(name) {
             koneContextRegistry.koneLocalUnwrap(
-                Field.Key<Number>(),
-                Order.Key<Number>(),
+                Field.Key<RNumber>(),
+                Order.Key<RNumber>(),
                 Equality.Key<CNumber>(),
-                FieldExtension.Key<Number, CNumber>(),
-                PositiveSquareRootComputer.Key<Number>(),
-                MatrixProductComputer.Key<CNumber, Matrix>(),
-                ConjugateTransposeMatrixComputer.Key<Number, Matrix>(),
-                CholeskyDecompositionComputer.Key<CNumber, Matrix>(),
+                FieldExtension.Key<RNumber, CNumber>(),
+                PositiveSquareRootComputer.Key<RNumber>(),
+                MatrixProductComputer.Key<CNumber, CMatrix>(),
+                ConjugateTransposeMatrixComputer.Key<RNumber, CMatrix>(),
+                CholeskyDecompositionComputer.Key<CNumber, CMatrix>(),
             )
             for ((index, input = value) in inputs.withIndex()) test("input #$index") {
                 AssertionScope.withClue(
