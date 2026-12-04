@@ -8,16 +8,15 @@ package dev.lounres.kone.buildSrc
 
 public val koneCompilerOptions: List<String> = listOf(
 //    "-Xklib-duplicated-unique-name-strategy=allow-all-with-warning",
-//    "-Xvalue-classes",
 //    "-Xcontract-syntax-v2",
     "-Xexpect-actual-classes",
     "-Xconsistent-data-class-copy-visibility",
     "-Xcontext-sensitive-resolution",
     "-Xreturn-value-checker=full",
-    "-Xlocal-type-aliases",
+//    "-Xlocal-type-aliases", // Pre-release
     "-Xname-based-destructuring=complete",
     "-Xcollection-literals",
-    "-Xcompanion-blocks-and-extensions",
+//    "-Xcompanion-blocks-and-extensions", // Pre-release
 //    "-Xfull-value-classes",
     
     // TODO: Waiting for JDK 28
