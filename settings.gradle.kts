@@ -55,7 +55,7 @@ pluginManagement {
 plugins {
     id("dev.lounres.gradle.stal") version "0.4.0"
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-    kotlin("compiler.plugin.devkit") version "0.1.0" apply false
+    kotlin("compiler.plugin.devkit") version "0.2.0" apply false
 }
 
 stal {
