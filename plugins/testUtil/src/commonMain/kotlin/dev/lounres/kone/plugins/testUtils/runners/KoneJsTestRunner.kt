@@ -24,6 +24,7 @@ import org.jetbrains.kotlin.test.directives.LanguageSettingsDirectives
 import org.jetbrains.kotlin.test.directives.TestPhaseDirectives
 import org.jetbrains.kotlin.test.directives.configureFirParser
 import org.jetbrains.kotlin.test.frontend.fir.FirFailingTestSuppressor
+import org.jetbrains.kotlin.test.services.PhasedPipelineChecker
 import org.jetbrains.kotlin.test.services.TestPhase
 
 
@@ -69,7 +70,7 @@ public abstract class KoneJsTestRunner : KoneTestRunner() {
             }
             
             useFailureSuppressors(
-//                ::PhasedPipelineChecker,
+                ::PhasedPipelineChecker,
                 ::BlackBoxCodegenSuppressor,
                 ::FirFailingTestSuppressor,
             )
