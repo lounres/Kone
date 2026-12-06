@@ -1,5 +1,5 @@
 @file:Suppress("SuspiciousCollectionReassignment")
-@file:OptIn(ExperimentalKotlinGradlePluginApi::class, KotlinxBenchmarkPluginInternalApi::class)
+@file:OptIn(ExperimentalKotlinGradlePluginApi::class)
 
 //import org.gradle.accessors.dm.LibrariesForLibs
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
@@ -32,7 +32,6 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSetTree
-import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinJvmCompilation
 import java.io.ByteArrayOutputStream
 
 
@@ -243,6 +242,7 @@ stal {
         fun <KPE> KPE.commonSettings() where KPE : KotlinProjectExtension, KPE : HasConfigurableKotlinCompilerOptions<*> {
             jvmToolchain {
                 languageVersion = JavaLanguageVersion.of(project.extra["jvmTargetVersion"] as Int)
+                @Suppress("UnstableApiUsage")
                 vendor = JvmVendorSpec.of(project.extra["jvmVendor"] as String)
             }
             
@@ -343,7 +343,7 @@ stal {
             apply<DevKitCompilerPlugin>()
 
             configure<DevKitCompilerConfigExtension> {
-                pluginPackage = "${extra["koneGroup"]}.${extra["koneArtifactId"]}"
+                pluginId = "${extra["koneGroup"]}.${extra["koneArtifactId"]}"
                 
                 ideaSinceBuild = IdeBuildNumber("263")
                 
