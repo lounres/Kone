@@ -18,8 +18,8 @@ import kotlin.contracts.contract
 /**
  * Represents a registration entry in a registry, containing a key-value pair.
  * 
- * @param key The [RegistryKey] associated with the value.
- * @param value The value stored in the registry for the given [key].
+ * @property key The [RegistryKey] associated with the value.
+ * @property value The value stored in the registry for the given [key].
  * @param T The type of the value.
  */
 public data class Registration<T>(
@@ -59,8 +59,15 @@ public interface Registry {
      */
     public fun asRegistrationIterable(): Iterable<Registration<*>>
     
+    /**
+     * Companion object for [Registry] interfaces
+     * providing interface-associated functions.
+     */
     public companion object;
     
+    /**
+     * Default empty (immutable) [Registry] implementation.
+     */
     public object Empty : Registry {
         override fun contains(registryKey: RegistryKey<*>): Boolean = false
         override fun <T> get(registryKey: RegistryKey<out T>): T {
@@ -151,17 +158,24 @@ public infix fun <T> RegistryKey<in T>.correspondsTo(value: T) {
     registry[this] = value
 }
 
+/**
+ * Default [MutableRegistry] implementation
+ * delegating all operations to (non-thread-safe) [MutableMap] instance [content].
+ *
+ * @property content The [MutableMap] instance that backs the implementation.
+ *     Stores `registryKey -> value` pairs in `RegistryKeyMapWrapper(registryKey) -> value` way.
+ */
 @Suppress("UNCHECKED_CAST")
 private class MutableRegistryImpl(private val content: MutableMap<RegistryKeyMapWrapper<*>, Any?>) : MutableRegistry {
-    override operator fun contains(registryKey: RegistryKey<*>): Boolean =
-        RegistryKeyMapWrapper(registryKey) in content
+    override operator fun contains(registryKey: RegistryKey<*>): Boolean = RegistryKeyMapWrapper(registryKey) in content
     override fun <T> get(registryKey: RegistryKey<out T>): T =
-        if (RegistryKeyMapWrapper(registryKey) in content) content[RegistryKeyMapWrapper(registryKey)] as T else throw IllegalArgumentException("$registryKey is absent.")
+        if (RegistryKeyMapWrapper(registryKey) in content) content[RegistryKeyMapWrapper(registryKey)] as T
+        else throw IllegalArgumentException("$registryKey is absent.")
     override fun <T> set(registryKey: RegistryKey<in T>, value: T) {
         content[RegistryKeyMapWrapper(registryKey)] = value
     }
     override fun setFrom(from: Registry) {
-        for ((val registryKey = key, val value) in from.asRegistrationIterable()) content[RegistryKeyMapWrapper(registryKey)] = value
+        for ((registryKey = key, value) in from.asRegistrationIterable()) content[RegistryKeyMapWrapper(registryKey)] = value
     }
     override fun remove(registryKey: RegistryKey<*>) {
         content.remove(RegistryKeyMapWrapper(registryKey))

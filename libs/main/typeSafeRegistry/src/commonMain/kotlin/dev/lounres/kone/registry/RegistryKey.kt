@@ -36,5 +36,9 @@ public interface RegistryKey<T> {
      */
     public val impliedKeys: ImpliedKeysRegistry<T> get() = Empty
     
+    /**
+     * Companion object for [RegistryKey] interfaces
+     * providing interface-associated functions.
+     */
     public companion object;
 }
