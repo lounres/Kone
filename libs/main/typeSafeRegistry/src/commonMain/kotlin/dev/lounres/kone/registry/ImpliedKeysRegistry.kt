@@ -24,10 +24,32 @@ public data class ImplicationRegistration<in I, T>(
     val mapping: (I) -> T,
 )
 
+/**
+ * Exception class for cases when [ImpliedKeysRegistry.get] implementation cannot find the registryKey.
+ */
 public class NoRegisteredImplicationForSuchRegistryKeyException : IllegalArgumentException {
+    /**
+     * [NoRegisteredImplicationForSuchRegistryKeyException] constructor without arguments.
+     */
     public constructor() : super()
+    /**
+     * [NoRegisteredImplicationForSuchRegistryKeyException] constructor with [message] parameter.
+     *
+     * @param message The message of the exception.
+     */
     public constructor(message: String?) : super(message)
+    /**
+     * [NoRegisteredImplicationForSuchRegistryKeyException] constructor with [cause] parameter.
+     *
+     * @param cause The cause of the exception.
+     */
     public constructor(cause: Throwable?) : super(cause)
+    /**
+     * [NoRegisteredImplicationForSuchRegistryKeyException] constructor with [message] and [cause] parameters.
+     *
+     * @param message The message of the exception.
+     * @param cause The cause of the exception.
+     */
     public constructor(message: String?, cause: Throwable?) : super(message, cause)
 }
 
@@ -136,7 +158,15 @@ public class ImpliedKeysRegistryBuilder<I> @PublishedApi internal constructor() 
         content[RegistryKeyMapWrapper(this)] = { it }
     }
     
+    /**
+     * Companion object for [ImpliedKeysRegistryBuilder] interfaces providing interface-associated functions.
+     */
     public companion object {
+        /**
+         * Default error message for operations on finalized [ImpliedKeysRegistryBuilder].
+         *
+         * Currently, [ImpliedKeysRegistryBuilder] is not finalizable, so the key is useless.
+         */
         private const val NO_CONTENT_MESSAGE = "The implied keys registry builder is already finalized. Apply the operation to the built result."
     }
 }

@@ -27,10 +27,32 @@ public data class Registration<T>(
     val value: T,
 )
 
+/**
+ * Exception class for cases when [Registry.get] implementation cannot find the registryKey.
+ */
 public class NoRegisteredValueForSuchRegistryKeyException : IllegalArgumentException {
+    /**
+     * [NoRegisteredValueForSuchRegistryKeyException] constructor without arguments.
+     */
     public constructor() : super()
+    /**
+     * [NoRegisteredValueForSuchRegistryKeyException] constructor with [message] parameter.
+     *
+     * @param message The message of the exception.
+     */
     public constructor(message: String?) : super(message)
+    /**
+     * [NoRegisteredValueForSuchRegistryKeyException] constructor with [cause] parameter.
+     *
+     * @param cause The cause of the exception.
+     */
     public constructor(cause: Throwable?) : super(cause)
+    /**
+     * [NoRegisteredValueForSuchRegistryKeyException] constructor with [message] and [cause] parameters.
+     *
+     * @param message The message of the exception.
+     * @param cause The cause of the exception.
+     */
     public constructor(message: String?, cause: Throwable?) : super(message, cause)
 }
 
@@ -219,7 +241,7 @@ internal class RegistryBuilder : MutableRegistry {
      * Delegates the [contains] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
      */
     override fun contains(registryKey: RegistryKey<*>): Boolean {
-        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        val mutableRegistry = mutableRegistry ?: error(AFTER_FINALIZATION_ERROR_MESSAGE)
         return registryKey in mutableRegistry
     }
     
@@ -227,7 +249,7 @@ internal class RegistryBuilder : MutableRegistry {
      * Delegates the [get] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
      */
     override fun <T> get(registryKey: RegistryKey<out T>): T {
-        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        val mutableRegistry = mutableRegistry ?: error(AFTER_FINALIZATION_ERROR_MESSAGE)
         return mutableRegistry[registryKey]
     }
     
@@ -235,7 +257,7 @@ internal class RegistryBuilder : MutableRegistry {
      * Delegates the [set] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
      */
     override fun <T> set(registryKey: RegistryKey<in T>, value: T) {
-        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        val mutableRegistry = mutableRegistry ?: error(AFTER_FINALIZATION_ERROR_MESSAGE)
         mutableRegistry[registryKey] = value
     }
     
@@ -243,7 +265,7 @@ internal class RegistryBuilder : MutableRegistry {
      * Delegates the [setFrom] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
      */
     override fun setFrom(from: Registry) {
-        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        val mutableRegistry = mutableRegistry ?: error(AFTER_FINALIZATION_ERROR_MESSAGE)
         mutableRegistry.setFrom(from)
     }
     
@@ -251,7 +273,7 @@ internal class RegistryBuilder : MutableRegistry {
      * Delegates the [remove] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
      */
     override fun remove(registryKey: RegistryKey<*>) {
-        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        val mutableRegistry = mutableRegistry ?: error(AFTER_FINALIZATION_ERROR_MESSAGE)
         mutableRegistry.remove(registryKey)
     }
     
@@ -259,7 +281,7 @@ internal class RegistryBuilder : MutableRegistry {
      * Delegates the [asRegistrationIterable] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
      */
     override fun asRegistrationIterable(): Iterable<Registration<*>> {
-        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        val mutableRegistry = mutableRegistry ?: error(AFTER_FINALIZATION_ERROR_MESSAGE)
         return mutableRegistry.asRegistrationIterable()
     }
     
@@ -268,7 +290,7 @@ internal class RegistryBuilder : MutableRegistry {
      */
     @PublishedApi
     internal fun build(): Registry {
-        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        val mutableRegistry = mutableRegistry ?: error(AFTER_FINALIZATION_ERROR_MESSAGE)
         this.mutableRegistry = null
         return mutableRegistry
     }
@@ -277,7 +299,7 @@ internal class RegistryBuilder : MutableRegistry {
      * Delegates the [toString] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
      */
     override fun toString(): String {
-        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        val mutableRegistry = mutableRegistry ?: error(AFTER_FINALIZATION_ERROR_MESSAGE)
         return mutableRegistry.toString()
     }
     
@@ -285,7 +307,7 @@ internal class RegistryBuilder : MutableRegistry {
      * Delegates the [equals] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
      */
     override fun equals(other: Any?): Boolean {
-        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        val mutableRegistry = mutableRegistry ?: error(AFTER_FINALIZATION_ERROR_MESSAGE)
         return mutableRegistry == other
     }
     
@@ -293,8 +315,18 @@ internal class RegistryBuilder : MutableRegistry {
      * Delegates the [hashCode] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
      */
     override fun hashCode(): Int {
-        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        val mutableRegistry = mutableRegistry ?: error(AFTER_FINALIZATION_ERROR_MESSAGE)
         return mutableRegistry.hashCode()
+    }
+    
+    /**
+     * Companion object for [RegistryBuilder] interfaces providing interface-associated functions.
+     */
+    companion object {
+        /**
+         * Default error message for operations on finalized [RegistryBuilder].
+         */
+        private const val AFTER_FINALIZATION_ERROR_MESSAGE = "The registry builder is already finalized. Apply the operation to the built result."
     }
 }
 
