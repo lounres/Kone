@@ -24,6 +24,13 @@ public data class ImplicationRegistration<in I, T>(
     val mapping: (I) -> T,
 )
 
+public class NoRegisteredImplicationForSuchRegistryKeyException : IllegalArgumentException {
+    public constructor() : super()
+    public constructor(message: String?) : super(message)
+    public constructor(cause: Throwable?) : super(cause)
+    public constructor(message: String?, cause: Throwable?) : super(message, cause)
+}
+
 /**
  * A registry that stores keys that can be implied from other keys, along with their mapping functions.
  * 
@@ -46,7 +53,7 @@ public interface ImpliedKeysRegistry<in I> : Iterable<ImplicationRegistration<I,
      * 
      * @param registryKey The [RegistryKey] to get the mapping function for.
      * @return A function that computes the value for the implied key from the source value of type [I].
-     * @throws IllegalArgumentException if the [registryKey] is not present in this registry.
+     * @throws NoRegisteredImplicationForSuchRegistryKeyException if the [registryKey] is not present in this registry.
      */
     public operator fun <T> get(registryKey: RegistryKey<out T>): (I) -> T
     
@@ -55,7 +62,9 @@ public interface ImpliedKeysRegistry<in I> : Iterable<ImplicationRegistration<I,
      */
     public object Empty : ImpliedKeysRegistry<Any?> {
         override fun contains(registryKey: RegistryKey<*>): Boolean = false
-        override fun <T> get(registryKey: RegistryKey<out T>): (Any?) -> T = error(TODO())
+        override fun <T> get(registryKey: RegistryKey<out T>): (Any?) -> T {
+            throw NoRegisteredImplicationForSuchRegistryKeyException("Key $registryKey is not registered in the empty registry.")
+        }
         override fun iterator(): Iterator<ImplicationRegistration<Any?, *>> = EmptyIterator
     }
 }

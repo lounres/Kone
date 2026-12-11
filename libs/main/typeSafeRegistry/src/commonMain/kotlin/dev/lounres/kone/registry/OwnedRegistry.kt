@@ -8,8 +8,6 @@
 package dev.lounres.kone.registry
 
 import dev.lounres.kone.registry.internal.EmptyIterable
-import dev.lounres.kone.registry.internal.RegistryKeyMapWrapper
-import kotlin.collections.set
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 
@@ -23,13 +21,13 @@ import kotlin.contracts.contract
  * @param Owner The type representing the owner or context of this registry.
  */
 public interface OwnedRegistry<Owner> : Registry {
-    public companion object
+    public companion object;
 }
 
 private data object EmptyOwnedRegistry : OwnedRegistry<Any?> {
     override fun contains(registryKey: RegistryKey<*>): Boolean = false
     override fun <T> get(registryKey: RegistryKey<out T>): T {
-        TODO("Not yet implemented")
+        throw NoRegisteredValueForSuchRegistryKeyException("Key $registryKey is not registered in the empty registry.")
     }
     override fun asRegistrationIterable(): Iterable<Registration<*>> = EmptyIterable
     override fun toString(): String = "{}"
@@ -93,28 +91,7 @@ public fun <Owner> OwnedRegistry.Companion.wrapFor(registry: Registry): OwnedReg
  * @param Owner The type representing the owner or context of this mutable registry.
  */
 public interface MutableOwnedRegistry<Owner> : OwnedRegistry<Owner>, MutableRegistry {
-    public companion object
-}
-
-private class MutableOwnedRegistryImpl<Owner>(private val content: MutableMap<RegistryKeyMapWrapper<*>, Any?>) : MutableOwnedRegistry<Owner> {
-    override operator fun contains(registryKey: RegistryKey<*>): Boolean =
-        RegistryKeyMapWrapper(registryKey) in content
-    override fun <T> get(registryKey: RegistryKey<out T>): T =
-        if (RegistryKeyMapWrapper(registryKey) in content) content[RegistryKeyMapWrapper(registryKey)] as T else throw IllegalArgumentException("$registryKey is absent.")
-    override fun <T> set(registryKey: RegistryKey<in T>, value: T) {
-        content[RegistryKeyMapWrapper(registryKey)] = value
-    }
-    override fun setFrom(from: Registry) {
-        for ((val registryKey = key, val value) in from.asRegistrationIterable()) content[RegistryKeyMapWrapper(registryKey)] = value
-    }
-    override fun remove(registryKey: RegistryKey<*>) {
-        content.remove(RegistryKeyMapWrapper(registryKey))
-    }
-    
-    override fun asRegistrationIterable(): Iterable<Registration<*>> =
-        content.entries.map { Registration(it.key.key as RegistryKey<Any?>, it.value) }
-    
-    override fun toString(): String = content.keys.joinToString(separator = ", ", prefix = "{", postfix = "}")
+    public companion object;
 }
 
 /**
@@ -123,7 +100,7 @@ private class MutableOwnedRegistryImpl<Owner>(private val content: MutableMap<Re
  * @param Owner The type representing the owner or context of the returned registry.
  * @return A new empty [MutableOwnedRegistry] instance for the specified [Owner] type.
  */
-public fun <Owner> MutableOwnedRegistry(): MutableOwnedRegistry<Owner> = MutableOwnedRegistryImpl(mutableMapOf())
+public fun <Owner> MutableOwnedRegistry(): MutableOwnedRegistry<Owner> = MutableOwnedRegistry.wrapFor(MutableRegistry())
 
 /**
  * A mutable wrapper that adapts a [MutableRegistry] to a [MutableOwnedRegistry] with a specific owner type.
@@ -167,48 +144,94 @@ public fun <Owner> MutableOwnedRegistry.Companion.wrapFor(registry: MutableRegis
 
 @PublishedApi
 internal class OwnedRegistryBuilder<Owner> : MutableOwnedRegistry<Owner> {
-    private var content: MutableMap<RegistryKeyMapWrapper<*>, Any?>? = mutableMapOf()
+    /**
+     * Backing [MutableRegistry] implementation.
+     *
+     * It is not `null` only until the builder is finalized.
+     * It is returned by finalizing [build] method and replaced with `null` in the same method.
+     */
+    private var mutableRegistry: MutableRegistry? = MutableRegistry()
     
+    /**
+     * Delegates the [contains] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun contains(registryKey: RegistryKey<*>): Boolean {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        return RegistryKeyMapWrapper(registryKey) in content
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return registryKey in mutableRegistry
     }
+    
+    /**
+     * Delegates the [get] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun <T> get(registryKey: RegistryKey<out T>): T {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        if (RegistryKeyMapWrapper(registryKey) !in content)  throw IllegalArgumentException("$registryKey is absent.")
-        return content[RegistryKeyMapWrapper(registryKey)] as T
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return mutableRegistry[registryKey]
     }
     
+    /**
+     * Delegates the [set] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun <T> set(registryKey: RegistryKey<in T>, value: T) {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        content[RegistryKeyMapWrapper(registryKey)] = value
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        mutableRegistry[registryKey] = value
     }
+    
+    /**
+     * Delegates the [setFrom] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun setFrom(from: Registry) {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        for ((val registryKey = key, val value) in from.asRegistrationIterable()) content[RegistryKeyMapWrapper(registryKey)] = value
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        mutableRegistry.setFrom(from)
     }
     
+    /**
+     * Delegates the [remove] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun remove(registryKey: RegistryKey<*>) {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        content.remove(RegistryKeyMapWrapper(registryKey))
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        mutableRegistry.remove(registryKey)
     }
     
+    /**
+     * Delegates the [asRegistrationIterable] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun asRegistrationIterable(): Iterable<Registration<*>> {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        return content.entries.map { Registration(it.key.key as RegistryKey<Any?>, it.value) }
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return mutableRegistry.asRegistrationIterable()
     }
     
+    /**
+     * Finalizing method. Replaces backing [MutableRegistry] with `null` and returns it.
+     */
     @PublishedApi
     internal fun build(): OwnedRegistry<Owner> {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        this.content = null
-        val result = MutableOwnedRegistryImpl<Owner>(content)
-        return result
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        this.mutableRegistry = null
+        return OwnedRegistry.wrapFor(mutableRegistry)
     }
     
+    /**
+     * Delegates the [toString] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun toString(): String {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        return content.keys.joinToString(separator = ", ", prefix = "{", postfix = "}")
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return mutableRegistry.toString()
+    }
+    
+    /**
+     * Delegates the [equals] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
+    override fun equals(other: Any?): Boolean {
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return mutableRegistry == other
+    }
+    
+    /**
+     * Delegates the [hashCode] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
+    override fun hashCode(): Int {
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return mutableRegistry.hashCode()
     }
 }
 
@@ -217,6 +240,8 @@ internal class OwnedRegistryBuilder<Owner> : MutableOwnedRegistry<Owner> {
  * 
  * Creates a new [OwnedRegistry] using the builder pattern. The [block] lambda receives a [MutableOwnedRegistry]
  * that can be configured with the desired key-value associations for the specified owner type.
+ *
+ * After the end of [block], [block]'s builder is finalized and cannot be used further.
  * 
  * @receiver The [OwnedRegistry.Companion] companion object.
  * @param Owner The type representing the owner or context of the returned registry.
@@ -239,16 +264,16 @@ public inline fun <Owner> OwnedRegistry.Companion.build(block: MutableOwnedRegis
  * @param Owner The type representing the owner or context of this provider registry.
  */
 public interface OwnedProviderRegistry<Owner> : OwnedRegistry<Owner>, ProviderRegistry {
-    public companion object
+    public companion object;
 }
 
 private object EmptyOwnedProviderRegistry : OwnedProviderRegistry<Any?> {
     override fun contains(registryKey: RegistryKey<*>): Boolean = false
     override fun <T> provide(registryKey: RegistryKey<out T>): RegisteredValueProvider<T> {
-        TODO("Not yet implemented")
+        throw NoRegisteredProviderForSuchRegistryKeyException("Key $registryKey is not registered in the empty registry.")
     }
     override fun <T> get(registryKey: RegistryKey<out T>): T {
-        TODO("Not yet implemented")
+        throw NoRegisteredValueForSuchRegistryKeyException("Key $registryKey is not registered in the empty registry.")
     }
     override fun asRegistrationIterable(): Iterable<Registration<*>> = EmptyIterable
     override fun asProvidingRegistrationIterable(): Iterable<ProvidingRegistration<*>> = EmptyIterable
@@ -312,38 +337,7 @@ public fun <Owner> OwnedProviderRegistry.Companion.wrapFor(registry: ProviderReg
  * @param Owner The type representing the owner or context of this mutable provider registry.
  */
 public interface MutableOwnedProviderRegistry<Owner> : OwnedProviderRegistry<Owner>, MutableOwnedRegistry<Owner>, MutableProviderRegistry {
-    public companion object
-}
-
-@Suppress("UNCHECKED_CAST")
-private class MutableOwnedProviderRegistryImpl<Owner>(private val content: MutableMap<RegistryKeyMapWrapper<*>, RegisteredValueProvider<*>>) : MutableOwnedProviderRegistry<Owner> {
-    override operator fun contains(registryKey: RegistryKey<*>): Boolean =
-        RegistryKeyMapWrapper(registryKey) in content
-    override fun <T> get(registryKey: RegistryKey<out T>): T = provide(registryKey).get()
-    override fun <T> provide(registryKey: RegistryKey<out T>): RegisteredValueProvider<T> =
-        if (RegistryKeyMapWrapper(registryKey) in content) content[RegistryKeyMapWrapper(registryKey)] as RegisteredValueProvider<T> else throw IllegalArgumentException("$registryKey is absent.")
-    override fun <T> set(registryKey: RegistryKey<in T>, value: T) {
-        set(registryKey) { value }
-    }
-    override fun <T> set(registryKey: RegistryKey<in T>, provider: RegisteredValueProvider<T>) {
-        content[RegistryKeyMapWrapper(registryKey)] = provider
-    }
-    override fun setFrom(from: Registry) {
-        for ((val registryKey = key, val value) in from.asRegistrationIterable()) content[RegistryKeyMapWrapper(registryKey)] = RegisteredValueProvider { value }
-    }
-    override fun setFrom(from: ProviderRegistry) {
-        for ((val registryKey = key, val provider) in from.asProvidingRegistrationIterable()) content[RegistryKeyMapWrapper(registryKey)] = provider
-    }
-    override fun remove(registryKey: RegistryKey<*>) {
-        content.remove(RegistryKeyMapWrapper(registryKey))
-    }
-    
-    override fun asRegistrationIterable(): Iterable<Registration<*>> =
-        content.entries.map { Registration(it.key.key as RegistryKey<Any?>, it.value.get()) }
-    override fun asProvidingRegistrationIterable(): Iterable<ProvidingRegistration<*>> =
-        content.entries.map { ProvidingRegistration(it.key.key as RegistryKey<Any?>, it.value) }
-    
-    override fun toString(): String = content.keys.joinToString(separator = ", ", prefix = "{", postfix = "}")
+    public companion object;
 }
 
 /**
@@ -352,7 +346,7 @@ private class MutableOwnedProviderRegistryImpl<Owner>(private val content: Mutab
  * @param Owner The type representing the owner or context of the returned registry.
  * @return A new empty [MutableOwnedProviderRegistry] instance for the specified [Owner] type.
  */
-public fun <Owner> MutableOwnedProviderRegistry(): MutableOwnedProviderRegistry<Owner> = MutableOwnedProviderRegistryImpl(mutableMapOf())
+public fun <Owner> MutableOwnedProviderRegistry(): MutableOwnedProviderRegistry<Owner> = MutableOwnedProviderRegistry.wrapFor(MutableProviderRegistry())
 
 /**
  * A mutable wrapper that adapts a [MutableProviderRegistry] to a [MutableOwnedProviderRegistry] with a specific owner type.
@@ -393,62 +387,132 @@ public fun <Owner> MutableOwnedProviderRegistry.Companion.wrapFor(registry: Muta
     }
 }
 
+/**
+ * Internal (non-thread-safe) [MutableOwnedProviderRegistry] implementation made for building [OwnedProviderRegistry] instance.
+ * It accepts mutable operations until it is finalized via [build] method that returns the result.
+ */
 @PublishedApi
 internal class OwnedProviderRegistryBuilder<Owner> : MutableOwnedProviderRegistry<Owner> {
-    private var content: MutableMap<RegistryKeyMapWrapper<*>, RegisteredValueProvider<*>>? = mutableMapOf()
+    /**
+     * Backing [MutableProviderRegistry] implementation.
+     *
+     * It is not `null` only until the builder is finalized.
+     * It is returned by finalizing [build] method and replaced with `null` in the same method.
+     */
+    private var mutableProviderRegistry: MutableProviderRegistry? = MutableProviderRegistry()
     
+    /**
+     * Delegates the [contains] method to [mutableProviderRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun contains(registryKey: RegistryKey<*>): Boolean {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        return RegistryKeyMapWrapper(registryKey) in content
+        val mutableProviderRegistry = mutableProviderRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return registryKey in mutableProviderRegistry
     }
-    override fun <T> get(registryKey: RegistryKey<out T>): T = provide(registryKey).get()
+    
+    /**
+     * Delegates the [get] method to [mutableProviderRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
+    override fun <T> get(registryKey: RegistryKey<out T>): T {
+        val mutableProviderRegistry = mutableProviderRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return mutableProviderRegistry[registryKey]
+    }
+    
+    /**
+     * Delegates the [provide] method to [mutableProviderRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun <T> provide(registryKey: RegistryKey<out T>): RegisteredValueProvider<T> {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        if (RegistryKeyMapWrapper(registryKey) !in content)  throw IllegalArgumentException("$registryKey is absent.")
-        return content[RegistryKeyMapWrapper(registryKey)] as RegisteredValueProvider<T>
+        val mutableProviderRegistry = mutableProviderRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return mutableProviderRegistry.provide(registryKey)
     }
     
+    /**
+     * Delegates the [set] method to [mutableProviderRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun <T> set(registryKey: RegistryKey<in T>, value: T) {
-        set(registryKey) { value }
+        val mutableProviderRegistry = mutableProviderRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        mutableProviderRegistry[registryKey] = value
     }
+    
+    /**
+     * Delegates the [set] method to [mutableProviderRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun <T> set(registryKey: RegistryKey<in T>, provider: RegisteredValueProvider<T>) {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        content[RegistryKeyMapWrapper(registryKey)] = provider
+        val mutableProviderRegistry = mutableProviderRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        mutableProviderRegistry[registryKey] = provider
     }
+    
+    /**
+     * Delegates the [setFrom] method to [mutableProviderRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun setFrom(from: Registry) {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        for ((val registryKey = key, val value) in from.asRegistrationIterable()) content[RegistryKeyMapWrapper(registryKey)] = RegisteredValueProvider { value }
+        val mutableProviderRegistry = mutableProviderRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        mutableProviderRegistry.setFrom(from)
     }
+    
+    /**
+     * Delegates the [setFrom] method to [mutableProviderRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun setFrom(from: ProviderRegistry) {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        for ((val registryKey = key, val provider) in from.asProvidingRegistrationIterable()) content[RegistryKeyMapWrapper(registryKey)] = provider
+        val mutableProviderRegistry = mutableProviderRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        mutableProviderRegistry.setFrom(from)
     }
     
+    /**
+     * Delegates the [remove] method to [mutableProviderRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun remove(registryKey: RegistryKey<*>) {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        content.remove(RegistryKeyMapWrapper(registryKey))
+        val mutableProviderRegistry = mutableProviderRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        mutableProviderRegistry.remove(registryKey)
     }
     
+    /**
+     * Delegates the [asRegistrationIterable] method to [mutableProviderRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun asRegistrationIterable(): Iterable<Registration<*>> {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        return content.entries.map { Registration(it.key.key as RegistryKey<Any?>, it.value.get()) }
-    }
-    override fun asProvidingRegistrationIterable(): Iterable<ProvidingRegistration<*>> {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        return content.entries.map { ProvidingRegistration(it.key.key as RegistryKey<Any?>, it.value) }
+        val mutableProviderRegistry = mutableProviderRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return mutableProviderRegistry.asRegistrationIterable()
     }
     
+    /**
+     * Delegates the [asProvidingRegistrationIterable] method to [mutableProviderRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
+    override fun asProvidingRegistrationIterable(): Iterable<ProvidingRegistration<*>> {
+        val mutableProviderRegistry = mutableProviderRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return mutableProviderRegistry.asProvidingRegistrationIterable()
+    }
+    
+    /**
+     * Finalizing method. Replaces backing [MutableProviderRegistry] with `null` and returns it.
+     */
     @PublishedApi
     internal fun build(): OwnedProviderRegistry<Owner> {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        this.content = null
-        val result = MutableOwnedProviderRegistryImpl<Owner>(content)
-        return result
+        val mutableProviderRegistry = mutableProviderRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        this.mutableProviderRegistry = null
+        return OwnedProviderRegistry.wrapFor(mutableProviderRegistry)
     }
     
+    /**
+     * Delegates the [toString] method to [mutableProviderRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun toString(): String {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        return content.keys.joinToString(separator = ", ", prefix = "{", postfix = "}")
+        val mutableProviderRegistry = mutableProviderRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return mutableProviderRegistry.toString()
+    }
+    
+    /**
+     * Delegates the [equals] method to [mutableProviderRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
+    override fun equals(other: Any?): Boolean {
+        val mutableProviderRegistry = mutableProviderRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return mutableProviderRegistry == other
+    }
+    
+    /**
+     * Delegates the [hashCode] method to [mutableProviderRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
+    override fun hashCode(): Int {
+        val mutableProviderRegistry = mutableProviderRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return mutableProviderRegistry.hashCode()
     }
 }
 
@@ -457,6 +521,8 @@ internal class OwnedProviderRegistryBuilder<Owner> : MutableOwnedProviderRegistr
  * 
  * Creates a new [OwnedProviderRegistry] using the builder pattern. The [block] lambda receives a [MutableOwnedProviderRegistry]
  * that can be configured with the desired key-provider associations for the specified owner type.
+ *
+ * After the end of [block], [block]'s builder is finalized and cannot be used further.
  * 
  * @receiver The [OwnedProviderRegistry.Companion] companion object.
  * @param Owner The type representing the owner or context of the returned registry.

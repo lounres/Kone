@@ -6,6 +6,7 @@
 package dev.lounres.kone.registry.internal
 
 import dev.lounres.kone.registry.RegistryKey
+import dev.lounres.kone.registry.RegistryKeyContext
 
 
 /**
@@ -16,7 +17,7 @@ import dev.lounres.kone.registry.RegistryKey
  * their custom semantics.
  * 
  * @param T The type of the value associated with the wrapped [RegistryKey].
- * @param key The [RegistryKey] to wrap.
+ * @property key The [RegistryKey] to wrap.
  */
 // TODO: Implement custom map for registry keys and remove `RegistryKeyMapWrapper`.
 internal class RegistryKeyMapWrapper<T>(val key: RegistryKey<T>) {

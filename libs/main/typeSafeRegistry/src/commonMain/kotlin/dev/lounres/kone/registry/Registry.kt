@@ -27,6 +27,13 @@ public data class Registration<T>(
     val value: T,
 )
 
+public class NoRegisteredValueForSuchRegistryKeyException : IllegalArgumentException {
+    public constructor() : super()
+    public constructor(message: String?) : super(message)
+    public constructor(cause: Throwable?) : super(cause)
+    public constructor(message: String?, cause: Throwable?) : super(message, cause)
+}
+
 /**
  * Represents a type-safe associative array.
  * 
@@ -42,13 +49,12 @@ public interface Registry {
      */
     public operator fun contains(registryKey: RegistryKey<*>): Boolean
     
-    // TODO: Create specific type of errors for the method.
     /**
      * Retrieves the value associated with the specified [registryKey].
      * 
      * @param registryKey The [RegistryKey] for which to retrieve the value.
      * @return The value of type [T] associated with the [registryKey].
-     * @throws IllegalArgumentException if the [registryKey] is not present in this registry.
+     * @throws NoRegisteredValueForSuchRegistryKeyException if the [registryKey] is not present in this registry.
      */
     public operator fun <T> get(registryKey: RegistryKey<out T>): T
     
@@ -71,7 +77,7 @@ public interface Registry {
     public object Empty : Registry {
         override fun contains(registryKey: RegistryKey<*>): Boolean = false
         override fun <T> get(registryKey: RegistryKey<out T>): T {
-            TODO("Not yet implemented")
+            throw NoRegisteredValueForSuchRegistryKeyException("Key $registryKey is not registered in the empty registry.")
         }
         override fun asRegistrationIterable(): Iterable<Registration<*>> = EmptyIterable
         override fun toString(): String = "{}"
@@ -170,7 +176,7 @@ private class MutableRegistryImpl(private val content: MutableMap<RegistryKeyMap
     override operator fun contains(registryKey: RegistryKey<*>): Boolean = RegistryKeyMapWrapper(registryKey) in content
     override fun <T> get(registryKey: RegistryKey<out T>): T =
         if (RegistryKeyMapWrapper(registryKey) in content) content[RegistryKeyMapWrapper(registryKey)] as T
-        else throw IllegalArgumentException("$registryKey is absent.")
+        else throw NoRegisteredValueForSuchRegistryKeyException("$registryKey is absent.")
     override fun <T> set(registryKey: RegistryKey<in T>, value: T) {
         content[RegistryKeyMapWrapper(registryKey)] = value
     }
@@ -194,51 +200,101 @@ private class MutableRegistryImpl(private val content: MutableMap<RegistryKeyMap
  */
 public fun MutableRegistry(): MutableRegistry = MutableRegistryImpl(mutableMapOf())
 
+/**
+ * Internal (non-thread-safe) [MutableRegistry] implementation made for building [Registry] instance.
+ * It accepts mutable operations until it is finalized via [build] method that returns the result.
+ */
 @Suppress("UNCHECKED_CAST")
 @PublishedApi
 internal class RegistryBuilder : MutableRegistry {
-    private var content: MutableMap<RegistryKeyMapWrapper<*>, Any?>? = mutableMapOf()
+    /**
+     * Backing [MutableRegistry] implementation.
+     *
+     * It is not `null` only until the builder is finalized.
+     * It is returned by finalizing [build] method and replaced with `null` in the same method.
+     */
+    private var mutableRegistry: MutableRegistry? = MutableRegistry()
     
+    /**
+     * Delegates the [contains] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun contains(registryKey: RegistryKey<*>): Boolean {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        return RegistryKeyMapWrapper(registryKey) in content
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return registryKey in mutableRegistry
     }
+    
+    /**
+     * Delegates the [get] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun <T> get(registryKey: RegistryKey<out T>): T {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        if (RegistryKeyMapWrapper(registryKey) !in content)  throw IllegalArgumentException("$registryKey is absent.")
-        return content[RegistryKeyMapWrapper(registryKey)] as T
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return mutableRegistry[registryKey]
     }
     
+    /**
+     * Delegates the [set] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun <T> set(registryKey: RegistryKey<in T>, value: T) {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        content[RegistryKeyMapWrapper(registryKey)] = value
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        mutableRegistry[registryKey] = value
     }
+    
+    /**
+     * Delegates the [setFrom] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun setFrom(from: Registry) {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        for ((val registryKey = key, val value) in from.asRegistrationIterable()) content[RegistryKeyMapWrapper(registryKey)] = value
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        mutableRegistry.setFrom(from)
     }
     
+    /**
+     * Delegates the [remove] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun remove(registryKey: RegistryKey<*>) {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        content.remove(RegistryKeyMapWrapper(registryKey))
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        mutableRegistry.remove(registryKey)
     }
     
+    /**
+     * Delegates the [asRegistrationIterable] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun asRegistrationIterable(): Iterable<Registration<*>> {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        return content.entries.map { Registration(it.key.key as RegistryKey<Any?>, it.value) }
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return mutableRegistry.asRegistrationIterable()
     }
     
+    /**
+     * Finalizing method. Replaces backing [MutableRegistry] with `null` and returns it.
+     */
     @PublishedApi
     internal fun build(): Registry {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        this.content = null
-        val result = MutableRegistryImpl(content)
-        return result
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        this.mutableRegistry = null
+        return mutableRegistry
     }
     
+    /**
+     * Delegates the [toString] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
     override fun toString(): String {
-        val content = content ?: error("The registry builder is already finalized. Apply the operation to the built result.")
-        return content.keys.joinToString(separator = ", ", prefix = "{", postfix = "}")
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return mutableRegistry.toString()
+    }
+    
+    /**
+     * Delegates the [equals] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
+    override fun equals(other: Any?): Boolean {
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return mutableRegistry == other
+    }
+    
+    /**
+     * Delegates the [hashCode] method to [mutableRegistry] if it is still present (i.e. if the builder is not finalized).
+     */
+    override fun hashCode(): Int {
+        val mutableRegistry = mutableRegistry ?: error("The registry builder is already finalized. Apply the operation to the built result.")
+        return mutableRegistry.hashCode()
     }
 }
 
@@ -247,6 +303,8 @@ internal class RegistryBuilder : MutableRegistry {
  * 
  * Creates a new [Registry] using the builder pattern. The [block] lambda receives a [MutableRegistry]
  * that can be configured with the desired key-value associations.
+ *
+ * After the end of [block], [block]'s builder is finalized and cannot be used further.
  * 
  * @param block A lambda that configures the registry by adding key-value associations.
  * @return A new [Registry] configured according to the [block].

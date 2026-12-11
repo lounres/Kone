@@ -98,7 +98,8 @@ public val <T> RegistryKey<in T>.withImplied: ProviderRegistryImplication<T>
                     override operator fun contains(registryKey: RegistryKey<*>): Boolean =
                         RegistryKeyMapWrapper(registryKey) in content
                     override fun <T> get(registryKey: RegistryKey<out T>): T =
-                        if (RegistryKeyMapWrapper(registryKey) in content) content[RegistryKeyMapWrapper(registryKey)] as T else throw IllegalArgumentException("$registryKey is absent.")
+                        if (RegistryKeyMapWrapper(registryKey) in content) content[RegistryKeyMapWrapper(registryKey)] as T
+                        else throw NoRegisteredValueForSuchRegistryKeyException("$registryKey is absent.")
                     
                     override fun asRegistrationIterable(): Iterable<Registration<*>> =
                         content.entries.map { Registration(it.key.key as RegistryKey<Any?>, it.value) }
@@ -114,9 +115,12 @@ public val <T> RegistryKey<in T>.withImplied: ProviderRegistryImplication<T>
                     
                     override operator fun contains(registryKey: RegistryKey<*>): Boolean =
                         RegistryKeyMapWrapper(registryKey) in content
-                    override fun <T> get(registryKey: RegistryKey<out T>): T = provide(registryKey).get()
+                    override fun <T> get(registryKey: RegistryKey<out T>): T =
+                        if (RegistryKeyMapWrapper(registryKey) in content) (content[RegistryKeyMapWrapper(registryKey)] as RegisteredValueProvider<T>).get()
+                        else throw NoRegisteredValueForSuchRegistryKeyException("$registryKey is absent.")
                     override fun <T> provide(registryKey: RegistryKey<out T>): RegisteredValueProvider<T> =
-                        if (RegistryKeyMapWrapper(registryKey) in content) content[RegistryKeyMapWrapper(registryKey)] as RegisteredValueProvider<T> else throw IllegalArgumentException("$registryKey is absent.")
+                        if (RegistryKeyMapWrapper(registryKey) in content) content[RegistryKeyMapWrapper(registryKey)] as RegisteredValueProvider<T>
+                        else throw NoRegisteredProviderForSuchRegistryKeyException("$registryKey is absent.")
                     
                     override fun asRegistrationIterable(): Iterable<Registration<*>> =
                         content.entries.map { Registration(it.key.key as RegistryKey<Any?>, it.value.get()) }
@@ -180,7 +184,8 @@ public val <T> RegistryKey<in T>.withImpliedUsingFirst: ProviderRegistryImplicat
                     override operator fun contains(registryKey: RegistryKey<*>): Boolean =
                         RegistryKeyMapWrapper(registryKey) in content
                     override fun <T> get(registryKey: RegistryKey<out T>): T =
-                        if (RegistryKeyMapWrapper(registryKey) in content) content[RegistryKeyMapWrapper(registryKey)] as T else throw IllegalArgumentException("$registryKey is absent.")
+                        if (RegistryKeyMapWrapper(registryKey) in content) content[RegistryKeyMapWrapper(registryKey)] as T
+                        else throw NoRegisteredValueForSuchRegistryKeyException("$registryKey is absent.")
                     
                     override fun asRegistrationIterable(): Iterable<Registration<*>> =
                         content.entries.map { Registration(it.key.key as RegistryKey<Any?>, it.value) }
@@ -196,9 +201,12 @@ public val <T> RegistryKey<in T>.withImpliedUsingFirst: ProviderRegistryImplicat
                     
                     override operator fun contains(registryKey: RegistryKey<*>): Boolean =
                         RegistryKeyMapWrapper(registryKey) in content
-                    override fun <T> get(registryKey: RegistryKey<out T>): T = provide(registryKey).get()
+                    override fun <T> get(registryKey: RegistryKey<out T>): T =
+                        if (RegistryKeyMapWrapper(registryKey) in content) (content[RegistryKeyMapWrapper(registryKey)] as RegisteredValueProvider<T>).get()
+                        else throw NoRegisteredValueForSuchRegistryKeyException("$registryKey is absent.")
                     override fun <T> provide(registryKey: RegistryKey<out T>): RegisteredValueProvider<T> =
-                        if (RegistryKeyMapWrapper(registryKey) in content) content[RegistryKeyMapWrapper(registryKey)] as RegisteredValueProvider<T> else throw IllegalArgumentException("$registryKey is absent.")
+                        if (RegistryKeyMapWrapper(registryKey) in content) content[RegistryKeyMapWrapper(registryKey)] as RegisteredValueProvider<T>
+                        else throw NoRegisteredProviderForSuchRegistryKeyException("$registryKey is absent.")
                     
                     override fun asRegistrationIterable(): Iterable<Registration<*>> =
                         content.entries.map { Registration(it.key.key as RegistryKey<Any?>, it.value.get()) }
