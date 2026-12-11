@@ -35,6 +35,9 @@ public fun interface RegisteredValueProvider<out T> {
      */
     public fun get(): T
     
+    /**
+     * Default empty (immutable) [RegisteredValueProvider] implementation.
+     */
     public companion object;
 }
 
@@ -65,8 +68,8 @@ public fun <T> RegisteredValueProvider.Companion.cached(provider: RegisteredValu
 /**
  * Represents a registration entry in a provider registry, containing a key-provider pair.
  * 
- * @param key The [RegistryKey] associated with the provider.
- * @param provider The [RegisteredValueProvider] that computes the value for the given [key].
+ * @property key The [RegistryKey] associated with the [provider].
+ * @property provider The [RegisteredValueProvider] that computes the value for the given [key].
  * @param T The type of the value provided by the provider.
  */
 public data class ProvidingRegistration<T>(
@@ -126,8 +129,14 @@ public interface ProviderRegistry : Registry {
      */
     public fun asProvidingRegistrationIterable(): Iterable<ProvidingRegistration<*>>
     
+    /**
+     * Default empty (immutable) [ProviderRegistry] implementation.
+     */
     public companion object;
     
+    /**
+     * Default empty (immutable) [ProviderRegistry] implementation.
+     */
     public object Empty : ProviderRegistry {
         override fun contains(registryKey: RegistryKey<*>): Boolean = false
         override fun <T> provide(registryKey: RegistryKey<out T>): RegisteredValueProvider<T> {
@@ -186,6 +195,13 @@ public infix fun <T> RegistryKey<in T>.correspondsTo(provider: RegisteredValuePr
     registry[this] = provider
 }
 
+/**
+ * Default [MutableProviderRegistry] implementation
+ * delegating all operations to (non-thread-safe) [MutableMap] instance [content].
+ *
+ * @property content The [MutableMap] instance that backs the implementation.
+ *     Stores `registryKey -> provider` pairs in `RegistryKeyMapWrapper(registryKey) -> provider` way.
+ */
 @Suppress("UNCHECKED_CAST")
 private class MutableProviderRegistryImpl(private val content: MutableMap<RegistryKeyMapWrapper<*>, RegisteredValueProvider<*>>) : MutableProviderRegistry {
     override operator fun contains(registryKey: RegistryKey<*>): Boolean =

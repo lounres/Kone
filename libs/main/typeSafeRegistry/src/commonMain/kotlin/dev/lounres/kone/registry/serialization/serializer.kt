@@ -45,7 +45,7 @@ public interface RegistrySerializableKey<T> : RegistryKey<T> {
  * This serializer works with [RegistrySerializableKey] instances to properly serialize
  * registry values using their associated serializers.
  * 
- * @param serializableKeys A map from string names to [RegistrySerializableKey] instances that this serializer should handle.
+ * @property serializableKeys A map from string names to [RegistrySerializableKey] instances that this serializer should handle.
  */
 @OptIn(InternalSerializationApi::class)
 public class RegistrySerializer(
@@ -123,7 +123,7 @@ public class RegistrySerializer(
  * This serializer works with [RegistrySerializableKey] instances to properly serialize
  * provider registry values using their associated serializers.
  * 
- * @param serializableKeys A map from string names to [RegistrySerializableKey] instances that this serializer should handle.
+ * @property serializableKeys A map from string names to [RegistrySerializableKey] instances that this serializer should handle.
  */
 @OptIn(InternalSerializationApi::class)
 public class ProviderRegistrySerializer(

@@ -18,7 +18,7 @@ import kotlin.contracts.contract
 /**
  * Represents a registration entry in a registry, containing a key-value pair.
  * 
- * @property key The [RegistryKey] associated with the value.
+ * @property key The [RegistryKey] associated with the [value].
  * @property value The value stored in the registry for the given [key].
  * @param T The type of the value.
  */

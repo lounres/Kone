@@ -14,8 +14,8 @@ import kotlin.contracts.contract
 /**
  * Represents a registration of an implied key with its mapping function.
  * 
- * @param key The [RegistryKey] that can be implied.
- * @param mapping A function that computes the value for the implied key from the source value.
+ * @property key The [RegistryKey] that can be implied.
+ * @property mapping A function that computes the value for the implied key from the source value.
  * @param I The type of the source value from which implied values are derived.
  * @param T The type of the value that the implied key will produce.
  */
@@ -114,6 +114,10 @@ public inline fun <I> ImpliedKeysRegistry(builder: ImpliedKeysRegistryBuilder<I>
  */
 @Suppress("UNCHECKED_CAST")
 public class ImpliedKeysRegistryBuilder<I> @PublishedApi internal constructor() : ImpliedKeysRegistry<I> {
+    /**
+     * The [MutableMap] instance that backs the implementation.
+     * Stores `registryKey -> implication` pairs in `RegistryKeyMapWrapper(registryKey) -> implication` way.
+     */
     private var content: MutableMap<RegistryKeyMapWrapper<*>, (I) -> Any?> = mutableMapOf()
     
     override operator fun contains(registryKey: RegistryKey<*>): Boolean {

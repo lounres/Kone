@@ -27,6 +27,9 @@ public interface OwnedRegistry<Owner> : Registry {
     public companion object;
 }
 
+/**
+ * Default empty (immutable) universal (i.e. for all owner types) [OwnedRegistry] implementation.
+ */
 private data object EmptyOwnedRegistry : OwnedRegistry<Any?> {
     override fun contains(registryKey: RegistryKey<*>): Boolean = false
     override fun <T> get(registryKey: RegistryKey<out T>): T {
@@ -148,6 +151,10 @@ public fun <Owner> MutableOwnedRegistry.Companion.wrapFor(registry: MutableRegis
     }
 }
 
+/**
+ * Internal (non-thread-safe) [MutableOwnedRegistry] implementation made for building [OwnedRegistry] instance.
+ * It accepts mutable operations until it is finalized via [build] method that returns the result.
+ */
 @PublishedApi
 internal class OwnedRegistryBuilder<Owner> : MutableOwnedRegistry<Owner> {
     /**
@@ -286,6 +293,9 @@ public interface OwnedProviderRegistry<Owner> : OwnedRegistry<Owner>, ProviderRe
     public companion object;
 }
 
+/**
+ * Default empty (immutable) universal (i.e. for all owner types) [OwnedProviderRegistry] implementation.
+ */
 private object EmptyOwnedProviderRegistry : OwnedProviderRegistry<Any?> {
     override fun contains(registryKey: RegistryKey<*>): Boolean = false
     override fun <T> provide(registryKey: RegistryKey<out T>): RegisteredValueProvider<T> {
