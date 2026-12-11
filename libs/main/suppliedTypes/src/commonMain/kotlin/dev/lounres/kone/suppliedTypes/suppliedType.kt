@@ -9,9 +9,14 @@ import kotlinx.serialization.Serializable
 import kotlin.reflect.KVariance
 
 
+/**
+ * Opt-in annotation for warning users against constructing [SuppliedType]s manually.
+ * Manual creation is very error-prone.
+ * Instead, there is a Kone's own `suppliedTypes` compiler plugin for automating the process.
+ */
 @Target(AnnotationTarget.CONSTRUCTOR)
 @RequiresOptIn(
-    message = "SuppliedType is not intended for manual instantiation.",
+    message = "SuppliedType is not intended for manual instantiation. Use supplied types compiler plugin instead.",
     level = RequiresOptIn.Level.ERROR,
 )
 public annotation class DelicateSuppliedTypeConstructor
@@ -21,6 +26,20 @@ public annotation class DelicateSuppliedTypeConstructor
  */
 @Serializable
 public sealed interface SuppliedType {
+    /**
+     * Represents the supplied type in usual Kotlin style of a type using FQ names instead of short names.
+     *
+     * For example:
+     * - `kotlin.collections.Map<*, out kotlin.String>` for `Map<*, String>`.
+     * - `dynamic` for Kotlin/JS dynamic type.
+     */
+    override fun toString(): String
+    
+    /**
+     * Checks if other object is [SuppliedType] as well and returns `true` iff they describe equal type suppliers.
+     */
+    override fun equals(other: Any?): Boolean
+    
     /**
      * Represents a regular type expression that is a classifier (class or interface) with type arguments.
      *
@@ -37,11 +56,29 @@ public sealed interface SuppliedType {
         public val typeArguments: List<SuppliedProjection>,
         public val isNullable: Boolean,
     ) : SuppliedType {
+        /**
+         * Represents the supplied type in usual Kotlin style of a type using FQ names instead of short names.
+         *
+         * For example:
+         * - `kotlin.collections.Map<*, out kotlin.String>` for `Map<*, String>`.
+         */
         override fun toString(): String =
             "$fullyQualifiedName${
                 if (typeArguments.isEmpty()) ""
                 else "<${typeArguments.joinToString(separator = ", ")}>"
             }${if (isNullable) "?" else ""}"
+        /**
+         * Checks if other object is [SuppliedType] as well and returns `true` iff they describe equal type suppliers.
+         *
+         * Specifically for [SuppliedType.Regular][Regular], it checks if:
+         * - the [other] instance is [SuppliedType.Regular][Regular] as well,
+         * - checks that this and [other] regular supplier describe the same type, i.e.:
+         *     - they have equal FQ names of base class (see [fullyQualifiedName]),
+         *     - they have equal type arguments (see [typeArguments]), and
+         *     - they have equal nullability (see [isNullable]).
+         *
+         * It satisfies all conditions of [Any.equals].
+         */
         override fun equals(other: Any?): Boolean {
             if (this === other) return true
             if (other !is Regular) return false
@@ -59,6 +96,11 @@ public sealed interface SuppliedType {
      */
     @Serializable
     public data object Dynamic : SuppliedType {
+        /**
+         * Represents the supplied type in usual Kotlin style of a type using FQ names instead of short names.
+         *
+         * Always returns `dynamic`.
+         */
         override fun toString(): String = "dynamic"
     }
 }
@@ -68,6 +110,16 @@ public sealed interface SuppliedType {
  */
 @Serializable
 public sealed interface SuppliedProjection {
+    /**
+     * Represents the supplied type projection used in arguments of [SuppliedType.Regular]
+     * in usual Kotlin style of a type using FQ names instead of short names.
+     *
+     * For example:
+     * - `*` for star projection.
+     * - `out kotlin.String` for `out String`.
+     */
+    override fun toString(): String
+    
     /**
      * Represents a regular type expression projection that is a type supplier with defined variance.
      *
@@ -79,6 +131,13 @@ public sealed interface SuppliedProjection {
      */
     @Serializable
     public data class Regular(val variance: KVariance, val type: SuppliedType) : SuppliedProjection {
+        /**
+         * Represents the supplied type projection used in arguments of [SuppliedType.Regular]
+         * in usual Kotlin style of a type using FQ names instead of short names.
+         *
+         * For example:
+         * - `out kotlin.String` for `out String`.
+         */
         override fun toString(): String =
             "${
                 when (variance) {
@@ -94,6 +153,12 @@ public sealed interface SuppliedProjection {
      */
     @Serializable
     public data object Star : SuppliedProjection {
+        /**
+         * Represents the supplied type projection used in arguments of [SuppliedType.Regular]
+         * in usual Kotlin style of a type using FQ names instead of short names.
+         *
+         * Always returns `*`.
+         */
         override fun toString(): String = "*"
     }
 }
