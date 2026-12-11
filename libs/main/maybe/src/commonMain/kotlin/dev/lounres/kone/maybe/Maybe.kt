@@ -13,7 +13,7 @@ import kotlinx.serialization.Serializable
  * or the [None] data object.
  * It's a copy of [`Option`](https://doc.rust-lang.org/std/option/index.html) from Rust stdlib.
  *
- * Why not just use `E?` instead of `Maybe<E>`? The reason is simple. If you `E` is nullable and you have possibility
+ * Why not just use `E?` instead of `Maybe<E>`? The reason is simple. If your `E` is nullable and you have possibility
  * of having either element of type `E` or a `null`, then you won't distinguish `null` as possible value and `null`
  * as absence of such value. That's why you should write `Maybe<E>` and then you'll be able to distinguish `null` from `None`.
  */
@@ -22,6 +22,8 @@ public sealed interface Maybe<out Element>
 
 /**
  * Just a simple value container that is a part of [Maybe] purpose. See its docs for more.
+ *
+ * @property value The present value. See [Maybe] for more.
  */
 @Serializable
 public data class Some<out Element>(val value: Element): Maybe<Element>
