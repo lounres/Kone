@@ -19,20 +19,56 @@ import dev.lounres.kone.relations.lt
 import dev.lounres.kone.relations.neq
 
 
+/**
+ * Checks if [this] number is zero in the monoid with equality.
+ *
+ * @param monoid The monoid providing the zero element for comparison.
+ * @param equality The equality relation for comparison.
+ * @receiver The number to check.
+ * @param Number The type of numbers being compared.
+ * @return `true` if this number is equal to zero element, `false` otherwise.
+ */
 context(monoid: Monoid<Number>, equality: Equality<Number>)
 public fun <Number> Number.isZero(): Boolean = this eq monoid.zero
 
+/**
+ * Checks if [this] number is not zero in the monoid with equality.
+ *
+ * @param monoid The monoid providing the zero element for comparison.
+ * @param equality The equality relation for comparison.
+ * @receiver The number to check.
+ * @param Number The type of numbers being compared.
+ * @return `true` if this number is not equal to zero element, `false` otherwise.
+ */
 context(monoid: Monoid<Number>, equality: Equality<Number>)
 public fun <Number> Number.isNotZero(): Boolean = this neq monoid.zero
 
+/**
+ * Checks if [this] number is one in the semiring with equality.
+ *
+ * @param semiring The semiring providing the unit element for comparison.
+ * @param equality The equality relation for comparison.
+ * @receiver The number to check.
+ * @param Number The type of numbers being compared.
+ * @return `true` if this number is equal to unit element, `false` otherwise.
+ */
 context(semiring: Semiring<Number>, equality: Equality<Number>)
 public fun <Number> Number.isOne(): Boolean = this eq semiring.one
 
+/**
+ * Checks if [this] number is not one in the semiring with equality.
+ *
+ * @param semiring The semiring providing the unit element for comparison.
+ * @param equality The equality relation for comparison.
+ * @receiver The number to check.
+ * @param Number The type of numbers being compared.
+ * @return `true` if this number is not equal to unit element, `false` otherwise.
+ */
 context(semiring: Semiring<Number>, equality: Equality<Number>)
 public fun <Number> Number.isNotOne(): Boolean = this neq semiring.one
 
 /**
- * Checks if [this] number is positive in the ordered semiring.
+ * Checks if [this] number is positive in the ordered monoid.
  *
  * @param monoid The monoid providing the zero element for comparison.
  * @param order The order relation for comparison.
@@ -44,7 +80,7 @@ context(monoid: Monoid<Number>, order: Order<Number>)
 public fun <Number> Number.isPositive(): Boolean = this gt monoid.zero
 
 /**
- * Checks if [this] number is non-positive in the ordered semiring.
+ * Checks if [this] number is non-positive in the ordered monoid.
  *
  * @param monoid The monoid providing the zero element for comparison.
  * @param order The order relation for comparison.
@@ -56,7 +92,7 @@ context(monoid: Monoid<Number>, order: Order<Number>)
 public fun <Number> Number.isNonPositive(): Boolean = this leq monoid.zero
 
 /**
- * Checks if [this] number is negative in the ordered semiring.
+ * Checks if [this] number is negative in the ordered monoid.
  *
  * @param monoid The monoid providing the zero element for comparison.
  * @param order The order relation for comparison.
@@ -68,7 +104,7 @@ context(monoid: Monoid<Number>, order: Order<Number>)
 public fun <Number> Number.isNegative(): Boolean = this lt monoid.zero
 
 /**
- * Checks if [this] number is non-negative in the ordered semiring.
+ * Checks if [this] number is non-negative in the ordered monoid.
  *
  * @param monoid The monoid providing the zero element for comparison.
  * @param order The order relation for comparison.
@@ -209,8 +245,8 @@ context(monoid: Monoid<Number>, order: Order<Number>)
 public fun <Number> Number.signInt(): Int = this.compareWith(monoid.zero).asKotlinComparisonResult()
 
 /**
- * Returns absolute value of [this number][this].
- * I.e. if [this number][this] is non-negative it is returned, otherwise its negation is returned.
+ * Returns absolute value of [this] number.
+ * I.e. if [this] number is non-negative it is returned, otherwise its negation is returned.
  *
  * @param group The group providing the negation operation.
  * @param order The order relation for comparison.
