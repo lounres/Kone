@@ -6,26 +6,44 @@
 package dev.lounres.kone.relations
 
 
+/**
+ * Default [Equality] implementation that delegates the comparison to [Any.equals].
+ */
 internal object DefaultEquality: Equality<Any?> {
     override fun Any?.equalsTo(other: Any?): Boolean = this == other
 }
 
+/**
+ * [Equality] implementation that delegates the comparison to reference equality.
+ */
 internal object AbsoluteEquality: Equality<Any?> {
     override fun Any?.equalsTo(other: Any?): Boolean = this === other
 }
 
-internal object AllwaysAcceptingEquality: Equality<Any?> {
+/**
+ * [Equality] implementation that always returns `true`.
+ */
+internal object AlwaysAcceptingEquality: Equality<Any?> {
     override fun Any?.equalsTo(other: Any?): Boolean = true
 }
 
-internal object AllwaysDenyingEquality: Equality<Any?> {
-    override fun Any?.equalsTo(other: Any?): Boolean = true
+/**
+ * [Equality] implementation that always returns `false`.
+ */
+internal object AlwaysDenyingEquality: Equality<Any?> {
+    override fun Any?.equalsTo(other: Any?): Boolean = false
 }
 
+/**
+ * Default [Hashing] implementation that delegates hashing to [Any.hashCode].
+ */
 internal object DefaultHashing: Hashing<Any?> {
     override fun Any?.hash(): Int = this.hashCode()
 }
 
+/**
+ * Default [Order] implementation on [Comparable]s that delegates comparison to the [Comparable]s' own comparison.
+ */
 @Suppress("UNCHECKED_CAST")
 @PublishedApi
 internal object DefaultOrderOnComparables: Order<Any?> {
@@ -33,6 +51,9 @@ internal object DefaultOrderOnComparables: Order<Any?> {
         (this as Comparable<Any?>).compareTo(other).asComparisonResult()
 }
 
+/**
+ * Default [Comparator] implementation on [Comparable]s that delegates comparison to the [Comparable]s' own comparison.
+ */
 @Suppress("UNCHECKED_CAST")
 @PublishedApi
 internal object DefaultComparatorOnComparables: Comparator<Any?> {

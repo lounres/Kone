@@ -247,7 +247,7 @@ public object EqualitySuppliableTopLevelFunctions {
  * @param Element The type of elements for which to create the always-accepting equality context.
  * @return An [Equality] instance that always returns `true` for any comparison.
  */
-public fun <Element> Equality.Companion.alwaysAcceptingFor(): Equality<Element> = AllwaysAcceptingEquality
+public fun <Element> Equality.Companion.alwaysAcceptingFor(): Equality<Element> = AlwaysAcceptingEquality
 /**
  * Returns [Equality] instance which [Equality.equalsTo] operator always returns `false`.
  *
@@ -256,7 +256,7 @@ public fun <Element> Equality.Companion.alwaysAcceptingFor(): Equality<Element> 
  * @param Element The type of elements for which to create the always-denying equality context.
  * @return An [Equality] instance that always returns `false` for any comparison.
  */
-public fun <Element> Equality.Companion.alwaysDenyingFor(): Equality<Element> = AllwaysDenyingEquality
+public fun <Element> Equality.Companion.alwaysDenyingFor(): Equality<Element> = AlwaysDenyingEquality
 
 /**
  * Returns an [Equality] context for nullable elements based on this non-nullable equality context.
