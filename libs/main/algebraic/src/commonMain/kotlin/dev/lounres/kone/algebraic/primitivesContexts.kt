@@ -23,6 +23,11 @@ import dev.lounres.kone.registry.withImpliedUsingFirst
 import kotlin.math.pow as kpow
 
 
+/**
+ * [Byte] context implementing [Reification], [Equality], [Order], [Hashing], and [EuclideanRing].
+ *
+ * Operations are delegated to the default implementations on [Byte].
+ */
 private data object ByteContext: Reification<Byte>, Equality<Byte>, Order<Byte>, Hashing<Byte>, EuclideanRing<Byte> {
     // region Reification
     override fun contains(element: Any?): Boolean = element is Byte
@@ -352,6 +357,11 @@ public fun Byte.Companion.setSemigroup() {
     Semigroup.Key<Byte>().withImpliedUsingFirst correspondsTo ByteContext
 }
 
+/**
+ * [Short] context implementing [Reification], [Equality], [Order], [Hashing], and [EuclideanRing].
+ *
+ * Operations are delegated to the default implementations on [Short].
+ */
 private data object ShortContext: Reification<Short>, Equality<Short>, Order<Short>, Hashing<Short>, EuclideanRing<Short> {
     // region Reification
     override fun contains(element: Any?): Boolean = element is Short
@@ -681,6 +691,11 @@ public fun Short.Companion.setSemigroup() {
     Semigroup.Key<Short>().withImpliedUsingFirst correspondsTo ShortContext
 }
 
+/**
+ * [Int] context implementing [Reification], [Equality], [Order], [Hashing], and [EuclideanRing].
+ *
+ * Operations are delegated to the default implementations on [Int].
+ */
 private data object IntContext: Reification<Int>, Equality<Int>, Order<Int>, Hashing<Int>, EuclideanRing<Int> {
     // region Reification
     override fun contains(element: Any?): Boolean = element is Int
@@ -1010,6 +1025,11 @@ public fun Int.Companion.setSemigroup() {
     Semigroup.Key<Int>().withImpliedUsingFirst correspondsTo IntContext
 }
 
+/**
+ * [Long] context implementing [Reification], [Equality], [Order], [Hashing], and [EuclideanRing].
+ *
+ * Operations are delegated to the default implementations on [Long].
+ */
 private data object LongContext: Reification<Long>, Equality<Long>, Order<Long>, Hashing<Long>, EuclideanRing<Long> {
     // region Reification
     override fun contains(element: Any?): Boolean = element is Long
@@ -1339,6 +1359,11 @@ public fun Long.Companion.setSemigroup() {
     Semigroup.Key<Long>().withImpliedUsingFirst correspondsTo LongContext
 }
 
+/**
+ * [UByte] context implementing [Reification], [Equality], [Order], [Hashing], [EuclideanSemiring], and [ExtendedSemiring].
+ *
+ * Operations are delegated to the default implementations on [UByte].
+ */
 private data object UByteContext: Reification<UByte>, Equality<UByte>, Order<UByte>, Hashing<UByte>, EuclideanSemiring<UByte>, ExtendedSemiring<UByte> {
     // region Reification
     override fun contains(element: Any?): Boolean = element is UByte
@@ -1570,6 +1595,11 @@ public fun UByte.Companion.setSemigroup() {
     Semigroup.Key<UByte>().withImpliedUsingFirst correspondsTo UByteContext
 }
 
+/**
+ * [UShort] context implementing [Reification], [Equality], [Order], [Hashing], [EuclideanSemiring], and [ExtendedSemiring].
+ *
+ * Operations are delegated to the default implementations on [UShort].
+ */
 private data object UShortContext: Reification<UShort>, Equality<UShort>, Order<UShort>, Hashing<UShort>, EuclideanSemiring<UShort>, ExtendedSemiring<UShort> {
     // region Reification
     override fun contains(element: Any?): Boolean = element is UShort
@@ -1801,6 +1831,11 @@ public fun UShort.Companion.setSemigroup() {
     Semigroup.Key<UShort>().withImpliedUsingFirst correspondsTo UShortContext
 }
 
+/**
+ * [UInt] context implementing [Reification], [Equality], [Order], [Hashing], [EuclideanSemiring], and [ExtendedSemiring].
+ *
+ * Operations are delegated to the default implementations on [UInt].
+ */
 private data object UIntContext: Reification<UInt>, Equality<UInt>, Order<UInt>, Hashing<UInt>, EuclideanSemiring<UInt>, ExtendedSemiring<UInt> {
     // region Reification
     override fun contains(element: Any?): Boolean = element is UInt
@@ -2032,6 +2067,11 @@ public fun UInt.Companion.setSemigroup() {
     Semigroup.Key<UInt>().withImpliedUsingFirst correspondsTo UIntContext
 }
 
+/**
+ * [ULong] context implementing [Reification], [Equality], [Order], [Hashing], [EuclideanSemiring], and [ExtendedSemiring].
+ *
+ * Operations are delegated to the default implementations on [ULong].
+ */
 private data object ULongContext: Reification<ULong>, Equality<ULong>, Order<ULong>, Hashing<ULong>, EuclideanSemiring<ULong>, ExtendedSemiring<ULong> {
     // region Reification
     override fun contains(element: Any?): Boolean = element is ULong
@@ -2263,6 +2303,11 @@ public fun ULong.Companion.setSemigroup() {
     Semigroup.Key<ULong>().withImpliedUsingFirst correspondsTo ULongContext
 }
 
+/**
+ * [Double] context implementing [Reification], [Equality], [Order], [Hashing], and [Field].
+ *
+ * Operations are delegated to the default implementations on [Double].
+ */
 private data object DoubleContext: Reification<Double>, Equality<Double>, Order<Double>, Hashing<Double>, Field<Double> {
     // region Reification
     override fun contains(element: Any?): Boolean = element is Double
@@ -2575,6 +2620,11 @@ public fun Double.Companion.setSemigroup() {
     Semigroup.Key<Double>().withImpliedUsingFirst correspondsTo DoubleContext
 }
 
+/**
+ * [Float] context implementing [Reification], [Equality], [Order], [Hashing], and [Field].
+ *
+ * Operations are delegated to the default implementations on [Float].
+ */
 private data object FloatContext: Reification<Float>, Equality<Float>, Order<Float>, Hashing<Float>, Field<Float> {
     // region Reification
     override fun contains(element: Any?): Boolean = element is Float
