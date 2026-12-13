@@ -9,6 +9,9 @@ import dev.lounres.kone.relations.Equality
 import dev.lounres.kone.relations.Hashing
 
 
+/**
+ * [Equality] implementation that compares [RegistryKey]s the way they are compared in [Registry].
+ */
 private object RegistryKeyEquality : Equality<RegistryKey<*>> {
     override fun RegistryKey<*>.equalsTo(other: RegistryKey<*>): Boolean {
         if (this === other) return true
@@ -19,10 +22,19 @@ private object RegistryKeyEquality : Equality<RegistryKey<*>> {
     }
 }
 
+/**
+ * Returns [Equality] implementation that compares [RegistryKey]s the way they are compared in [Registry].
+ */
 public fun RegistryKey.Companion.equality(): Equality<RegistryKey<*>> = RegistryKeyEquality
 
+/**
+ * [Hashing] implementation that computes hashes of [RegistryKey]s the way it is done in [Registry].
+ */
 private object RegistryKeyHashing : Hashing<RegistryKey<*>> {
     override fun RegistryKey<*>.hash(): Int = this.context.hashCodeOf(this)
 }
 
+/**
+ * Returns [Hashing] implementation that computes hashes of [RegistryKey]s the way it is done in [Registry].
+ */
 public fun RegistryKey.Companion.hashing(): Hashing<RegistryKey<*>> = RegistryKeyHashing

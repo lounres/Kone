@@ -10,6 +10,9 @@ import dev.lounres.kone.assertions.*
 import dev.lounres.kone.contexts.invoke
 
 
+/**
+ * Simple tests for the `relations` module.
+ */
 val RelationsTests by testSuite {
     test("test that the default equalities and hashings are the same instances`") {
         AssertionScope.softly {
