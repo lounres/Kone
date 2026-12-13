@@ -27,6 +27,9 @@ import kotlin.test.Test
 
 
 class KoneSundellTsigasSemaphoreConcurrencyTest {
+    /**
+     * Companion object for [KoneSundellTsigasSemaphoreConcurrencyTest] class providing class-associated functionality.
+     */
     companion object {
         val permits = 3u
     }

@@ -23,11 +23,17 @@ import dev.lounres.kone.registry.*
 public fun interface KoneCanvasComposeMultiplatformDrawer {
     public fun DrawScope.draw(data: KoneCanvasData)
     
+    /**
+     * Companion object for [KoneCanvasComposeMultiplatformDrawer] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public fun interface Transformation {
         public fun DrawTransform.apply(data: KoneCanvasData)
         
+        /**
+         * Companion object for [Transformation] interface providing interface-associated functionality.
+         */
         public companion object;
         
         public data object Key : RegistryKey<Transformation> {

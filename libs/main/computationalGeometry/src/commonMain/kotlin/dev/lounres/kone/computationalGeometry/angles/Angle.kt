@@ -15,6 +15,9 @@ import kotlin.math.sin
 @Serializable
 @JvmInline
 public value class Angle internal constructor(internal val value: Double) {
+    /**
+     * Companion object for [Angle] class providing class-associated functionality.
+     */
     public companion object {
         public val zero: Angle = Angle(0.0)
         public val right: Angle = Angle(TAU / 4)

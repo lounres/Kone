@@ -25,6 +25,9 @@ public class ConjugateTransposeMatrixKey<@Supply Number, @Supply Matrix : MDList
 public fun interface ConjugateTransposeMatrixComputer<out Number, Matrix : MDList2<ComplexNumber<Number>>> : KoneContext {
     public fun Matrix.conjugateTranspose(): Matrix
     
+    /**
+     * Companion object for [ConjugateTransposeMatrixComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

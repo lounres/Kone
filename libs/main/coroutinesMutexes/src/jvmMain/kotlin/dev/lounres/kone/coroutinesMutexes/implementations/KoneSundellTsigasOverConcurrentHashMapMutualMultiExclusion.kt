@@ -21,6 +21,9 @@ public class KoneSundellTsigasOverConcurrentHashMapMutualMultiExclusion<in Key: 
     private val head = ConcurrentHashMap<Key, ForwardLink>()
     private val tail = ConcurrentHashMap<Key, BackwardLink>()
     
+    /**
+     * Companion object for [KoneSundellTsigasOverConcurrentHashMapMutualMultiExclusion] class providing class-associated functionality.
+     */
     public companion object {
         private fun <Key: Any, Value: Any> ConcurrentHashMap<Key, Value>.getCompareAndSet(key: Key, oldValue: Value?, newValue: Value?): Boolean =
             when {
@@ -205,6 +208,9 @@ public class KoneSundellTsigasOverConcurrentHashMapMutualMultiExclusion<in Key: 
         val prev: AtomicReference<BackwardLink> = AtomicReference(STUB_BACKWARD_LINK)
         val next: AtomicReference<ForwardLink> = AtomicReference(STUB_FORWARD_LINK)
         
+        /**
+         * Companion object for [Node] class providing class-associated functionality.
+         */
         companion object {
             private val STUB_BACKWARD_LINK = BackwardLink(null)
             private val STUB_FORWARD_LINK = ForwardLink(null)

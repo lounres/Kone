@@ -30,5 +30,8 @@ public fun interface KoneSequence<out Element> {
      */
     public operator fun iterator(): KoneIterator<Element>
     
+    /**
+     * Companion object for [KoneSequence] interface providing interface-associated functionality.
+     */
     public companion object
 }

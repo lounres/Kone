@@ -61,6 +61,9 @@ public open class KoneListBackedMutableSet<Element> @PublishedApi internal const
         append(']')
     }
     
+    /**
+     * Companion object for [KoneListBackedMutableSet] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -75,5 +78,8 @@ public class KoneListBackedMutableReifiedSet<Element> @PublishedApi internal con
 ), KoneMutableReifiedSet<Element> {
     override fun contains(element: Element): Boolean = element in elementReification && super.contains(element)
     
+    /**
+     * Companion object for [KoneListBackedMutableReifiedSet] class providing class-associated functionality.
+     */
     public companion object
 }

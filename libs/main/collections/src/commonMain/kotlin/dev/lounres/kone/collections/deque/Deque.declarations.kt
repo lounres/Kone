@@ -69,5 +69,8 @@ public interface KoneDeque<Element> {
      */
     public fun removeAll()
     
+    /**
+     * Companion object for [KoneDeque] interface providing interface-associated functionality.
+     */
     public companion object
 }

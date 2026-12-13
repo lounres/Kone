@@ -38,6 +38,9 @@ public fun interface BulkPlanarSegmentsIntersectionsOverFieldComputer<Number, Ve
         public val intersection: SegmentWithSegmentIntersectionOverField<Number, Vector, Point>,
     )
     
+    /**
+     * Companion object for [BulkPlanarSegmentsIntersectionsOverFieldComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

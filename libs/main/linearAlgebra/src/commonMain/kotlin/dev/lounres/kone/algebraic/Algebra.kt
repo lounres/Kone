@@ -35,10 +35,16 @@ public interface Algebra<Number, Vector> : Module<Number, Vector>, Ring<Vector> 
     public override val numberTimesVector: Times<Number, Vector, Vector> get() = Times { left, right -> numberTimesNumber { valueOf(left) * right } }
     // endregion
     
+    /**
+     * Companion object for [Algebra] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
 @GenerateKoneContextKey
 public interface CommutativeAlgebra<Number, Vector> : Algebra<Number, Vector>, CommutativeRing<Vector> {
+    /**
+     * Companion object for [CommutativeAlgebra] interface providing interface-associated functionality.
+     */
     public companion object;
 }

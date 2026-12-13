@@ -19,6 +19,9 @@ import kotlin.jvm.JvmInline
 
 @JvmInline
 public value class KoneCanvasController(override val registry: OwnedProviderRegistry<KoneCanvasController>) : ProviderRegistryWrapper<KoneCanvasController> {
+    /**
+     * Companion object for [KoneCanvasController] class providing class-associated functionality.
+     */
     public companion object;
     
     public fun interface Provider {

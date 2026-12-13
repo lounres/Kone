@@ -29,11 +29,17 @@ public interface AffineSpaceOverRing<Number, Vector, Point> : Module<Number, Vec
     @KoneContextInclude
     public val pointMinusPoint: Minus<Point, Point, Vector>
     
+    /**
+     * Companion object for [AffineSpaceOverRing] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
 @GenerateKoneContextKey
 public interface AffineSpaceOverField<Number, Vector, Point> : VectorSpace<Number, Vector>, AffineSpaceOverRing<Number, Vector, Point> {
+    /**
+     * Companion object for [AffineSpaceOverField] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

@@ -13,6 +13,9 @@ import org.junit.jupiter.api.BeforeAll
 
 
 public abstract class KoneTestRunner : AbstractKotlinCompilerTest() {
+    /**
+     * Companion object for [KoneTestRunner] class providing class-associated functionality.
+     */
     public companion object {
         @BeforeAll
         @JvmStatic

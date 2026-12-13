@@ -20,6 +20,9 @@ public class KoneSundellTsigasMutualExclusion : KoneMutualExclusion {
     private val head = AtomicReference<ForwardLink>(ForwardLink(null))
     private val tail = AtomicReference<BackwardLink>(BackwardLink(null))
     
+    /**
+     * Companion object for [KoneSundellTsigasMutualExclusion] class providing class-associated functionality.
+     */
     public companion object {
         // SetMark for `prev` `Link`
         private fun Node.markPrevLink() {

@@ -521,5 +521,8 @@ public class KoneGCLinkedMeldableList<Element> @PublishedApi internal constructo
         override fun close() {}
     }
     
+    /**
+     * Companion object for [KoneGCLinkedMeldableList] class providing class-associated functionality.
+     */
     public companion object
 }

@@ -30,6 +30,9 @@ public interface KoneMap<Key, out Value> {
 
     public fun getNodeOrNull(key: Key): KoneMapNode<Key, Value>?
     
+    /**
+     * Companion object for [KoneMap] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -71,6 +74,9 @@ public interface KoneMutableMap<Key, Value> : KoneMap<Key, Value> {
 //        repeat(number) { set(builder(it)) }
 //    }
     
+    /**
+     * Companion object for [KoneMutableMap] interface providing interface-associated functionality.
+     */
     public companion object
 }
 

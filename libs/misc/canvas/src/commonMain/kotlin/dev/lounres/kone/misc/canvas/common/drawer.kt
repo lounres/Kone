@@ -20,11 +20,17 @@ import dev.lounres.kone.registry.getOrNull
 public fun interface KoneCanvasCommonDrawer {
     public fun KoneCanvasCommonContext.draw(data: KoneCanvasData)
     
+    /**
+     * Companion object for [KoneCanvasCommonDrawer] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public fun interface Transformation {
         public fun KoneCanvasTransformationContext.apply(data: KoneCanvasData)
         
+        /**
+         * Companion object for [Transformation] interface providing interface-associated functionality.
+         */
         public companion object;
         
         public data object Key : RegistryKey<Transformation> {

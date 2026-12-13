@@ -13,6 +13,9 @@ import dev.lounres.kone.contextsKeys.GenerateKoneContextKey
 // The underlying ring is ordered (thus, is a subring of real numbers and is an integral domain)
 @GenerateKoneContextKey
 public interface EuclideanSpaceOverRing<Number, Vector, Point> : AffineSpaceOverRing<Number, Vector, Point>, EuclideanVectorSpaceOverRing<Number, Vector> {
+    /**
+     * Companion object for [EuclideanSpaceOverRing] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -22,5 +25,8 @@ public fun <Number, Vector, Point> distanceSquaredBetween(point1: Point, point2:
 
 @GenerateKoneContextKey
 public interface EuclideanSpaceOverField<Number, Vector, Point> : EuclideanSpaceOverRing<Number, Vector, Point>, AffineSpaceOverField<Number, Vector, Point>, EuclideanVectorSpaceOverField<Number, Vector> {
+    /**
+     * Companion object for [EuclideanSpaceOverField] interface providing interface-associated functionality.
+     */
     public companion object;
 }

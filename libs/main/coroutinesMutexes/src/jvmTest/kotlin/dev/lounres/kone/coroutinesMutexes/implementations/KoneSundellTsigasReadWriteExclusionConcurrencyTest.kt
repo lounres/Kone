@@ -20,6 +20,9 @@ import kotlin.test.Test
 
 
 class KoneSundellTsigasReadWriteExclusionConcurrencyTest {
+    /**
+     * Companion object for [KoneSundellTsigasReadWriteExclusionConcurrencyTest] class providing class-associated functionality.
+     */
     companion object {
         val readPermits = 3u
     }

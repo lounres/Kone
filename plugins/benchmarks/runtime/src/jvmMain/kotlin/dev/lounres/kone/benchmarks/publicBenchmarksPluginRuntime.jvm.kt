@@ -37,6 +37,9 @@ public actual data class BenchmarkConfiguration(
     public val numberOfForks: UInt = DEFAULT_NUMBER_OF_FORKS,
     public val forceGarbageCollectionBetweenIterations: Boolean = DEFAULT_FORCE_GARBAGE_COLLECTION_BETWEEN_ITERATIONS,
 ) {
+    /**
+     * Companion object for [BenchmarkConfiguration] class providing class-associated functionality.
+     */
     public actual companion object {
         public const val DEFAULT_NUMBER_OF_FORKS: UInt = 0u
         public const val DEFAULT_FORCE_GARBAGE_COLLECTION_BETWEEN_ITERATIONS: Boolean = false

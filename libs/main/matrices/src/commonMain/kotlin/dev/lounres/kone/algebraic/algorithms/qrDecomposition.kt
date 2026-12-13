@@ -30,6 +30,9 @@ public data class QRDecomposition<out Number, out Matrix : MDList2<Number>>(
 public fun interface QRDecompositionComputer<out Number, Matrix : MDList2<Number>> : KoneContext {
     public fun Matrix.qrDecomposition(): QRDecomposition<Number, Matrix>
     
+    /**
+     * Companion object for [QRDecompositionComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

@@ -21,6 +21,9 @@ public fun interface DelaunayTriangulationOverRingComputer<in Number, Vector, in
         basis: ModuleBasis.Finite<Number, Vector>,
     ): PolytopicConstruction
     
+    /**
+     * Companion object for [DelaunayTriangulationOverRingComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

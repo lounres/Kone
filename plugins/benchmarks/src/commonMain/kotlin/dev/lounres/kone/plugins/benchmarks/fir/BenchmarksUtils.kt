@@ -18,6 +18,9 @@ class BenchmarksUtils(private val session: FirSession) {
     private val predicateBasedProvider by lazy { session.predicateBasedProvider }
     private val symbolProvider by lazy { session.symbolProvider }
     
+    /**
+     * Companion object for [BenchmarksUtils] class providing class-associated functionality.
+     */
     companion object {
         val BENCHMARK_PREDICATE = LookupPredicate.create {
             annotated(benchmarkAnnotationClassId.asSingleFqName())

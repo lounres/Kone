@@ -15,6 +15,9 @@ public object KoneCanvasTrigger {
 public fun interface KoneCanvasTriggerConsumer {
     public suspend fun onTrigger(block: suspend () -> Unit)
     
+    /**
+     * Companion object for [KoneCanvasTriggerConsumer] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public data object Key : RegistryKey<KoneCanvasTriggerConsumer> {
@@ -25,6 +28,9 @@ public fun interface KoneCanvasTriggerConsumer {
 public fun interface KoneCanvasTriggerProducer {
     public fun trigger()
     
+    /**
+     * Companion object for [KoneCanvasTriggerProducer] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public data object Key : RegistryKey<KoneCanvasTriggerProducer> {

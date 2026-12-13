@@ -28,6 +28,9 @@ public interface KoneSet<Element> : KoneIterable<Element> {
     
     override fun iterator(): KoneSetIterator<Element>
     
+    /**
+     * Companion object for [KoneSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -46,6 +49,9 @@ public interface KoneRemovableSet<Element> : KoneSet<Element>, KoneRemovableIter
      */
     public fun removeAll()
     
+    /**
+     * Companion object for [KoneRemovableSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -64,6 +70,9 @@ public interface KoneMutableSet<Element> : KoneRemovableSet<Element> {
 //    @DelicateSeveralElementsInserterAPI
 //    public fun startAddingSeveral(number: UInt): KoneSeveralElementsInserter<Element>
     
+    /**
+     * Companion object for [KoneMutableSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -108,6 +117,9 @@ public interface KoneNoddedSet<Element> : KoneSet<Element> {
     
     override fun iterator(): KoneNoddedSetIterator<Element>
     
+    /**
+     * Companion object for [KoneNoddedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -125,6 +137,9 @@ public interface KoneRemovableNoddedSet<Element> : KoneRemovableSet<Element>, Ko
     
     override fun iterator(): KoneRemovableNoddedSetIterator<Element>
     
+    /**
+     * Companion object for [KoneRemovableNoddedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -145,6 +160,9 @@ public interface KoneMutableNoddedSet<Element> : KoneMutableSet<Element>, KoneRe
         val _ = addNode(element)
     }
     
+    /**
+     * Companion object for [KoneMutableNoddedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -167,6 +185,9 @@ public interface KoneMutableNoddedSet<Element> : KoneMutableSet<Element>, KoneRe
 public interface KoneLinkedSet<Element> : KoneSet<Element>, KoneReversibleIterable<Element> {
     override fun iterator(): KoneLinkedSetIterator<Element>
     
+    /**
+     * Companion object for [KoneLinkedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -174,6 +195,9 @@ public interface KoneLinkedSet<Element> : KoneSet<Element>, KoneReversibleIterab
 public interface KoneRemovableLinkedSet<Element> : KoneLinkedSet<Element>, KoneRemovableSet<Element>, KoneReversibleRemovableIterable<Element> {
     override fun iterator(): KoneRemovableLinkedSetIterator<Element>
     
+    /**
+     * Companion object for [KoneRemovableLinkedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -193,6 +217,9 @@ public interface KoneRemovableLinkedSet<Element> : KoneLinkedSet<Element>, KoneR
  */
 @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneMutableLinkedSet<Element> : KoneRemovableLinkedSet<Element>, KoneMutableSet<Element> {
+    /**
+     * Companion object for [KoneMutableLinkedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -215,6 +242,9 @@ public interface KoneLinkedNoddedSet<Element> : KoneNoddedSet<Element>, KoneLink
     
     override fun iterator(): KoneLinkedNoddedSetIterator<Element>
     
+    /**
+     * Companion object for [KoneLinkedNoddedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -232,6 +262,9 @@ public interface KoneRemovableLinkedNoddedSet<Element> : KoneLinkedNoddedSet<Ele
     
     override fun iterator(): KoneRemovableLinkedNoddedSetIterator<Element>
     
+    /**
+     * Companion object for [KoneRemovableLinkedNoddedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -249,5 +282,8 @@ public interface KoneRemovableLinkedNoddedSet<Element> : KoneLinkedNoddedSet<Ele
 public interface KoneMutableLinkedNoddedSet<Element> : KoneRemovableLinkedNoddedSet<Element>, KoneMutableLinkedSet<Element>, KoneMutableNoddedSet<Element> {
     override fun addNode(element: Element): KoneRemovableLinkedSetNode<Element>
     
+    /**
+     * Companion object for [KoneMutableLinkedNoddedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }

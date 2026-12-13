@@ -22,6 +22,9 @@ import kotlin.jvm.JvmInline
 public value class PointWrapper<out Vector>(public val vector: Vector) {
     override fun toString(): String = vector.toString()
     
+    /**
+     * Companion object for [PointWrapper] class providing class-associated functionality.
+     */
     public companion object
 }
 

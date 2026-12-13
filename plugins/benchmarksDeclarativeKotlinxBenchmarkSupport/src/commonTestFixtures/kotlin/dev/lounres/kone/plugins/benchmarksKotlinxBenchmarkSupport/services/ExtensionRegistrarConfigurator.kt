@@ -56,6 +56,9 @@ class IrPartialExtensionRegistrarConfigurator(
     testServices: TestServices,
     private val lastPhase: UInt = MAX_VALUE,
 ) : EnvironmentConfigurator(testServices) {
+    /**
+     * Companion object for [IrPartialExtensionRegistrarConfigurator] class providing class-associated functionality.
+     */
     companion object {
         fun Constructor(
             lastPhase: UInt = MAX_VALUE,

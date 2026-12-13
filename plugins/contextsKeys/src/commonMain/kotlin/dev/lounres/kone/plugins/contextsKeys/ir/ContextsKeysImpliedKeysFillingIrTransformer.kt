@@ -42,6 +42,9 @@ class ContextsKeysImpliedKeysFillingIrTransformer(
     object Key : GeneratedDeclarationKey() {
         override fun toString(): String = "ContextsKeysImpliedKeysFillingIrTransformer.Key"
     }
+    /**
+     * Companion object for [ContextsKeysImpliedKeysFillingIrTransformer] class providing class-associated functionality.
+     */
     companion object {
         private val declarationOrigin = IrDeclarationOrigin.GeneratedByPlugin(Key)
     }

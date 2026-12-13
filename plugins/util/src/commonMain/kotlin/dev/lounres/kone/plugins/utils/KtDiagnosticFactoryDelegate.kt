@@ -36,6 +36,9 @@ public class KtDiagnosticFactory0Delegate(
         return ReadOnlyProperty { _, _ -> factory }
     }
     
+    /**
+     * Companion object for [KtDiagnosticFactory0Delegate] class providing class-associated functionality.
+     */
     public companion object {
         public fun ERROR(): KtDiagnosticFactory0Delegate = KtDiagnosticFactory0Delegate(severity = Severity.ERROR)
         public fun WARNING(): KtDiagnosticFactory0Delegate = KtDiagnosticFactory0Delegate(severity = Severity.WARNING)
@@ -58,6 +61,9 @@ public class KtDiagnosticFactory1Delegate<A>(
         return ReadOnlyProperty { _, _ -> factory }
     }
     
+    /**
+     * Companion object for [KtDiagnosticFactory1Delegate] class providing class-associated functionality.
+     */
     public companion object {
         public fun <A> ERROR(): KtDiagnosticFactory1Delegate<A> = KtDiagnosticFactory1Delegate(severity = Severity.ERROR)
         public fun <A> WARNING(): KtDiagnosticFactory1Delegate<A> = KtDiagnosticFactory1Delegate(severity = Severity.WARNING)
@@ -80,6 +86,9 @@ public class KtDiagnosticFactory2Delegate<A, B>(
         return ReadOnlyProperty { _, _ -> factory }
     }
     
+    /**
+     * Companion object for [KtDiagnosticFactory2Delegate] class providing class-associated functionality.
+     */
     public companion object {
         public fun <A, B> ERROR(): KtDiagnosticFactory2Delegate<A, B> = KtDiagnosticFactory2Delegate(severity = Severity.ERROR)
         public fun <A, B> WARNING(): KtDiagnosticFactory2Delegate<A, B> = KtDiagnosticFactory2Delegate(severity = Severity.WARNING)
@@ -102,6 +111,9 @@ public class KtDiagnosticFactory3Delegate<A, B, C>(
         return ReadOnlyProperty { _, _ -> factory }
     }
     
+    /**
+     * Companion object for [KtDiagnosticFactory3Delegate] class providing class-associated functionality.
+     */
     public companion object {
         public fun <A, B, C> ERROR(): KtDiagnosticFactory3Delegate<A, B, C> = KtDiagnosticFactory3Delegate(severity = Severity.ERROR)
         public fun <A, B, C> WARNING(): KtDiagnosticFactory3Delegate<A, B, C> = KtDiagnosticFactory3Delegate(severity = Severity.WARNING)
@@ -124,6 +136,9 @@ public class KtDiagnosticFactory4Delegate<A, B, C, D>(
         return ReadOnlyProperty { _, _ -> factory }
     }
     
+    /**
+     * Companion object for [KtDiagnosticFactory4Delegate] class providing class-associated functionality.
+     */
     public companion object {
         public fun <A, B, C, D> ERROR(): KtDiagnosticFactory4Delegate<A, B, C, D> = KtDiagnosticFactory4Delegate(severity = Severity.ERROR)
         public fun <A, B, C, D> WARNING(): KtDiagnosticFactory4Delegate<A, B, C, D> = KtDiagnosticFactory4Delegate(severity = Severity.WARNING)

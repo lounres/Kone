@@ -20,6 +20,9 @@ import kotlin.jvm.JvmInline
 
 @JvmInline
 public value class KoneCanvasClickData(override val registry: OwnedProviderRegistry<KoneCanvasClickData>) : RegistryWrapper<KoneCanvasClickData> {
+    /**
+     * Companion object for [KoneCanvasClickData] class providing class-associated functionality.
+     */
     public companion object;
     
     public fun interface Provider {
@@ -61,6 +64,9 @@ public inline fun KoneCanvasClickData.Companion.buildWithProvider(
 public fun interface KoneCanvasClickController {
     public fun click(canvasData: KoneCanvasData): KoneCanvasClickData
     
+    /**
+     * Companion object for [KoneCanvasClickController] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public data object Key : RegistryKey<KoneCanvasClickController> {
@@ -71,6 +77,9 @@ public fun interface KoneCanvasClickController {
 public fun interface KoneCanvasClickConsumer {
     public fun onClick(canvasData: KoneCanvasData)
     
+    /**
+     * Companion object for [KoneCanvasClickConsumer] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public data object Key : RegistryKey<KoneCanvasClickConsumer> {

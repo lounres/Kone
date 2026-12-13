@@ -21,6 +21,9 @@ public class KoneConcurrentSundellTsigasNoddedDequeueCleaned<Element> {
         tail.prev.store(Node.Link(head))
     }
     
+    /**
+     * Companion object for [KoneConcurrentSundellTsigasNoddedDequeueCleaned] class providing class-associated functionality.
+     */
     public companion object {
         @IgnorableReturnValue
         private fun <Element> AtomicReference<Node.Link<Element>?>.checkEqualityAndSet(

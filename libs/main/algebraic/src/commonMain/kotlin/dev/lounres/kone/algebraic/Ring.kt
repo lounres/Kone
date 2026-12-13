@@ -296,6 +296,9 @@ public interface Ring<Number> : Semiring<Number>, CommutativeGroup<Number> {
     public override val numberMinusNumber: Minus<Number, Number, Number>
     // endregion
     
+    /**
+     * Companion object for [Ring] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -306,5 +309,8 @@ public interface Ring<Number> : Semiring<Number>, CommutativeGroup<Number> {
  */
 @GenerateKoneContextKey
 public interface CommutativeRing<Number> : Ring<Number>, CommutativeSemiring<Number> {
+    /**
+     * Companion object for [CommutativeRing] interface providing interface-associated functionality.
+     */
     public companion object;
 }

@@ -72,6 +72,9 @@ public interface Monoid<Number> : Semigroup<Number> {
     public val uLongTimesNumber: Times<ULong, Number, Number> get() = Times { left, right -> left doublingTimes right }
     // endregion
     
+    /**
+     * Companion object for [Monoid] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -82,5 +85,8 @@ public interface Monoid<Number> : Semigroup<Number> {
  */
 @GenerateKoneContextKey
 public interface CommutativeMonoid<Number> : Monoid<Number>, CommutativeSemigroup<Number> {
+    /**
+     * Companion object for [CommutativeMonoid] interface providing interface-associated functionality.
+     */
     public companion object;
 }

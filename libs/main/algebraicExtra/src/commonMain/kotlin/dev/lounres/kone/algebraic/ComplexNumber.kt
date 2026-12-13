@@ -28,6 +28,9 @@ public data class ComplexNumber<out Number>(
     val realPart: Number,
     val imaginaryPart: Number,
 ) {
+    /**
+     * Companion object for [ComplexNumber] class providing class-associated functionality.
+     */
     public companion object;
 }
 

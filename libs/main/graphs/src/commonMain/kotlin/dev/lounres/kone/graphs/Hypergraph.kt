@@ -26,6 +26,9 @@ public interface Hypergraph {
     
     public val properties: OwnedProviderRegistry<out Hypergraph> get() = OwnedProviderRegistry.empty()
     
+    /**
+     * Companion object for [Hypergraph] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public fun interface Provider {
@@ -77,6 +80,9 @@ public interface MutableHypergraph : Hypergraph {
     
     override val properties: MutableOwnedProviderRegistry<out MutableHypergraph>
     
+    /**
+     * Companion object for [MutableHypergraph] interface providing interface-associated functionality.
+     */
     public companion object
 }
 

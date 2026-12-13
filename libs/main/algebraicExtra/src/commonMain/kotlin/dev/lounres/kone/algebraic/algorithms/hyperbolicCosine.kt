@@ -23,6 +23,9 @@ public class HyperbolicCosineKey<@Supply Number> : SuppliedTypeRegistryKey<Numbe
 public fun interface HyperbolicCosineComputer<Number> : KoneContext {
     public fun Number.cosh(): Number
     
+    /**
+     * Companion object for [HyperbolicCosineComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

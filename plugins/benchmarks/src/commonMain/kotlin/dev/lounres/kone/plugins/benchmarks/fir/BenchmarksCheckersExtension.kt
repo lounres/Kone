@@ -55,6 +55,9 @@ import org.jetbrains.kotlin.fir.visitors.FirVisitorVoid
 
 
 class BenchmarksCheckersExtension(session: FirSession) : FirAdditionalCheckersExtension(session) {
+    /**
+     * Companion object for [BenchmarksCheckersExtension] class providing class-associated functionality.
+     */
     companion object {
         context(context: CheckerContext)
         val FirNamedFunction.isBenchmark: Boolean get() = hasAnnotation(benchmarkAnnotationClassId, context.session)

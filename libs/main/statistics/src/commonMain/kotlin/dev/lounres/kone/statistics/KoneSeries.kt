@@ -25,6 +25,9 @@ public fun interface KoneSeries<Element> : KoneSequence<Element> {
 public fun interface KoneSeriesModelGenerator<Element, SeriesModelDescription> : KoneContext {
     public fun SeriesModelDescription.generate(): KoneSeries<Element>
     
+    /**
+     * Companion object for [KoneSeriesModelGenerator] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -35,6 +38,9 @@ public fun <Element, SeriesModelDescription> SeriesModelDescription.generate(): 
 public fun interface KoneSeriesModelDescriber<Element, SeriesModelDescription> : KoneContext {
     public fun KoneList<Element>.describe(): SeriesModelDescription
     
+    /**
+     * Companion object for [KoneSeriesModelDescriber] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

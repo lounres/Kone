@@ -44,6 +44,9 @@ public open class KoneListBackedSet<Element> @PublishedApi internal constructor(
         append(']')
     }
     
+    /**
+     * Companion object for [KoneListBackedSet] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -55,5 +58,8 @@ public class KoneListBackedReifiedSet<Element> @PublishedApi internal constructo
 ) : KoneListBackedSet<Element>(elementEquality, backingList), KoneReifiedSet<Element> {
     override fun contains(element: Element): Boolean = element in elementReification && super.contains(element)
     
+    /**
+     * Companion object for [KoneListBackedReifiedSet] class providing class-associated functionality.
+     */
     public companion object
 }

@@ -26,6 +26,9 @@ public class KoneSundellTsigasReadWriteExclusion(
     private val head = AtomicReference<HeadForwardLink>(HeadTailLink(0u, Read))
     private val tail = AtomicReference<BackwardLink>(BackwardLink(null))
 
+    /**
+     * Companion object for [KoneSundellTsigasReadWriteExclusion] class providing class-associated functionality.
+     */
     public companion object {
         // SetMark for `prev` `Link`
         private fun Node.markPrevLink() {

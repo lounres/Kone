@@ -66,6 +66,9 @@ public value class KoneArray<out Element>(internal val array: Array<out Element>
         override fun toString(): String = "${super.toString()}[at index $index]"
     }
     
+    /**
+     * Companion object for [KoneArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -113,6 +116,9 @@ public value class KoneMutableArray<Element>(internal val array: Array<Element>)
         }
     }
     
+    /**
+     * Companion object for [KoneMutableArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -168,6 +174,9 @@ public value class KoneBooleanArray(internal val array: BooleanArray): KoneList<
         override fun toString(): String = "${super.toString()}[at index $index]"
     }
     
+    /**
+     * Companion object for [KoneBooleanArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -215,6 +224,9 @@ public value class KoneMutableBooleanArray(internal val array: BooleanArray): Ko
         }
     }
     
+    /**
+     * Companion object for [KoneMutableBooleanArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -270,6 +282,9 @@ public value class KoneCharArray(internal val array: CharArray): KoneList<Char> 
         override fun toString(): String = "${super.toString()}[at index $index]"
     }
     
+    /**
+     * Companion object for [KoneCharArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -317,6 +332,9 @@ public value class KoneMutableCharArray(internal val array: CharArray): KoneSett
         }
     }
     
+    /**
+     * Companion object for [KoneMutableCharArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -372,6 +390,9 @@ public value class KoneByteArray(internal val array: ByteArray): KoneList<Byte> 
         override fun toString(): String = "${super.toString()}[at index $index]"
     }
     
+    /**
+     * Companion object for [KoneByteArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -419,6 +440,9 @@ public value class KoneMutableByteArray(internal val array: ByteArray): KoneSett
         }
     }
     
+    /**
+     * Companion object for [KoneMutableByteArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -474,6 +498,9 @@ public value class KoneShortArray(internal val array: ShortArray): KoneList<Shor
         override fun toString(): String = "${super.toString()}[at index $index]"
     }
     
+    /**
+     * Companion object for [KoneShortArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -521,6 +548,9 @@ public value class KoneMutableShortArray(internal val array: ShortArray): KoneSe
         }
     }
     
+    /**
+     * Companion object for [KoneMutableShortArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -576,6 +606,9 @@ public value class KoneIntArray(internal val array: IntArray): KoneList<Int> {
         override fun toString(): String = "${super.toString()}[at index $index]"
     }
     
+    /**
+     * Companion object for [KoneIntArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -623,6 +656,9 @@ public value class KoneMutableIntArray(internal val array: IntArray): KoneSettab
         }
     }
     
+    /**
+     * Companion object for [KoneMutableIntArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -678,6 +714,9 @@ public value class KoneLongArray(internal val array: LongArray): KoneList<Long> 
         override fun toString(): String = "${super.toString()}[at index $index]"
     }
     
+    /**
+     * Companion object for [KoneLongArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -725,6 +764,9 @@ public value class KoneMutableLongArray(internal val array: LongArray): KoneSett
         }
     }
     
+    /**
+     * Companion object for [KoneMutableLongArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -780,6 +822,9 @@ public value class KoneFloatArray(internal val array: FloatArray): KoneList<Floa
         override fun toString(): String = "${super.toString()}[at index $index]"
     }
     
+    /**
+     * Companion object for [KoneFloatArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -827,6 +872,9 @@ public value class KoneMutableFloatArray(internal val array: FloatArray): KoneSe
         }
     }
     
+    /**
+     * Companion object for [KoneMutableFloatArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -882,6 +930,9 @@ public value class KoneDoubleArray(internal val array: DoubleArray): KoneList<Do
         override fun toString(): String = "${super.toString()}[at index $index]"
     }
     
+    /**
+     * Companion object for [KoneDoubleArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -929,6 +980,9 @@ public value class KoneMutableDoubleArray(internal val array: DoubleArray): Kone
         }
     }
     
+    /**
+     * Companion object for [KoneMutableDoubleArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -984,6 +1038,9 @@ public value class KoneUByteArray(internal val array: UByteArray): KoneList<UByt
         override fun toString(): String = "${super.toString()}[at index $index]"
     }
     
+    /**
+     * Companion object for [KoneUByteArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -1031,6 +1088,9 @@ public value class KoneMutableUByteArray(internal val array: UByteArray): KoneSe
         }
     }
     
+    /**
+     * Companion object for [KoneMutableUByteArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -1086,6 +1146,9 @@ public value class KoneUShortArray(internal val array: UShortArray): KoneList<US
         override fun toString(): String = "${super.toString()}[at index $index]"
     }
     
+    /**
+     * Companion object for [KoneUShortArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -1133,6 +1196,9 @@ public value class KoneMutableUShortArray(internal val array: UShortArray): Kone
         }
     }
     
+    /**
+     * Companion object for [KoneMutableUShortArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -1188,6 +1254,9 @@ public value class KoneUIntArray(internal val array: UIntArray): KoneList<UInt> 
         override fun toString(): String = "${super.toString()}[at index $index]"
     }
     
+    /**
+     * Companion object for [KoneUIntArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -1235,6 +1304,9 @@ public value class KoneMutableUIntArray(internal val array: UIntArray): KoneSett
         }
     }
     
+    /**
+     * Companion object for [KoneMutableUIntArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -1290,6 +1362,9 @@ public value class KoneULongArray(internal val array: ULongArray): KoneList<ULon
         override fun toString(): String = "${super.toString()}[at index $index]"
     }
     
+    /**
+     * Companion object for [KoneULongArray] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -1337,5 +1412,8 @@ public value class KoneMutableULongArray(internal val array: ULongArray): KoneSe
         }
     }
     
+    /**
+     * Companion object for [KoneMutableULongArray] class providing class-associated functionality.
+     */
     public companion object
 }

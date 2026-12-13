@@ -41,6 +41,9 @@ public value class LabeledPolynomial<out Number> @PublishedApi internal construc
     public value class Variable(public val name: String) {
         override fun toString(): String = name
         
+        /**
+         * Companion object for [Variable] class providing class-associated functionality.
+         */
         public companion object {
             public operator fun provideDelegate(thisRef: Any?, property: KProperty<*>): ReadOnlyProperty<Any?, Variable> = Delegate(Variable(property.name))
         }
@@ -57,9 +60,15 @@ public value class LabeledPolynomial<out Number> @PublishedApi internal construc
     ) : KoneMap<Variable, UInt> by degrees {
         override fun toString(): String = degrees.nodesView.joinToString(separator = " ") { [variable, degree] -> "$variable^$degree" }
         
+        /**
+         * Companion object for [MonomialSignature] class providing class-associated functionality.
+         */
         public companion object;
     }
     
+    /**
+     * Companion object for [LabeledPolynomial] class providing class-associated functionality.
+     */
     public companion object;
     
     @RequiresOptIn(level = ERROR)
@@ -495,6 +504,9 @@ private open class LabeledPolynomialSpace<Number>(
     protected open val ring: CommutativeRing<Number>,
     protected val equality: Equality<Number>,
 ) : PolynomialAlgebra<Number, LabeledPolynomial.Variable, LabeledPolynomial<Number>> {
+    /**
+     * Companion object for [LabeledPolynomialSpace] class providing class-associated functionality.
+     */
     companion object {
         private val unitSignature = LabeledPolynomial.MonomialSignature(KoneMap.empty())
         private val zeroPolynomial = LabeledPolynomial.fromUnsafe(KoneMap.empty<LabeledPolynomial.MonomialSignature, Nothing>())

@@ -37,6 +37,9 @@ public actual class BenchmarkConfiguration {
     public actual val numberOfMeasurements: UInt get() = TODO("Not yet implemented")
     public actual val mode: BenchmarkModeConfiguration get() = TODO("Not yet implemented")
     
+    /**
+     * Companion object for [BenchmarkConfiguration] class providing class-associated functionality.
+     */
     public actual companion object
 }
 

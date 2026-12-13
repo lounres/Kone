@@ -30,6 +30,9 @@ public data object VertexToIncidentEdgesMappingKey : RegistryKey<KoneReifiedMap<
 public fun interface VertexToIncidentEdgesMappingComputer : KoneContext {
     public fun Hypergraph.vertexToIncidentEdgesMapping(): KoneReifiedMap<HypergraphVertex, KoneReifiedSet<HypergraphEdge>>
     
+    /**
+     * Companion object for [VertexToIncidentEdgesMappingComputer] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public data object Key : RegistryKey<VertexToIncidentEdgesMappingComputer> {

@@ -19,6 +19,9 @@ public data object IsSymmetricMatrixKey : RegistryKey<Boolean> {
 public fun interface IsSymmetricMatrixChecker<out Number, in Matrix : MDList2<Number>> : KoneContext {
     public fun Matrix.isSymmetric(): Boolean
     
+    /**
+     * Companion object for [IsSymmetricMatrixChecker] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

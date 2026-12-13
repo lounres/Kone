@@ -95,6 +95,9 @@ public interface KoneList<out Element> : KoneLinearIterable<Element> {
      */
     override fun toString(): String
     
+    /**
+     * Companion object for [KoneList] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -126,6 +129,9 @@ public interface KoneSettableList<Element> : KoneList<Element>, KoneSettableLine
     override fun iteratorFrom(index: UInt): KoneSettableListIterator<Element>
     override fun iterator(): KoneSettableListIterator<Element> = iteratorFrom(0u)
     
+    /**
+     * Companion object for [KoneSettableList] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -209,6 +215,9 @@ public interface KoneMutableList<Element> : KoneSettableList<Element>, KoneMutab
      */
     override fun iterator(): KoneMutableListIterator<Element> = iteratorFrom(0u)
     
+    /**
+     * Companion object for [KoneMutableList] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -224,6 +233,9 @@ public interface KoneGrowableMutableList<Element> : KoneMutableList<Element> {
      */
     public fun ensureCapacity(minimalCapacity: UInt)
     
+    /**
+     * Companion object for [KoneGrowableMutableList] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -260,6 +272,9 @@ public interface KoneNoddedList<out Element> : KoneList<Element> {
     override fun iterator(): KoneNoddedListIterator<Element>
     override fun iteratorFrom(index: UInt): KoneNoddedListIterator<Element>
     
+    /**
+     * Companion object for [KoneNoddedList] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -279,6 +294,9 @@ public interface KoneSettableNoddedList<Element> : KoneNoddedList<Element>, Kone
     override fun iterator(): KoneSettableNoddedListIterator<Element>
     override fun iteratorFrom(index: UInt): KoneSettableNoddedListIterator<Element>
     
+    /**
+     * Companion object for [KoneSettableNoddedList] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -355,6 +373,9 @@ public interface KoneMutableNoddedList<Element> : KoneSettableNoddedList<Element
     override fun iterator(): KoneMutableNoddedListIterator<Element>
     override fun iteratorFrom(index: UInt): KoneMutableNoddedListIterator<Element>
     
+    /**
+     * Companion object for [KoneMutableNoddedList] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -369,5 +390,8 @@ public interface KoneMutableNoddedList<Element> : KoneSettableNoddedList<Element
 @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 @Serializable(with = DefaultKoneGrowableMutableNoddedListSerializer::class)
 public interface KoneGrowableMutableNoddedList<Element> : KoneMutableNoddedList<Element>, KoneGrowableMutableList<Element> {
+    /**
+     * Companion object for [KoneGrowableMutableNoddedList] interface providing interface-associated functionality.
+     */
     public companion object
 }

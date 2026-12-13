@@ -19,6 +19,9 @@ public interface KoneReifiedMap<out Key, out Value> : KoneMap<@UnsafeVariance Ke
     
     override fun getNodeOrNull(key: @UnsafeVariance Key): KoneMapNode<Key, Value>?
     
+    /**
+     * Companion object for [KoneReifiedMap] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -27,5 +30,8 @@ public interface KoneMutableReifiedMap<Key, Value> : KoneReifiedMap<Key, Value>,
     override val keysView: KoneRemovableReifiedSet<Key>
     override val keys: KoneReifiedSet<Key>
     
+    /**
+     * Companion object for [KoneMutableReifiedMap] interface providing interface-associated functionality.
+     */
     public companion object
 }

@@ -49,6 +49,9 @@ public val KoneColor.svg4kt: SvgColor get() = SvgColor.Hex.RGBA(toRgbaUInt().toL
 
 @JvmInline
 public value class KoneCanvasSvg4ktContext(public val contextRegistry: KoneCanvasContextRegistry) {
+    /**
+     * Companion object for [KoneCanvasSvg4ktContext] class providing class-associated functionality.
+     */
     public companion object;
 }
 

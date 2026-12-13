@@ -49,6 +49,9 @@ import kotlin.collections.forEach
 
 
 class BenchmarksDeclarativeCheckersExtension(session: FirSession) : FirAdditionalCheckersExtension(session) {
+    /**
+     * Companion object for [BenchmarksDeclarativeCheckersExtension] class providing class-associated functionality.
+     */
     companion object {
         context(context: CheckerContext)
         private val FirNamedFunction.isBenchmarkDeclaration: Boolean

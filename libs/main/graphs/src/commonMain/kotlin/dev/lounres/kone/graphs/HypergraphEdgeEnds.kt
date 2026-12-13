@@ -24,6 +24,9 @@ public data class HypergraphEdgeEnds(val vertex1: HypergraphVertex, val vertex2:
         if (size == 1u) SingleIterator(vertex1)
         else CoupleIterator(vertex1, vertex2)
     
+    /**
+     * Companion object for [HypergraphEdgeEnds] class providing class-associated functionality.
+     */
     public companion object;
     
     private class SingleIterator<V>(private val end: V) : KoneSetIterator<V> {

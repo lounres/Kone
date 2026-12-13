@@ -17,6 +17,9 @@ public interface MDList1<out E> : MDList<E> {
         return get(index[0u])
     }
     
+    /**
+     * Companion object for [MDList1] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -28,5 +31,8 @@ public interface SettableMDList1<E> : SettableMDList<E>, MDList1<E> {
         set(index[0u], element)
     }
     
+    /**
+     * Companion object for [SettableMDList1] interface providing interface-associated functionality.
+     */
     public companion object
 }

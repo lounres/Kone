@@ -19,6 +19,9 @@ public data object IsScalarMatrixKey : RegistryKey<Boolean> {
 public fun interface IsScalarMatrixChecker<out Number, in Matrix : MDList2<Number>> : KoneContext {
     public fun Matrix.isScalar(): Boolean
     
+    /**
+     * Companion object for [IsScalarMatrixChecker] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

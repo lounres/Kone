@@ -14,6 +14,9 @@ import dev.lounres.kone.multidimensionalCollections.MDList2
 public fun interface MatrixProductComputer<out Number, Matrix : MDList2<Number>> : KoneContext {
     public operator fun Matrix.times(other: Matrix): Matrix
     
+    /**
+     * Companion object for [MatrixProductComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

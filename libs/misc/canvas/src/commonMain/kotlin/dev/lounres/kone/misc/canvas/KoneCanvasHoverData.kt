@@ -20,6 +20,9 @@ import kotlin.jvm.JvmInline
 
 @JvmInline
 public value class KoneCanvasHoverData(override val registry: OwnedProviderRegistry<KoneCanvasHoverData>) : ProviderRegistryWrapper<KoneCanvasHoverData> {
+    /**
+     * Companion object for [KoneCanvasHoverData] class providing class-associated functionality.
+     */
     public companion object;
     
     public fun interface Provider {
@@ -61,6 +64,9 @@ public inline fun KoneCanvasHoverData.Companion.buildWithProvider(
 public fun interface KoneCanvasHoverController {
     public fun hover(canvasData: KoneCanvasData): KoneCanvasHoverData
     
+    /**
+     * Companion object for [KoneCanvasHoverController] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public data object Key : RegistryKey<KoneCanvasHoverController> {
@@ -71,6 +77,9 @@ public fun interface KoneCanvasHoverController {
 public fun interface KoneCanvasHoverConsumer {
     public fun onHover(canvasData: KoneCanvasData)
     
+    /**
+     * Companion object for [KoneCanvasHoverConsumer] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public data object Key : RegistryKey<KoneCanvasHoverConsumer> {

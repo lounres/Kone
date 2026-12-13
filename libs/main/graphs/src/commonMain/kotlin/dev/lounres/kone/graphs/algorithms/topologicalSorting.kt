@@ -45,6 +45,9 @@ public val Hypergraph.topologicallySortedVertices: TopologicallySortedVertices
 public fun interface TopologicalSortingComputer : KoneContext {
     public fun Hypergraph.sortVerticesTopologically(): TopologicallySortedVertices
     
+    /**
+     * Companion object for [TopologicalSortingComputer] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public data object Key : RegistryKey<TopologicalSortingComputer> {

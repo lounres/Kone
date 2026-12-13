@@ -28,6 +28,9 @@ public class KoneSundellTsigasSemaphore(
 
     private fun loadHeadForwardLinkOrNull() = head.load() as? HeadForwardLink
 
+    /**
+     * Companion object for [KoneSundellTsigasSemaphore] class providing class-associated functionality.
+     */
     public companion object {
         private val ForwardLink.isBeingDeleted get() = deletionStatus != NotYetDeleted
         

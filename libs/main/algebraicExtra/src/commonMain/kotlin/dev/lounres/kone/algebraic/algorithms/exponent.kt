@@ -23,6 +23,9 @@ public class ExponentKey<@Supply Number> : SuppliedTypeRegistryKey<Number>() {
 public fun interface ExponentComputer<Number> : KoneContext {
     public fun Number.exponent(): Number
     
+    /**
+     * Companion object for [ExponentComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

@@ -19,6 +19,9 @@ public data object IsUnitMatrixKey : RegistryKey<Boolean> {
 public fun interface IsUnitMatrixChecker<out Number, in Matrix : MDList2<Number>> : KoneContext {
     public fun Matrix.isOne(): Boolean
     
+    /**
+     * Companion object for [IsUnitMatrixChecker] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

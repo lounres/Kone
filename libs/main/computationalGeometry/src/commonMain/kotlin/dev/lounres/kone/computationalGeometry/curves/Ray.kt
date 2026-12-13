@@ -19,6 +19,9 @@ public /*value*/ data class Ray<out Vector, out Point>(
 ) {
     override fun toString() : String = "Ray($start, $direction)"
     
+    /**
+     * Companion object for [Ray] class providing class-associated functionality.
+     */
     public companion object
 }
 

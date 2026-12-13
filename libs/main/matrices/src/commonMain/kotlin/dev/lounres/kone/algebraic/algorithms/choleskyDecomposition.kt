@@ -30,6 +30,9 @@ public data class CholeskyDecomposition<out Number, out Matrix : MDList2<Number>
 public fun interface CholeskyDecompositionComputer<out Number, Matrix : MDList2<Number>> : KoneContext {
     public fun Matrix.choleskyDecomposition(): CholeskyDecomposition<Number, Matrix>
     
+    /**
+     * Companion object for [CholeskyDecompositionComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

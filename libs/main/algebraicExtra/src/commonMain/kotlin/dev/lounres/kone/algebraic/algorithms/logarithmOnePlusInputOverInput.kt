@@ -24,6 +24,9 @@ public class LogarithmOnePlusInputOverInputKey<@Supply Number> : SuppliedTypeReg
 public fun interface LogarithmOnePlusInputOverInputComputer<Number> : KoneContext {
     public fun Number.logarithmOnePlusThisOverThis(): Number
     
+    /**
+     * Companion object for [LogarithmOnePlusInputOverInputComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

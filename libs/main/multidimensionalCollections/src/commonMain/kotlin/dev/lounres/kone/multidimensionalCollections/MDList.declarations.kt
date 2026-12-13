@@ -16,6 +16,9 @@ public interface MDList<out E> {
     
     public operator fun get(index: MDIndex): E
     
+    /**
+     * Companion object for [MDList] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -23,5 +26,8 @@ public interface MDList<out E> {
 public interface SettableMDList<E>: MDList<E> {
     public operator fun set(index: MDIndex, element: E)
     
+    /**
+     * Companion object for [SettableMDList] interface providing interface-associated functionality.
+     */
     public companion object
 }

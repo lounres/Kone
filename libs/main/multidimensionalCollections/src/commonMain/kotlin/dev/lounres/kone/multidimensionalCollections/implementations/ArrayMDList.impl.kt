@@ -38,6 +38,9 @@ public class ArrayMDList<E>
             else -> MDSizeStrides(this.size).all { this[it] == other[it] }
         }
     
+    /**
+     * Companion object for [ArrayMDList] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -70,6 +73,9 @@ public class ArrayMDList1<E>
         return MDSizeStrides(this.size).all { this[it] == other[it] }
     }
     
+    /**
+     * Companion object for [ArrayMDList1] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -107,5 +113,8 @@ public class ArrayMDList2<E>(
         return  MDSizeStrides(this.size).all { this[it] == other[it] }
     }
     
+    /**
+     * Companion object for [ArrayMDList2] class providing class-associated functionality.
+     */
     public companion object
 }

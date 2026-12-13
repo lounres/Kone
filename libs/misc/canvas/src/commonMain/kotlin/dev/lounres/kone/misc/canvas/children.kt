@@ -27,6 +27,9 @@ public fun interface KoneCanvasControllerChildConfigurator {
     context(builder: MutableOwnedProviderRegistry<KoneCanvasController>, provider: KoneCanvasController.Provider)
     public fun configure(parent: KoneCanvasController)
     
+    /**
+     * Companion object for [KoneCanvasControllerChildConfigurator] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public data object Key : RegistryKey<KoneCanvasControllerChildConfigurator> {

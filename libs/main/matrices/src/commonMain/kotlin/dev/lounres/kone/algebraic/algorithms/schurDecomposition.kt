@@ -31,6 +31,9 @@ public data class SchurDecomposition<out Number, out Matrix : MDList2<Number>>(
 public fun interface SchurDecompositionComputer<out Number, Matrix : MDList2<Number>> : KoneContext {
     public fun Matrix.schurDecomposition(): SchurDecomposition<Number, Matrix>
     
+    /**
+     * Companion object for [SchurDecompositionComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

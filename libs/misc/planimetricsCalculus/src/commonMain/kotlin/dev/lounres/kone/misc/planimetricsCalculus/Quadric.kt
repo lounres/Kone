@@ -22,6 +22,9 @@ public data class Quadric<E>(
     val xz: LabeledPolynomial<E>,
     val yz: LabeledPolynomial<E>
 ) {
+    /**
+     * Companion object for [Quadric] class providing class-associated functionality.
+     */
     public companion object {
 //        context(_: PlanimetricsCalculationScope<E, *>)
 //        public operator fun <E> provideDelegate(thisRef: Any?, property: KProperty<*>) : Quadric<E> = Quadric(property.name)

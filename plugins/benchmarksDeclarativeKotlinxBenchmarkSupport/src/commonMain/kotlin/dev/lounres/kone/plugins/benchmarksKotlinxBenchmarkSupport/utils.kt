@@ -19,6 +19,9 @@ enum class KotlinxBenchmarkJsExecutor(
         cliOptionValueName = "BuiltIn"
     ),
     ;
+    /**
+     * Companion object for [KotlinxBenchmarkJsExecutor] class providing class-associated functionality.
+     */
     companion object {
         val default: KotlinxBenchmarkJsExecutor = BenchmarkJs
         val compilerConfigurationKey = CompilerConfigurationKey<KotlinxBenchmarkJsExecutor>("koneBenchmarksKotlinxBenchmarkSupportJsExecutor")

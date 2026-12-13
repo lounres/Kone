@@ -20,6 +20,9 @@ import kotlin.jvm.JvmInline
 
 @JvmInline
 public value class KoneCanvasData(override val registry: OwnedProviderRegistry<KoneCanvasData>) : ProviderRegistryWrapper<KoneCanvasData> {
+    /**
+     * Companion object for [KoneCanvasData] class providing class-associated functionality.
+     */
     public companion object;
     
     public fun interface Provider {

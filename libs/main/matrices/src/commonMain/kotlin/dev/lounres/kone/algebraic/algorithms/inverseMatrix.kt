@@ -24,6 +24,9 @@ public class InverseMatrixKey<@Supply Number, @Supply Matrix : MDList2<Number>> 
 public fun interface InverseMatrixComputer<out Number, Matrix : MDList2<Number>> : KoneContext {
     public fun Matrix.invert(): Matrix?
     
+    /**
+     * Companion object for [InverseMatrixComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

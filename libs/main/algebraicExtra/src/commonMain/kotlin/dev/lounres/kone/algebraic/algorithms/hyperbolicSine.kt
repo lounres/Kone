@@ -23,6 +23,9 @@ public class HyperbolicSineKey<@Supply Number> : SuppliedTypeRegistryKey<Number>
 public fun interface HyperbolicSineComputer<Number> : KoneContext {
     public fun Number.sinh(): Number
     
+    /**
+     * Companion object for [HyperbolicSineComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

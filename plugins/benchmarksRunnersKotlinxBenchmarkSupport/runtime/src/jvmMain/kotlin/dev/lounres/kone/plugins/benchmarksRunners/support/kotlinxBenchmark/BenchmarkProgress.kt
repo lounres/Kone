@@ -14,6 +14,9 @@ internal abstract class BenchmarkProgress {
     abstract fun endBenchmarkException(suite: String, benchmark: String, error: String, stacktrace: String)
     abstract fun output(suite: String, benchmark: String, message: String)
 
+    /**
+     * Companion object for [BenchmarkProgress] class providing class-associated functionality.
+     */
     internal companion object {
         fun create(format: String, xml: (() -> BenchmarkProgress)? = null) = when (format) {
             "xml" -> {

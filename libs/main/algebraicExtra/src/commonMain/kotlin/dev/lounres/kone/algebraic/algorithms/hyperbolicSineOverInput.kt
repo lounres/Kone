@@ -23,6 +23,9 @@ public class HyperbolicSineOverInputKey<@Supply Number> : SuppliedTypeRegistryKe
 public fun interface HyperbolicSineOverInputComputer<Number> : KoneContext {
     public fun Number.sinhOverThis(): Number
     
+    /**
+     * Companion object for [HyperbolicSineOverInputComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

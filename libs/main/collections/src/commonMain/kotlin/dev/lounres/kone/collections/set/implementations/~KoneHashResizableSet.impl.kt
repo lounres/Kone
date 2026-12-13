@@ -249,6 +249,9 @@ public open class KoneHashResizableSet<Element> @PublishedApi internal construct
         override fun toString(): String = "${super.toString()}[current bucket = $currentBucket, current iterator = $currentIterator]"
     }
     
+    /**
+     * Companion object for [KoneHashResizableSet] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -279,5 +282,8 @@ public class KoneHashResizableReifiedSet<Element> @PublishedApi internal constru
 ), KoneMutableReifiedSet<Element> {
     override fun contains(element: Element): Boolean = element in elementReification && super.contains(element)
     
+    /**
+     * Companion object for [KoneHashResizableReifiedSet] class providing class-associated functionality.
+     */
     public companion object
 }

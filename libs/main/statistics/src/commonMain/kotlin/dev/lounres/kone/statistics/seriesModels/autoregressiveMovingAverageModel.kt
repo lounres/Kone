@@ -25,6 +25,9 @@ public data class AutoregressiveMovingAverageModelDescription<Number>(
 
 @GenerateKoneContextKey
 public fun interface AutoregressiveMovingAverageModelGenerator<Number> : KoneSeriesModelGenerator<Number, AutoregressiveMovingAverageModelDescription<Number>> {
+    /**
+     * Companion object for [AutoregressiveMovingAverageModelGenerator] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -33,5 +36,8 @@ public interface AutoregressiveMovingAverageModelDescriber<Number> : KoneSeriesM
     public val autoregressiveOrder: UInt
     public val movingAverageOrder: UInt
     
+    /**
+     * Companion object for [AutoregressiveMovingAverageModelDescriber] interface providing interface-associated functionality.
+     */
     public companion object;
 }

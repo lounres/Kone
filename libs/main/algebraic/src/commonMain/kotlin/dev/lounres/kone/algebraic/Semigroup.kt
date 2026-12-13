@@ -27,6 +27,9 @@ public interface Semigroup<Number> : KoneContext {
     public val numberPlusNumber: Plus<Number, Number, Number>
     // endregion
     
+    /**
+     * Companion object for [Semigroup] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -37,5 +40,8 @@ public interface Semigroup<Number> : KoneContext {
  */
 @GenerateKoneContextKey
 public interface CommutativeSemigroup<Number> : Semigroup<Number> {
+    /**
+     * Companion object for [CommutativeSemigroup] interface providing interface-associated functionality.
+     */
     public companion object;
 }

@@ -33,6 +33,9 @@ class BenchmarksKotlinxBenchmarkSupportEntryPointGenerationExtension(session: Fi
         override fun toString(): String = "BenchmarksKotlinxBenchmarkSupportEntryPointGenerationExtension.Key"
     }
     
+    /**
+     * Companion object for [BenchmarksKotlinxBenchmarkSupportEntryPointGenerationExtension] class providing class-associated functionality.
+     */
     companion object {
         val entryPointCallableId = CallableId(
             packageName = FqName("dev.lounres.kone.plugins.benchmarksKotlinxBenchmarkSupport.generated"),

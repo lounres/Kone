@@ -24,6 +24,9 @@ public class SquareRootsKey<@Supply Number> : SuppliedTypeRegistryKey<KoneList<N
 public fun interface SquareRootsComputer<Number> : KoneContext {
     public fun Number.squareRoots(): KoneList<Number>
     
+    /**
+     * Companion object for [SquareRootsComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

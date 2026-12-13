@@ -69,6 +69,9 @@ public suspend fun <Element> KoneIteratorBuilder<Element>.yieldAll(sequence: Kon
 private class KoneIteratorBuilderImpl<Element>(builder: suspend KoneIteratorBuilder<Element>.() -> Unit) : KoneIteratorBuilder<Element>, KoneIterator<Element>, Continuation<Unit> {
     @JvmInline
     private value class State private constructor(val id: Byte) {
+        /**
+         * Companion object for [State] class providing class-associated functionality.
+         */
         companion object {
             val Finished = State(0)
             val Failed = State(1)

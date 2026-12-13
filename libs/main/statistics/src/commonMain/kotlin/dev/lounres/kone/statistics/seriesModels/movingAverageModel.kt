@@ -29,6 +29,9 @@ public data class MovingAverageModelDescription<Number>(
 
 @GenerateKoneContextKey
 public fun interface MovingAverageModelGenerator<Number> : KoneSeriesModelGenerator<Number, MovingAverageModelDescription<Number>> {
+    /**
+     * Companion object for [MovingAverageModelGenerator] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -36,5 +39,8 @@ public fun interface MovingAverageModelGenerator<Number> : KoneSeriesModelGenera
 public interface MovingAverageModelDescriber<Number> : KoneSeriesModelDescriber<Number, MovingAverageModelDescription<Number>> {
     public val order: UInt
     
+    /**
+     * Companion object for [MovingAverageModelDescriber] interface providing interface-associated functionality.
+     */
     public companion object;
 }

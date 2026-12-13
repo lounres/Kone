@@ -168,6 +168,9 @@ public open class KoneListBackedMutableLinkedNoddedSet<Element> @PublishedApi in
         override fun iterator(): KoneRemovableSetIterator<KoneRemovableLinkedSetNode<Element>> = backingList.iterator()
     }
     
+    /**
+     * Companion object for [KoneListBackedMutableLinkedNoddedSet] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -182,5 +185,8 @@ public class KoneListBackedMutableLinkedNoddedReifiedSet<Element> @PublishedApi 
 ), KoneMutableLinkedNoddedReifiedSet<Element> {
     override fun contains(element: Element): Boolean = element in elementReification && super.contains(element)
     
+    /**
+     * Companion object for [KoneListBackedMutableLinkedNoddedReifiedSet] class providing class-associated functionality.
+     */
     public companion object
 }

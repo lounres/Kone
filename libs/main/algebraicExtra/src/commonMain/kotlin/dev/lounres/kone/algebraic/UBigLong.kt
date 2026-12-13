@@ -28,6 +28,9 @@ import kotlin.jvm.JvmInline
 public value class UBigLong internal constructor(public val magnitude: KoneULongArray) {
     override fun toString(): String = toString(10u)
     
+    /**
+     * Companion object for [UBigLong] class providing class-associated functionality.
+     */
     public companion object
 }
 

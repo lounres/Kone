@@ -33,6 +33,9 @@ public value class KoneContextRegistry(
      */
     override val registry: OwnedProviderRegistry<KoneContextRegistry>
 ) : ProviderRegistryWrapper<KoneContextRegistry> {
+    /**
+     * Companion object for [KoneContextRegistry] class providing class-associated functionality.
+     */
     public companion object;
     
     /**

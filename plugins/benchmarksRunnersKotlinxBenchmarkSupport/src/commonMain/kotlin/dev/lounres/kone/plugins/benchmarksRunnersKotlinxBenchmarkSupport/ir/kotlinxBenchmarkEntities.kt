@@ -53,6 +53,9 @@ sealed interface KotlinxBenchmarkMode {
         override val name: String get() = "All"
     }
     
+    /**
+     * Companion object for [KotlinxBenchmarkClass] class providing class-associated functionality.
+     */
     companion object {
         val entries = listOf<KotlinxBenchmarkMode>(
             Throughput,
@@ -92,6 +95,9 @@ sealed interface KotlinxBenchmarkTimeUnit {
         override val name: String get() = "DAYS"
     }
     
+    /**
+     * Companion object for [KotlinxBenchmarkTimeUnit] interface providing interface-associated functionality.
+     */
     companion object {
         val entries = listOf<KotlinxBenchmarkTimeUnit>(
             NANOSECONDS,
@@ -111,6 +117,9 @@ data class KotlinxBenchmarkWarmupOrMeasurement(
     val timeUnit: KotlinxBenchmarkTimeUnit,
     val batchSize: UInt,
 ) {
+    /**
+     * Companion object for [KotlinxBenchmarkWarmupOrMeasurement] class providing class-associated functionality.
+     */
     companion object {
         val default = KotlinxBenchmarkWarmupOrMeasurement(
             iterations = 5u,

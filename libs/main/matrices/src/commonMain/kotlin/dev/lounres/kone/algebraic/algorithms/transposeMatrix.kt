@@ -24,6 +24,9 @@ public class TransposeMatrixKey<@Supply Number, @Supply Matrix : MDList2<Number>
 public fun interface TransposeMatrixComputer<out Number, Matrix : MDList2<Number>> : KoneContext {
     public fun Matrix.transpose(): Matrix
     
+    /**
+     * Companion object for [TransposeMatrixComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

@@ -24,6 +24,9 @@ public class DeterminantKey<@Supply Number> : SuppliedTypeRegistryKey<Number>() 
 public fun interface DeterminantComputer<out Number, Matrix : MDList2<Number>> : KoneContext {
     public fun Matrix.determinant(): Number
     
+    /**
+     * Companion object for [DeterminantComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

@@ -19,6 +19,9 @@ public data object IsZeroMatrixKey : RegistryKey<Boolean> {
 public fun interface IsZeroMatrixChecker<out Number, in Matrix : MDList2<Number>> : KoneContext {
     public fun Matrix.isZero(): Boolean
     
+    /**
+     * Companion object for [IsZeroMatrixChecker] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

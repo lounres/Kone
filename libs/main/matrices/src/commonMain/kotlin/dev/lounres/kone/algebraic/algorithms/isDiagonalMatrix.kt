@@ -19,6 +19,9 @@ public data object IsDiagonalMatrixKey : RegistryKey<Boolean> {
 public fun interface IsDiagonalMatrixChecker<out Number, in Matrix : MDList2<Number>> : KoneContext {
     public fun Matrix.isDiagonal(): Boolean
     
+    /**
+     * Companion object for [IsDiagonalMatrixChecker] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

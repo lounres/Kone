@@ -22,12 +22,18 @@ public interface VectorSpace<Number, Vector> : Module<Number, Vector> {
     @KoneContextInclude
     public val vectorDivideULong: Divide<Vector, ULong, Vector>
     
+    /**
+     * Companion object for [VectorSpace] interface providing interface-associated functionality.
+     */
     public companion object;
     
     @GenerateKoneContextKey
     public interface FiniteDimensional<Number, Vector> : VectorSpace<Number, Vector> {
         public val dimension: UInt
         
+        /**
+         * Companion object for [FiniteDimensional] interface providing interface-associated functionality.
+         */
         public companion object;
     }
 }

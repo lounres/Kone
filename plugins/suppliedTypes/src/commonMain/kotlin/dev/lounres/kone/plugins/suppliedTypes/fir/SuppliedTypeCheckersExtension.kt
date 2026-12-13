@@ -71,6 +71,9 @@ import org.jetbrains.kotlin.fir.types.unwrapLowerBound
 
 
 class SuppliedTypeCheckersExtension(session: FirSession, val forbidTopLevel: Boolean = true) : FirAdditionalCheckersExtension(session) {
+    /**
+     * Companion object for [SuppliedTypeCheckersExtension] class providing class-associated functionality.
+     */
     companion object {
         context(context: CheckerContext)
         private val FirTypeParameterSymbol.isSupply: Boolean get() = hasAnnotation(supplyAnnotationClassId, context.session)

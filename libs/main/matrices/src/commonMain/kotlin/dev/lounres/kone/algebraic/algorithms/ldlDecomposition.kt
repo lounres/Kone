@@ -31,6 +31,9 @@ public data class LDLDecomposition<out Number, out Matrix : MDList2<Number>>(
 public fun interface LDLDecompositionComputer<out Number, Matrix : MDList2<Number>> : KoneContext {
     public fun Matrix.ldlDecomposition(): LDLDecomposition<Number, Matrix>
     
+    /**
+     * Companion object for [LDLDecompositionComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

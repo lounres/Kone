@@ -527,5 +527,8 @@ public class KoneGCLinkedSizedList<Element> @PublishedApi internal constructor(
         override fun close() {}
     }
     
+    /**
+     * Companion object for [KoneGCLinkedSizedList] class providing class-associated functionality.
+     */
     public companion object
 }

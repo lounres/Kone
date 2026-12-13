@@ -9,5 +9,8 @@ package dev.lounres.kone.misc.benchmarks
 public fun interface KoneBenchmarkExecutor<in Configuration, in Benchmark, out Result> {
     public fun execute(configuration: Configuration, benchmark: Benchmark): Result
     
+    /**
+     * Companion object for [KoneBenchmarkExecutor] interface providing interface-associated functionality.
+     */
     public companion object;
 }

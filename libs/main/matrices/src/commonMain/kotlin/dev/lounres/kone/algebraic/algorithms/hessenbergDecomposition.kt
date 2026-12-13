@@ -31,6 +31,9 @@ public data class HessenbergDecomposition<out Number, out Matrix : MDList2<Numbe
 public fun interface HessenbergDecompositionComputer<out Number, Matrix : MDList2<Number>> : KoneContext {
     public fun Matrix.hessenbergDecomposition(): HessenbergDecomposition<Number, Matrix>
     
+    /**
+     * Companion object for [HessenbergDecompositionComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

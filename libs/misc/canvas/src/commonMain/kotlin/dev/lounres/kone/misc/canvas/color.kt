@@ -22,6 +22,9 @@ public value class KoneColor internal constructor(
     // RGBA
     internal val value: UInt,
 ) {
+    /**
+     * Companion object for [KoneColor] class providing class-associated functionality.
+     */
     public companion object;
 }
 public val KoneColor.alpha: Float get() = ((value shr 0) and 0xFFu).toFloat() / 255.0f

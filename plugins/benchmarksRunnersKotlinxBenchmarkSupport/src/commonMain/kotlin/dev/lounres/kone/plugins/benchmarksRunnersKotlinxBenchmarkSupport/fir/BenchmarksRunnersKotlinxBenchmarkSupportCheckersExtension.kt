@@ -19,6 +19,9 @@ import org.jetbrains.kotlin.fir.analysis.extensions.FirAdditionalCheckersExtensi
 
 
 class BenchmarksRunnersKotlinxBenchmarkSupportCheckersExtension(session: FirSession) : FirAdditionalCheckersExtension(session) {
+    /**
+     * Companion object for [BenchmarksRunnersKotlinxBenchmarkSupportCheckersExtension] class providing class-associated functionality.
+     */
     companion object {
     
     }

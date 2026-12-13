@@ -135,5 +135,8 @@ public interface Field<Number> : CommutativeRing<Number> {
             else power(base, (-exponent).toULong()).reciprocal()
         }
     
+    /**
+     * Companion object for [Field] interface providing interface-associated functionality.
+     */
     public companion object;
 }

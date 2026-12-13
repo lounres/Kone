@@ -36,6 +36,9 @@ public class KoneCanvasTargetKey<@Supply Target> : SuppliedTypeRegistryKey<KoneC
 
 @JvmInline
 public value class KoneCanvasPrimitivesRegistry<Target>(override val registry: OwnedProviderRegistry<KoneCanvasPrimitivesRegistry<Target>>) : ProviderRegistryWrapper<KoneCanvasPrimitivesRegistry<Target>> {
+    /**
+     * Companion object for [KoneCanvasPrimitivesRegistry] class providing class-associated functionality.
+     */
     public companion object;
     
     public fun interface Provider<Target> {
@@ -72,6 +75,9 @@ public inline fun <Target> KoneCanvasPrimitivesRegistry.Companion.buildWithProvi
 
 @JvmInline
 public value class KoneCanvasTargetsRegistry(override val registry: OwnedProviderRegistry<KoneCanvasTargetsRegistry>) : ProviderRegistryWrapper<KoneCanvasTargetsRegistry> {
+    /**
+     * Companion object for [KoneCanvasTargetsRegistry] class providing class-associated functionality.
+     */
     public companion object;
     
     public fun interface Provider {
@@ -128,6 +134,9 @@ public fun KoneCanvasTargetsRegistry.Companion.setBuiltWithProvider(
 
 @JvmInline
 public value class KoneCanvasCommonContext(public val contextRegistry: KoneCanvasContextRegistry) {
+    /**
+     * Companion object for [KoneCanvasCommonContext] class providing class-associated functionality.
+     */
     public companion object;
 }
 
@@ -141,6 +150,9 @@ public interface KoneCanvasGroup {
     context(controller: KoneCanvasController)
     public fun transformationContext(context: KoneCanvasContextRegistry): Transformation
     
+    /**
+     * Companion object for [KoneCanvasGroup] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public interface Transformation : KoneCanvasTransformationContext {
@@ -217,6 +229,9 @@ public fun interface KoneCanvasLine {
         strokeWidth: Double,
     )
     
+    /**
+     * Companion object for [KoneCanvasLine] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public data object Key : RegistryKey<KoneCanvasLine> {
@@ -255,6 +270,9 @@ public fun interface KoneCanvasRectangle {
         strokeWidth: Double,
     )
     
+    /**
+     * Companion object for [KoneCanvasRectangle] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public data object Key : RegistryKey<KoneCanvasRectangle> {
@@ -296,6 +314,9 @@ public fun interface KoneCanvasCircle {
         fillColor: KoneColor?,
     )
     
+    /**
+     * Companion object for [KoneCanvasCircle] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public data object Key : RegistryKey<KoneCanvasCircle> {
@@ -336,6 +357,9 @@ public fun interface KoneCanvasEllipse {
         strokeWidth: Double,
     )
     
+    /**
+     * Companion object for [KoneCanvasEllipse] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public data object Key : RegistryKey<KoneCanvasEllipse> {
@@ -376,6 +400,9 @@ public fun interface KoneCanvasPolygon {
         strokeWidth: Double,
     )
     
+    /**
+     * Companion object for [KoneCanvasPolygon] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public data object Key : RegistryKey<KoneCanvasPolygon> {
@@ -407,6 +434,9 @@ public fun interface KoneCanvasPath {
     context(controller: KoneCanvasController)
     public fun pathContext(context: KoneCanvasContextRegistry): Context
     
+    /**
+     * Companion object for [KoneCanvasPath] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public interface Context : KoneCanvasPathContext {

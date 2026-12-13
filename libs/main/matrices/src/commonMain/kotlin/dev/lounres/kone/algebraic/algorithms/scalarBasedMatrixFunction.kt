@@ -21,6 +21,9 @@ import dev.lounres.kone.suppliedTypes.of
 public fun interface ScalarBaseForMatrixFunction<Number> {
     public fun evaluate(derivativeOrder: UInt, value: Number): Number
     
+    /**
+     * Companion object for [ScalarBaseForMatrixFunction] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -37,6 +40,9 @@ public class ScalarBaseForMatrixLogarithmKey<@Supply Number> : SuppliedTypeRegis
 public interface ScalarBaseForMatrixFunctionWithComplexNumberConvexHullBound<Number> : ScalarBaseForMatrixFunction<ComplexNumber<Number>> {
     public fun bound(derivativeOrder: UInt, convexHullVertices: KoneIterable<ComplexNumber<Number>>): Number
     
+    /**
+     * Companion object for [ScalarBaseForMatrixFunctionWithComplexNumberConvexHullBound] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -64,6 +70,9 @@ public class ScalarBaseForMatrixLogarithmWithComplexNumberConvexHullBoundKey<@Su
 public fun interface ScalarBasedMatrixFunctionApplier<Number, Matrix : MDList2<Number>, in Function: ScalarBaseForMatrixFunction<Number>> : KoneContext {
     public fun Matrix.after(function: Function): Matrix
     
+    /**
+     * Companion object for [ScalarBasedMatrixFunctionApplier] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

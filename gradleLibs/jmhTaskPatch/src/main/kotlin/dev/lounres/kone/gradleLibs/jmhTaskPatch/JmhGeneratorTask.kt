@@ -83,6 +83,9 @@ internal abstract class JmhBytecodeGeneratorWorker : WorkAction<JmhBytecodeGener
         val outputResourceDirectory: DirectoryProperty
     }
     
+    /**
+     * Companion object for [JmhBytecodeGeneratorWorker] class providing class-associated functionality.
+     */
     internal companion object {
         private const val classSuffix = ".class"
         private val logger = Logging.getLogger(JmhBytecodeGeneratorWorker::class.java)

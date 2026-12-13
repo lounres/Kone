@@ -66,6 +66,9 @@ public interface EuclideanSemiring<Number> : CommutativeSemiring<Number> {
     @KoneContextInclude
     public val numberRemainderNumber: Remainder<Number, Number, Number> get() = Remainder { left, right -> numberDivideRemainderNumber { left divrem right }.remainder }
     
+    /**
+     * Companion object for [EuclideanSemiring] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -82,5 +85,8 @@ public interface EuclideanSemiring<Number> : CommutativeSemiring<Number> {
  */
 @GenerateKoneContextKey
 public interface EuclideanRing<Number> : CommutativeRing<Number>, EuclideanSemiring<Number> {
+    /**
+     * Companion object for [EuclideanRing] interface providing interface-associated functionality.
+     */
     public companion object;
 }

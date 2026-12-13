@@ -31,6 +31,9 @@ public data object VertexToAdjacentVerticesMappingKey : RegistryKey<KoneReifiedM
 public fun interface VertexToAdjacentVerticesMappingComputer : KoneContext {
     public fun Hypergraph.vertexToAdjacentVerticesMapping(): KoneReifiedMap<HypergraphVertex, KoneReifiedSet<HypergraphVertex>>
     
+    /**
+     * Companion object for [VertexToAdjacentVerticesMappingComputer] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public data object Key : RegistryKey<VertexToAdjacentVerticesMappingComputer> {

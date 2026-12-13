@@ -21,6 +21,9 @@ import dev.lounres.kone.contextsKeys.GenerateKoneContextKey
 public fun interface PlanarVectorArgumentComputer<Number> : KoneContext {
     public fun planarVectorArgument(x: Number, y: Number): Number
     
+    /**
+     * Companion object for [PlanarVectorArgumentComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

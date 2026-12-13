@@ -48,6 +48,9 @@ public class KoneFibonacciGCMinimumHeap<Element, Priority> @PublishedApi interna
     override val prioritiesView: KoneRemovableIterable<Priority>
         get() = TODO("Not yet implemented")
     
+    /**
+     * Companion object for [KoneFibonacciGCMinimumHeap] class providing class-associated functionality.
+     */
     public companion object {
         private fun <Element, Priority> Node<Element, Priority>.actualHeap(): KoneFibonacciGCMinimumHeap<Element, Priority> {
             var currentNode = this

@@ -16,10 +16,16 @@ public interface EuclideanVectorSpaceOverRing<Number, Vector> : Module<Number, V
     @KoneContextInclude
     public val vectorDotVector: Dot<Vector, Vector, Number>
     
+    /**
+     * Companion object for [EuclideanVectorSpaceOverRing] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
 @GenerateKoneContextKey
 public interface EuclideanVectorSpaceOverField<Number, Vector> : VectorSpace<Number, Vector>, EuclideanVectorSpaceOverRing<Number, Vector> {
+    /**
+     * Companion object for [EuclideanVectorSpaceOverField] interface providing interface-associated functionality.
+     */
     public companion object;
 }

@@ -27,6 +27,9 @@ import kotlin.jvm.JvmInline
 public value class MDSize(public val sizes: KoneUIntArray) : KoneList<UInt> by sizes {
     override fun toString(): String = "MDSize$sizes"
     
+    /**
+     * Companion object for [MDSize] class providing class-associated functionality.
+     */
     public companion object
 }
 
@@ -36,6 +39,9 @@ public value class MDSize(public val sizes: KoneUIntArray) : KoneList<UInt> by s
 public value class MDIndex(public val indices: KoneUIntArray) : KoneList<UInt> by indices {
     override fun toString(): String = "MDIndex$indices"
     
+    /**
+     * Companion object for [MDIndex] class providing class-associated functionality.
+     */
     public companion object
 }
 

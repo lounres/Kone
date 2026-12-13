@@ -201,6 +201,9 @@ import org.jetbrains.kotlin.utils.addToStdlib.shouldNotBeCalled
 
 
 class FiktionCheckersExtension(session: FirSession) : FirAdditionalCheckersExtension(session) {
+    /**
+     * Companion object for [FiktionCheckersExtension] class providing class-associated functionality.
+     */
     companion object {
         context(context: CheckerContext)
         private fun AbstractKtDiagnosticFactory.isSuppressed(): Boolean {

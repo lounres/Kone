@@ -14,6 +14,9 @@ public annotation class KoneBenchmarkDeclaration
 public fun interface KoneBenchmarkDeclarationContext<out Injection, out Benchmark> : KoneBenchmarkInjectionContext<Injection> {
     public fun assembleBenchmark(description: KoneGeneratedBenchmarkDescription<Injection>): Benchmark
     
+    /**
+     * Companion object for [KoneBenchmarkDeclaration] class providing class-associated functionality.
+     */
     public companion object;
 }
 

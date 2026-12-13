@@ -30,6 +30,9 @@ class ConstructorSuppliancesGenerationTransformer(
         val suppliableToSupplianceMapping: MutableMap<IrConstructor, IrConstructor>,
         val supplianceToSuppliableMapping: MutableMap<IrConstructor, IrConstructor>,
     ) {
+        /**
+         * Companion object for [TransformationContext] class providing class-associated functionality.
+         */
         companion object {
             val INIT: TransformationContext get() = TransformationContext(
                 suppliableToSupplianceMapping = mutableMapOf(),

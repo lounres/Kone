@@ -15,6 +15,9 @@ import org.jetbrains.kotlin.config.CompilerConfigurationKey
 
 @OptIn(ExperimentalCompilerApi::class)
 class FiktionCommandLineProcessor : CommandLineProcessor {
+    /**
+     * Companion object for [FiktionCommandLineProcessor] class providing class-associated functionality.
+     */
     companion object {
         private const val CLI_OPTION_ERASE_FIKTION_NAME = "erase-fiktion"
         val ERASE_FIKTION = CompilerConfigurationKey<Boolean>(CLI_OPTION_ERASE_FIKTION_NAME)

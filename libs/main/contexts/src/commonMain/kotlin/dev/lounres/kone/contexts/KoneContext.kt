@@ -13,6 +13,9 @@ import kotlin.contracts.contract
  * Marker interface for Kone's contexts.
  */
 public interface KoneContext {
+    /**
+     * Companion object for [KoneContext] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

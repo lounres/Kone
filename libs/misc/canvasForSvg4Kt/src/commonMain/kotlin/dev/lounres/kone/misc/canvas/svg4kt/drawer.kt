@@ -35,12 +35,18 @@ public fun interface KoneCanvasSvg4ktDrawer {
     context(_: TagConsumer<*>, _: G)
     public fun draw(data: KoneCanvasData)
     
+    /**
+     * Companion object for [KoneCanvasSvg4ktDrawer] interface providing interface-associated functionality.
+     */
     public companion object;
     
     public fun interface Transformation {
         context(_: TransformBuilder)
         public fun apply(data: KoneCanvasData)
         
+        /**
+         * Companion object for [Transformation] interface providing interface-associated functionality.
+         */
         public companion object;
         
         public data object Key : RegistryKey<Transformation> {

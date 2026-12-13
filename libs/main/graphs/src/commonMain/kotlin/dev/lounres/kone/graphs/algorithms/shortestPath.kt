@@ -41,6 +41,9 @@ public fun <Weight> HypergraphShortestPathWithoutFixedEndsProvider<Weight>.asHyp
 public fun interface HypergraphShortestPathWithFixedEndsComputer<out Weight> : KoneContext {
     public fun Hypergraph.shortestPathWithFixedEndsProvider(start: HypergraphVertex, end: HypergraphVertex): HypergraphShortestPathWithFixedEndsProvider<Weight>
     
+    /**
+     * Companion object for [HypergraphShortestPathWithFixedEndsComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -52,6 +55,9 @@ public fun <Weight> Hypergraph.shortestPathWithFixedEndsProvider(start: Hypergra
 public fun interface HypergraphShortestPathWithFixedStartComputer<out Weight> : KoneContext {
     public fun Hypergraph.shortestPathWithFixedStartProvider(start: HypergraphVertex): HypergraphShortestPathWithFixedStartProvider<Weight>
     
+    /**
+     * Companion object for [HypergraphShortestPathWithFixedStartComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -63,6 +69,9 @@ public fun <Weight> Hypergraph.shortestPathWithFixedStartProvider(start: Hypergr
 public fun interface HypergraphShortestPathWithoutFixedEndsComputer<out Weight> : KoneContext {
     public fun Hypergraph.shortestPathWithoutFixedEndsProvider(): HypergraphShortestPathWithoutFixedEndsProvider<Weight>
     
+    /**
+     * Companion object for [HypergraphShortestPathWithoutFixedEndsComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

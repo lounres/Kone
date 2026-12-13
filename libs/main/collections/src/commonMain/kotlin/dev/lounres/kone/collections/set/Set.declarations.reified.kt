@@ -13,11 +13,17 @@ import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
  */
 @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneReifiedSet<out Element> : KoneSet<@UnsafeVariance Element> {
+    /**
+     * Companion object for [KoneReifiedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
 @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneRemovableReifiedSet<out Element> : KoneRemovableSet<@UnsafeVariance Element>, KoneReifiedSet<Element> {
+    /**
+     * Companion object for [KoneRemovableReifiedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -26,6 +32,9 @@ public interface KoneRemovableReifiedSet<out Element> : KoneRemovableSet<@Unsafe
  */
 @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneMutableReifiedSet<Element> : KoneMutableSet<Element>, KoneRemovableReifiedSet<Element> {
+    /**
+     * Companion object for [KoneMutableReifiedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -34,11 +43,17 @@ public interface KoneMutableReifiedSet<Element> : KoneMutableSet<Element>, KoneR
  */
 @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneNoddedReifiedSet<out Element> : KoneNoddedSet<@UnsafeVariance Element>, KoneReifiedSet<Element> {
+    /**
+     * Companion object for [KoneNoddedReifiedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
 @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneRemovableNoddedReifiedSet<out Element> : KoneRemovableNoddedSet<@UnsafeVariance Element>, KoneRemovableReifiedSet<Element>, KoneNoddedReifiedSet<Element> {
+    /**
+     * Companion object for [KoneRemovableNoddedReifiedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -47,6 +62,9 @@ public interface KoneRemovableNoddedReifiedSet<out Element> : KoneRemovableNodde
  */
 @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneMutableNoddedReifiedSet<Element> : KoneMutableNoddedSet<Element>, KoneMutableReifiedSet<Element>, KoneRemovableNoddedReifiedSet<Element> {
+    /**
+     * Companion object for [KoneMutableNoddedReifiedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -55,11 +73,17 @@ public interface KoneMutableNoddedReifiedSet<Element> : KoneMutableNoddedSet<Ele
  */
 @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneLinkedReifiedSet<out Element> : KoneReifiedSet<Element>, KoneLinkedSet<@UnsafeVariance Element> {
+    /**
+     * Companion object for [KoneLinkedReifiedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
 @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneRemovableLinkedReifiedSet<out Element> : KoneLinkedReifiedSet<Element>, KoneRemovableReifiedSet<Element>, KoneRemovableLinkedSet<@UnsafeVariance Element> {
+    /**
+     * Companion object for [KoneRemovableLinkedReifiedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -68,6 +92,9 @@ public interface KoneRemovableLinkedReifiedSet<out Element> : KoneLinkedReifiedS
  */
 @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneMutableLinkedReifiedSet<Element> : KoneRemovableLinkedReifiedSet<Element>, KoneMutableReifiedSet<Element>, KoneMutableLinkedSet<Element> {
+    /**
+     * Companion object for [KoneMutableLinkedReifiedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -76,11 +103,17 @@ public interface KoneMutableLinkedReifiedSet<Element> : KoneRemovableLinkedReifi
  */
 @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneLinkedNoddedReifiedSet<out Element> : KoneNoddedReifiedSet<Element>, KoneLinkedReifiedSet<Element>, KoneLinkedNoddedSet<@UnsafeVariance Element> {
+    /**
+     * Companion object for [KoneLinkedNoddedReifiedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
 @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneRemovableLinkedNoddedReifiedSet<out Element> : KoneLinkedNoddedReifiedSet<Element>, KoneRemovableLinkedReifiedSet<Element>, KoneRemovableNoddedReifiedSet<Element>, KoneRemovableLinkedNoddedSet<@UnsafeVariance Element> {
+    /**
+     * Companion object for [KoneRemovableLinkedNoddedReifiedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -90,5 +123,8 @@ public interface KoneRemovableLinkedNoddedReifiedSet<out Element> : KoneLinkedNo
 @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneMutableLinkedNoddedReifiedSet<Element> : KoneRemovableLinkedNoddedReifiedSet<Element>, KoneMutableLinkedReifiedSet<Element>, KoneMutableNoddedReifiedSet<Element>, KoneMutableLinkedNoddedSet<Element> {
     
+    /**
+     * Companion object for [KoneMutableLinkedNoddedReifiedSet] interface providing interface-associated functionality.
+     */
     public companion object
 }

@@ -14,6 +14,9 @@ public interface LeftModule<Number, Vector> : CommutativeGroup<Vector> {
     @KoneContextInclude
     public val numberTimesVector: Times<Number, Vector, Vector>
     
+    /**
+     * Companion object for [LeftModule] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -22,11 +25,17 @@ public interface RightModule<Number, Vector> : CommutativeGroup<Vector> {
     @KoneContextInclude
     public val vectorTimesNumber: Times<Vector, Number, Vector>
     
+    /**
+     * Companion object for [RightModule] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
 // The underlying ring is commutative
 @GenerateKoneContextKey
 public interface Module<Number, Vector> : LeftModule<Number, Vector>, RightModule<Number, Vector> {
+    /**
+     * Companion object for [Module] interface providing interface-associated functionality.
+     */
     public companion object;
 }

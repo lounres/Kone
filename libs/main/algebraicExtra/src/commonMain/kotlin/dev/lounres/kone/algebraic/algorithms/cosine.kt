@@ -23,6 +23,9 @@ public class CosineKey<@Supply Number> : SuppliedTypeRegistryKey<Number>() {
 public fun interface CosineComputer<Number> : KoneContext {
     public fun Number.cos(): Number
     
+    /**
+     * Companion object for [CosineComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

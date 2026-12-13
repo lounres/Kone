@@ -129,6 +129,9 @@ public interface KoneMutableAsynchronousHub<Value> : KoneAsynchronousHub<Value> 
     @InternalKoneHubApi
     public fun release()
     
+    /**
+     * Companion object for [KoneMutableAsynchronousHub] interface providing interface-associated functionality.
+     */
     public companion object
 }
 

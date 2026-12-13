@@ -82,6 +82,9 @@ public interface Group<Number> : Monoid<Number> {
     public val numberMinusNumber: Minus<Number, Number, Number>
     // endregion
     
+    /**
+     * Companion object for [Group] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -92,6 +95,9 @@ public interface Group<Number> : Monoid<Number> {
  */
 @GenerateKoneContextKey
 public interface CommutativeGroup<Number> : Group<Number>, CommutativeMonoid<Number> {
+    /**
+     * Companion object for [CommutativeGroup] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

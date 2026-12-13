@@ -9,5 +9,8 @@ package dev.lounres.kone.algebraic.algorithms
 public interface CollinearityComputer<in Vector> {
     public fun checkCollinearity(vector1: Vector, vector2: Vector): Boolean
     
+    /**
+     * Companion object for [CollinearityComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }

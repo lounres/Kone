@@ -19,5 +19,8 @@ public interface MatrixFactory<Number, Matrix: MDList2<Number>> {
     public fun fillMatrix(rowNumber: UInt, columnNumber: UInt, number: Number): Matrix = generateMatrix(rowNumber, columnNumber) { _, _ -> number }
     public fun mapMatrix(rowNumber: UInt, columnNumber: UInt, numbers: KoneMap<MDIndex, Number>): Matrix
     
+    /**
+     * Companion object for [MatrixFactory] interface providing interface-associated functionality.
+     */
     public companion object;
 }

@@ -28,6 +28,9 @@ class SuppliedTypeGenerationExtensionUtils(private val session: FirSession) {
     private val predicateBasedProvider by lazy { session.predicateBasedProvider }
     private val symbolProvider by lazy { session.symbolProvider }
     
+    /**
+     * Companion object for [SuppliedTypeGenerationExtensionUtils] class providing class-associated functionality.
+     */
     companion object {
         val SUPPLIABLE_PREDICATE = LookupPredicate.create {
             annotated(suppliableAnnotationClassId.asSingleFqName())

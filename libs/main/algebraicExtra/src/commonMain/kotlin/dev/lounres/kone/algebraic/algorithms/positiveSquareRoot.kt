@@ -26,6 +26,9 @@ public interface PositiveSquareRootComputer<Number> : KoneContext {
     public fun Number.positiveSquareRootOrNull(): Number?
     public fun Number.positiveSquareRootMaybe(): Maybe<Number>
     
+    /**
+     * Companion object for [PositiveSquareRootComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

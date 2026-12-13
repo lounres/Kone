@@ -15,6 +15,9 @@ public data class MatrixWithProperties<Number, Matrix : MDList2<Number>>(
     val matrix: Matrix,
     val properties: OwnedProviderRegistry<MatrixWithProperties<Number, Matrix>>,
 ) : MDList2<Number> by matrix {
+    /**
+     * Companion object for [MatrixWithProperties] class providing class-associated functionality.
+     */
     public companion object;
     
     public fun interface Provider<Number, Matrix : MDList2<Number>> {

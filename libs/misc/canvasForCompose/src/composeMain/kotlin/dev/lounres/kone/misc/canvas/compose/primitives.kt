@@ -49,6 +49,9 @@ public val Color.kone: KoneColor get() = KoneColor.fromArgbUInt(toArgb().toUInt(
 
 @JvmInline
 public value class KoneCanvasComposeMultiplatformContext(public val contextRegistry: KoneCanvasContextRegistry) {
+    /**
+     * Companion object for [KoneCanvasComposeMultiplatformContext] class providing class-associated functionality.
+     */
     public companion object;
 }
 
@@ -59,6 +62,9 @@ public val KoneCanvasCommonContext.composeMultiplatform: KoneCanvasComposeMultip
 //public typealias KoneCanvasComposeMultiplatformTargetKey = KoneCanvasTargetKey<KoneCanvasComposeMultiplatformContext>
 
 public data class KoneCanvasComposeMultiplatformStack(val drawScope: DrawScope, val sizes: KoneMutableList<Size>) {
+    /**
+     * Companion object for [KoneCanvasComposeMultiplatformStack] class providing class-associated functionality.
+     */
     public companion object;
     
     public data object Key : RegistryKey<KoneCanvasComposeMultiplatformStack> {

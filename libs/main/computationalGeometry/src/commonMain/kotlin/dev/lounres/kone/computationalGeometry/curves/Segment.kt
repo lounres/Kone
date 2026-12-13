@@ -20,6 +20,9 @@ public /*value*/ data class Segment<out Vector, out Point>(
 ) {
     override fun toString() : String = "Segment($start, $direction)"
     
+    /**
+     * Companion object for [Segment] class providing class-associated functionality.
+     */
     public companion object
 }
 

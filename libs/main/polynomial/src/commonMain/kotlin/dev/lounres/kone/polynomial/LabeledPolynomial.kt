@@ -50,6 +50,9 @@ public value class LabeledVariable(public val name: String) {
     
     override fun toString(): String = name
     
+    /**
+     * Companion object for [LabeledVariable] class providing class-associated functionality.
+     */
     public companion object {
         public operator fun provideDelegate(thisRef: Any?, property: KProperty<*>): LabeledVariable = LabeledVariable(property.name)
     }

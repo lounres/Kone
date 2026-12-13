@@ -32,6 +32,9 @@ public class HypergraphVertex(
             }
         )
     
+    /**
+     * Companion object for [HypergraphVertex] class providing class-associated functionality.
+     */
     public companion object {
         public operator fun provideDelegate(thisRef: Any?, property: KProperty<*>): ReadOnlyProperty<Any?, HypergraphVertex> =
             Delegate(

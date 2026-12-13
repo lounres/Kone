@@ -73,6 +73,9 @@ public interface MatrixCategoryOverRing<Number, Matrix: MDList2<Number>> : KoneC
     public val matrixMinusMatrix: Minus<Matrix, Matrix, Matrix>
     // endregion
     
+    /**
+     * Companion object for [MatrixCategoryOverRing] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -103,5 +106,8 @@ public interface MatrixCategoryOverField<Number, Matrix: MDList2<Number>> : Matr
     public val matrixDivideNumber: Divide<Matrix, Number, Matrix>
     // endregion
     
+    /**
+     * Companion object for [MatrixCategoryOverField] interface providing interface-associated functionality.
+     */
     public companion object;
 }

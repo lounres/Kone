@@ -29,6 +29,9 @@ public data class AutoregressiveModelDescription<Number>(
 
 @GenerateKoneContextKey
 public fun interface AutoregressiveModelGenerator<Number> : KoneSeriesModelGenerator<Number, AutoregressiveModelDescription<Number>> {
+    /**
+     * Companion object for [AutoregressiveModelGenerator] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -36,5 +39,8 @@ public fun interface AutoregressiveModelGenerator<Number> : KoneSeriesModelGener
 public interface AutoregressiveModelDescriber<Number> : KoneSeriesModelDescriber<Number, AutoregressiveModelDescription<Number>> {
     public val order: UInt
     
+    /**
+     * Companion object for [AutoregressiveModelDescriber] interface providing interface-associated functionality.
+     */
     public companion object;
 }

@@ -124,6 +124,9 @@ public interface KoneMutableBlockingHub<Value> : KoneBlockingHub<Value> {
     @InternalKoneHubApi
     public fun release()
     
+    /**
+     * Companion object for [KoneMutableBlockingHub] interface providing interface-associated functionality.
+     */
     public companion object
 }
 

@@ -38,6 +38,9 @@ public class HypergraphEdge(
             }
         )
     
+    /**
+     * Companion object for [HypergraphEdge] class providing class-associated functionality.
+     */
     public companion object;
     
     public data object NameKey : RegistryKey<String> {

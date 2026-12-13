@@ -173,6 +173,9 @@ public class EuclideanSpace3OverRing<Number>(
         (0u ..< 3u).toKoneList().sumOf { left.content[it] * right.content[it] }
     }
     
+    /**
+     * Companion object for [EuclideanSpace3OverRing] class providing class-associated functionality.
+     */
     public companion object;
 }
 
@@ -300,6 +303,9 @@ public class EuclideanSpace3OverField<Number>(
         context(field, field.numberTimesNumber) { (0u ..< 3u).toKoneList().sumOf { left.content[it] * right.content[it] } }
     }
     
+    /**
+     * Companion object for [EuclideanSpace3OverField] class providing class-associated functionality.
+     */
     public companion object;
 }
 

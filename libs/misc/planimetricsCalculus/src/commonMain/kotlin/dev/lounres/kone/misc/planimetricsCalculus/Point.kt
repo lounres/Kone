@@ -23,6 +23,9 @@ public data class Point<E>(
     
     public operator fun getValue(thisRef: Any?, property: KProperty<*>) : Point<E> = this
     
+    /**
+     * Companion object for [Point] class providing class-associated functionality.
+     */
     public companion object {
 //        context(_: PlanimetricsCalculationSpace<E>)
 //        public operator fun <E> provideDelegate(thisRef: Any?, property: KProperty<*>): Point<E> = Point(property.name)

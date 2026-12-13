@@ -1122,6 +1122,9 @@ class JsMainFunctionBodyGenerationVisitor(
     private val kotlinxBenchmarkJsExecutor: KotlinxBenchmarkJsExecutor,
     private val benchmarkClasses: List<KotlinxBenchmarkClass>,
 ) : IrVisitorVoid() {
+    /**
+     * Companion object for [JsMainFunctionBodyGenerationVisitor] class providing class-associated functionality.
+     */
     companion object {
         val entryPointCallableId = CallableId(
             packageName = FqName("dev.lounres.kone.plugins.benchmarksKotlinxBenchmarkSupport.generated"),

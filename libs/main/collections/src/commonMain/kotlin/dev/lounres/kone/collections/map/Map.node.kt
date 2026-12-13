@@ -24,6 +24,9 @@ public interface KoneMapEntry<out Key, out Value> {
      */
     public val value: Value
     
+    /**
+     * Companion object for [KoneMapEntry] interface providing interface-associated functionality.
+     */
     public companion object
 }
 

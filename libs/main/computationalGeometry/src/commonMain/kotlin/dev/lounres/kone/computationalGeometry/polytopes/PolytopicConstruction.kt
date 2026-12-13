@@ -32,6 +32,9 @@ public interface PolytopicConstruction {
     
     public val properties: OwnedProviderRegistry<out PolytopicConstruction> get() = OwnedProviderRegistry.empty()
     
+    /**
+     * Companion object for [PolytopicConstruction] interface providing interface-associated functionality.
+     */
     public companion object
 }
 
@@ -41,6 +44,9 @@ public interface MutablePolytopicConstruction : PolytopicConstruction {
     
     override val properties: MutableOwnedProviderRegistry<out MutablePolytopicConstruction>
     
+    /**
+     * Companion object for [MutablePolytopicConstruction] interface providing interface-associated functionality.
+     */
     public companion object
 }
 

@@ -172,6 +172,9 @@ public interface Semiring<Number> : CommutativeMonoid<Number> {
     public val powerNumberULong: Power<Number, ULong, Number> get() = Power { base, exponent -> base squaringPower exponent }
     // endregion
     
+    /**
+     * Companion object for [Semiring] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -182,6 +185,9 @@ public interface Semiring<Number> : CommutativeMonoid<Number> {
  */
 @GenerateKoneContextKey
 public interface CommutativeSemiring<Number> : Semiring<Number> {
+    /**
+     * Companion object for [CommutativeSemiring] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -258,5 +264,8 @@ public interface ExtendedSemiring<Number> : Semiring<Number> {
     public val numberMinusNumber: Minus<Number, Number, Number>
     // endregion
     
+    /**
+     * Companion object for [ExtendedSemiring] interface providing interface-associated functionality.
+     */
     public companion object;
 }

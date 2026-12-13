@@ -33,6 +33,9 @@ class SuppliedTypeOfSubstitutionTransformer(
         val suppliedTypes: Map<IrType, IrStatementsBuilder<*>.() -> IrVariable>,
         val localSymbol: IrSymbol?,
     ) {
+        /**
+         * Companion object for [TransformationContext] class providing class-associated functionality.
+         */
         companion object {
             val INIT: TransformationContext get() = TransformationContext(
                 suppliedTypes = emptyMap(),

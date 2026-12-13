@@ -24,6 +24,9 @@ public class LogarithmKey<@Supply Number> : SuppliedTypeRegistryKey<Maybe<Number
 public fun interface LogarithmComputer<Number> : KoneContext {
     public fun Number.logarithm(): Number
     
+    /**
+     * Companion object for [LogarithmComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -32,6 +35,9 @@ public interface LogarithmSoftComputer<Number> : LogarithmComputer<Number> {
     public fun Number.logarithmOrNull(): Number?
     public fun Number.logarithmMaybe(): Maybe<Number>
     
+    /**
+     * Companion object for [LogarithmSoftComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

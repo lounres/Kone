@@ -57,6 +57,9 @@ public expect class BenchmarkConfiguration {
     public val numberOfMeasurements: UInt
     public val mode: BenchmarkModeConfiguration
     
+    /**
+     * Companion object for [BenchmarkConfiguration] class providing class-associated functionality.
+     */
     public companion object;
 }
 

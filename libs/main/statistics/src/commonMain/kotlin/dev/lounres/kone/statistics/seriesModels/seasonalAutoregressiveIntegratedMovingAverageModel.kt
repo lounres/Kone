@@ -31,6 +31,9 @@ public data class SeasonalAutoregressiveMovingIntegratedAverageModelDescription<
 
 @GenerateKoneContextKey
 public fun interface SeasonalAutoregressiveMovingIntegratedAverageModelGenerator<Number> : KoneSeriesModelGenerator<Number, SeasonalAutoregressiveMovingIntegratedAverageModelDescription<Number>> {
+    /**
+     * Companion object for [SeasonalAutoregressiveMovingIntegratedAverageModelGenerator] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -44,5 +47,8 @@ public interface SeasonalAutoregressiveMovingIntegratedAverageModelDescriber<Num
     public val seasonalIntegrationOrder: UInt
     public val seasonalMovingAverageOrder: UInt
     
+    /**
+     * Companion object for [SeasonalAutoregressiveMovingIntegratedAverageModelDescriber] interface providing interface-associated functionality.
+     */
     public companion object;
 }

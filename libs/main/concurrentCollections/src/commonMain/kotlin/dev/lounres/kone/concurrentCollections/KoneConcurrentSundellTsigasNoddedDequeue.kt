@@ -17,6 +17,9 @@ public class KoneConcurrentSundellTsigasNoddedDequeue<Element> {
         tail.prev.store(Node.Link(head))
     }
     
+    /**
+     * Companion object for [KoneConcurrentSundellTsigasNoddedDequeue] class providing class-associated functionality.
+     */
     public companion object {
         @IgnorableReturnValue
         private fun <Element> AtomicReference<Node.Link<Element>?>.checkEqualityAndSet(

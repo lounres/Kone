@@ -23,6 +23,9 @@ public class SineKey<@Supply Number> : SuppliedTypeRegistryKey<Number>() {
 public fun interface SineComputer<Number> : KoneContext {
     public fun Number.sin(): Number
     
+    /**
+     * Companion object for [SineComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

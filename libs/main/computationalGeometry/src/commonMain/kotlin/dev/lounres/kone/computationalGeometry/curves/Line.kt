@@ -19,6 +19,9 @@ public /*value*/ data class Line<out Vector, out Point>(
 ) {
     override fun toString() : String = "Line($start, $direction)"
     
+    /**
+     * Companion object for [Line] class providing class-associated functionality.
+     */
     public companion object
 }
 

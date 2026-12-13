@@ -32,6 +32,9 @@ public fun interface ConvexHullOverRingComputer<in Number, Vector, in Point> : K
         basis: ModuleBasis.Finite<Number, Vector>,
     ): Polytope
     
+    /**
+     * Companion object for [ConvexHullOverRingComputer] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

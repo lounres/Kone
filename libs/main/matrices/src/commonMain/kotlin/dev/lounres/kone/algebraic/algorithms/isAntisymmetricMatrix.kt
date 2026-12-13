@@ -19,6 +19,9 @@ public data object IsAntisymmetricMatrixKey : RegistryKey<Boolean> {
 public fun interface IsAntisymmetricMatrixChecker<out Number, in Matrix : MDList2<Number>> : KoneContext {
     public fun Matrix.isAntisymmetric(): Boolean
     
+    /**
+     * Companion object for [IsAntisymmetricMatrixChecker] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 

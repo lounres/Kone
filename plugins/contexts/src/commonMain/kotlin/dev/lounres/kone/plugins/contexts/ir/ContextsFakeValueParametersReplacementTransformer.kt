@@ -70,6 +70,9 @@ class ContextsFakeValueParametersReplacementTransformer(
         return result
     }
     
+    /**
+     * Companion object for [ContextsFakeValueParametersReplacementTransformer] class providing class-associated functionality.
+     */
     companion object {
         private data class ClassSuperClassesAndTypeRealisation(
             val classSymbol: IrClassSymbol,

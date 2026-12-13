@@ -46,6 +46,9 @@ public class KoneTwoThreeTreeList<Element> internal constructor(
         isDisposed = true
     }
     
+    /**
+     * Companion object for [KoneTwoThreeTreeList] class providing class-associated functionality.
+     */
     public companion object {
         internal val NodeHolder<*>?.size: UInt
             get() = when (this) {

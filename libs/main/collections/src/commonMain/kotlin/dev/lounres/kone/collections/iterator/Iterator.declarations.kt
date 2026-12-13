@@ -69,6 +69,9 @@ public interface KoneIterator<out Element> {
      */
     override fun toString(): String
     
+    /**
+     * Companion object for [KoneIterator] interface providing interface-associated functionality.
+     */
     public companion object
 }
 

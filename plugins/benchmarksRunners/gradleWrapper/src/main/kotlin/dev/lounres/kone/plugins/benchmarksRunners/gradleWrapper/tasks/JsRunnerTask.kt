@@ -22,6 +22,9 @@ public class KoneBenchmarksJsRunnerConfiguration(
     public val configurationName: String,
     private val kotlinCompilation: KotlinJsIrCompilation,
 ) : KoneBenchmarkRunnerConfiguration {
+    /**
+     * Companion object for [KoneBenchmarksJsRunnerConfiguration] class providing class-associated functionality.
+     */
     public companion object {
         public fun namedDomainObjectFactory(kotlinCompilation: KotlinJsIrCompilation): NamedDomainObjectFactory<KoneBenchmarksJsRunnerConfiguration> =
             NamedDomainObjectFactory { KoneBenchmarksJsRunnerConfiguration(it, kotlinCompilation) }

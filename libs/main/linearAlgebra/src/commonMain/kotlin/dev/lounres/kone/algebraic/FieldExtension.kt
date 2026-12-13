@@ -25,5 +25,8 @@ public interface FieldExtension<Number, Vector> : CommutativeAlgebra<Number, Vec
     @KoneContextExclude
     override val vectorDivideULong: Divide<Vector, ULong, Vector> get() = numberDivideULong
     
+    /**
+     * Companion object for [FieldExtension] interface providing interface-associated functionality.
+     */
     public companion object;
 }

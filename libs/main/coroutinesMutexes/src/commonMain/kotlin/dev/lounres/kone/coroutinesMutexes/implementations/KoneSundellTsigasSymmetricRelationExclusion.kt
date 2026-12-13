@@ -24,6 +24,9 @@ public class KoneSundellTsigasSymmetricRelationExclusion<in Element>(
     internal val head: AtomicReference<LockForwardLink<@UnsafeVariance Element>> = AtomicReference(LockForwardLink<Element>(null))
     internal val tail: AtomicReference<LockBackwardLink<@UnsafeVariance Element>> = AtomicReference(LockBackwardLink<Element>(null))
     
+    /**
+     * Companion object for [KoneSundellTsigasSymmetricRelationExclusion] class providing class-associated functionality.
+     */
     public companion object {
         // SetMark for `prev` `Link`
         private fun <Element> DependencyNode<Element>.markPrevLink() {
