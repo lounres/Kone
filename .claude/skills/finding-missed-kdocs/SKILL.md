@@ -58,19 +58,11 @@ then directories like `/libs/util/misc/src/commonMain/kotlin` and like `/plugins
 But directories like `/libs/misc/canvas/src/commonMain/kotlin` and like `/plugins/suppliedTypes/src/commonMain/kotlin` must be ignored
 (because the first one does not satisfy the user's conditions and the second one does not satisfy the conditions above).
 
-To find the files use JetBrains IDE's MCP tools available in the session.
-Otherwise, use common shell utilities (of current shell).
-
 ### Step: Find all Kotlin declarations
 
 Previously found Kotlin code consists of Kotlin files (files with `.kt` extension). Examine these files.
 
-The files contain declarations you should collect.
-
-Use JetBrains IDE's MCP tools available in the session.
-If none of them is applicable for the use case, explicitly say (i.e. print in the output)
-"JetBrains IDE's MCP tools cannot be used for the search. Skipping." before going further
-and then use common shell utilities (of current shell) on the found files using descriptions in "Terminology" section.
+The files contain declarations you should collect. Collect them.
 
 ### Step: Filter the declarations
 
