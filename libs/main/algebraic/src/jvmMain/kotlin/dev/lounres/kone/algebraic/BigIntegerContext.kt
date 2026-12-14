@@ -79,9 +79,6 @@ private data object BigIntegerContext : Reification<BigInteger>, Equality<BigInt
     override val numberRemainderNumber: Remainder<BigInteger, BigInteger, BigInteger> = Remainder { left, right -> left.remainder(right) }
 }
 
-// TODO: KT-11968
-public data object BigIntegerCompanion
-
 public fun Reification.Companion.defaultForBigInteger(): Reification<BigInteger> = BigIntegerContext
 public fun Equality.Companion.defaultForBigInteger(): Equality<BigInteger> = BigIntegerContext
 public fun Order.Companion.defaultForBigInteger(): Order<BigInteger> = BigIntegerContext
