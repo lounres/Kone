@@ -27,6 +27,7 @@ import dev.lounres.kone.multidimensionalCollections.relations.equality
 import dev.lounres.kone.multidimensionalCollections.relations.hashing
 import dev.lounres.kone.multidimensionalCollections.utils.forEachIndexed
 import dev.lounres.kone.multidimensionalCollections.utils.sumOf
+import dev.lounres.kone.relations.Equality
 import dev.lounres.kone.relations.Order
 import dev.lounres.kone.relations.leq
 import dev.lounres.kone.scope
@@ -260,7 +261,7 @@ public class ParlettRecurrence<Number, Matrix : MDList2<ComplexNumber<Number>>>(
         for (blockIndex in this.blockIndices) {
             result[blockIndex]++
         }
-        val actualSize = (UInt.equality()) { result.firstIndexOf(0u) }
+        val actualSize = (Equality.defaultForUInt()) { result.firstIndexOf(0u) }
         return KoneUIntArray.generate(actualSize) { result[it] }
     }
     
