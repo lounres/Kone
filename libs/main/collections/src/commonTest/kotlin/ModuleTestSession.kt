@@ -7,6 +7,9 @@ import de.infix.testBalloon.framework.core.TestCompartment
 import de.infix.testBalloon.framework.core.TestSession
 
 
+/**
+ * Just TestBalloons's [TestSession] that enables concurrent tests execution.
+ */
 class ModuleTestSession : TestSession(
     defaultCompartment = { TestCompartment.Concurrent }
 )
