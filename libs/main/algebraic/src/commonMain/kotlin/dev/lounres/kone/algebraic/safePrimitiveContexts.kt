@@ -24,6 +24,11 @@ import kotlin.math.pow as kpow
 
 // TODO: Add other safe contexts
 
+/**
+ * [Long] context implementing [Reification], [Equality], [Order], [Hashing], and [EuclideanRing].
+ *
+ * Operations are delegated to the default implementations on [Long] with checks that the operations do not overflow.
+ */
 @Suppress("EXTENSION_SHADOWED_BY_MEMBER")
 private data object SafeLongContext: Reification<Long>, Equality<Long>, Order<Long>, Hashing<Long>, EuclideanRing<Long> {
     // region Reification
