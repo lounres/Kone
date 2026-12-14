@@ -483,8 +483,17 @@ public fun Semigroup.Companion.setSafeDefaultForLong() {
     Semigroup.Key<Long>().withImpliedUsingFirst correspondsTo SafeLongContext
 }
 
+/**
+ * [Double] context implementing [Reification], [Equality], [Order], [Hashing], and [Field].
+ *
+ * Operations are delegated to the default implementations on [Double]
+ * with checks that neither `NaN`, `POSITIVE_INFINITY`, nor `NEGATIVE_INFINITY` appears as argument or returned value.
+ */
 @Suppress("EXTENSION_SHADOWED_BY_MEMBER")
 private data object SafeDoubleContext: Reification<Double>, Equality<Double>, Order<Double>, Hashing<Double>, Field<Double> {
+    /**
+     * Checks that receiver is not `NaN`, `POSITIVE_INFINITY`, or `NEGATIVE_INFINITY`.
+     */
     private fun Double.validate() {
         when {
             this.isNaN() -> throw IllegalArgumentException("NaN encountered!")
@@ -493,26 +502,13 @@ private data object SafeDoubleContext: Reification<Double>, Equality<Double>, Or
     }
     
     // region Reification
-    override fun contains(element: Any?): Boolean =
-        if (element is Double) {
-            element.validate()
-            true
-        } else false
+    override fun contains(element: Any?): Boolean = element is Double && element.isFinite()
     override fun reifyMaybe(element: Any?): Maybe<Double> =
-        if (element is Double) {
-            element.validate()
-            Some(element)
-        } else None
+        if (element is Double && element.isFinite()) Some(element) else None
     override fun reifyOrNull(element: Any?): Double? =
-        if (element is Double) {
-            element.validate()
-            element
-        } else null
+        if (element is Double && element.isFinite()) element else null
     override fun reify(element: Any?): Double =
-        if (element is Double) {
-            element.validate()
-            element
-        } else reificationException()
+        if (element is Double && element.isFinite()) element else reificationException()
     // endregion
     
     // region Equality
@@ -753,98 +749,98 @@ private data object SafeDoubleContext: Reification<Double>, Equality<Double>, Or
 }
 
 /**
- * Returns the safe [Double] reification context (a singleton implementing [Reification] for [Double] with NaN/Infinity validation).
+ * Returns the safe [Double] reification context (a singleton implementing [Reification] for [Double] with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation).
  *
  * @return The safe [Reification] context for [Double].
  */
 public fun Reification.Companion.safeDefaultForDouble(): Reification<Double> = SafeDoubleContext
 /**
- * Returns the safe [Double] equality context (a singleton implementing [Equality] for [Double] with NaN/Infinity validation).
+ * Returns the safe [Double] equality context (a singleton implementing [Equality] for [Double] with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation).
  *
  * @return The safe [Equality] context for [Double].
  */
 public fun Equality.Companion.safeDefaultForDouble(): Equality<Double> = SafeDoubleContext
 /**
- * Returns the safe [Double] order context (a singleton implementing [Order] for [Double] with NaN/Infinity validation).
+ * Returns the safe [Double] order context (a singleton implementing [Order] for [Double] with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation).
  *
  * @return The safe [Order] context for [Double].
  */
 public fun Order.Companion.safeDefaultForDouble(): Order<Double> = SafeDoubleContext
 /**
- * Returns the safe [Double] hashing context (a singleton implementing [Hashing] for [Double] with NaN/Infinity validation).
+ * Returns the safe [Double] hashing context (a singleton implementing [Hashing] for [Double] with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation).
  *
  * @return The safe [Hashing] context for [Double].
  */
 public fun Hashing.Companion.safeDefaultForDouble(): Hashing<Double> = SafeDoubleContext
 /**
- * Returns the safe [Double] field context (a singleton implementing [Field] for [Double] with NaN/Infinity validation).
+ * Returns the safe [Double] field context (a singleton implementing [Field] for [Double] with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation).
  *
  * @return The safe [Field] context for [Double].
  */
 public fun Field.Companion.safeDefaultForDouble(): Field<Double> = SafeDoubleContext
 /**
- * Returns the safe [Double] commutative ring context (a singleton implementing [CommutativeRing] for [Double] with NaN/Infinity validation).
+ * Returns the safe [Double] commutative ring context (a singleton implementing [CommutativeRing] for [Double] with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation).
  *
  * @return The safe [CommutativeRing] context for [Double].
  */
 public fun CommutativeRing.Companion.safeDefaultForDouble(): CommutativeRing<Double> = SafeDoubleContext
 /**
- * Returns the safe [Double] ring context (a singleton implementing [Ring] for [Double] with NaN/Infinity validation).
+ * Returns the safe [Double] ring context (a singleton implementing [Ring] for [Double] with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation).
  *
  * @return The safe [Ring] context for [Double].
  */
 public fun Ring.Companion.safeDefaultForDouble(): Ring<Double> = SafeDoubleContext
 /**
- * Returns the safe [Double] commutative semiring context (a singleton implementing [CommutativeSemiring] for [Double] with NaN/Infinity validation).
+ * Returns the safe [Double] commutative semiring context (a singleton implementing [CommutativeSemiring] for [Double] with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation).
  *
  * @return The safe [CommutativeSemiring] context for [Double].
  */
 public fun CommutativeSemiring.Companion.safeDefaultForDouble(): CommutativeSemiring<Double> = SafeDoubleContext
 /**
- * Returns the safe [Double] semiring context (a singleton implementing [Semiring] for [Double] with NaN/Infinity validation).
+ * Returns the safe [Double] semiring context (a singleton implementing [Semiring] for [Double] with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation).
  *
  * @return The safe [Semiring] context for [Double].
  */
 public fun Semiring.Companion.safeDefaultForDouble(): Semiring<Double> = SafeDoubleContext
 /**
- * Returns the safe [Double] commutative group context (a singleton implementing [CommutativeGroup] for [Double] with NaN/Infinity validation).
+ * Returns the safe [Double] commutative group context (a singleton implementing [CommutativeGroup] for [Double] with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation).
  *
  * @return The safe [CommutativeGroup] context for [Double].
  */
 public fun CommutativeGroup.Companion.safeDefaultForDouble(): CommutativeGroup<Double> = SafeDoubleContext
 /**
- * Returns the safe [Double] group context (a singleton implementing [Group] for [Double] with NaN/Infinity validation).
+ * Returns the safe [Double] group context (a singleton implementing [Group] for [Double] with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation).
  *
  * @return The safe [Group] context for [Double].
  */
 public fun Group.Companion.safeDefaultForDouble(): Group<Double> = SafeDoubleContext
 /**
- * Returns the safe [Double] commutative monoid context (a singleton implementing [CommutativeMonoid] for [Double] with NaN/Infinity validation).
+ * Returns the safe [Double] commutative monoid context (a singleton implementing [CommutativeMonoid] for [Double] with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation).
  *
  * @return The safe [CommutativeMonoid] context for [Double].
  */
 public fun CommutativeMonoid.Companion.safeDefaultForDouble(): CommutativeMonoid<Double> = SafeDoubleContext
 /**
- * Returns the safe [Double] monoid context (a singleton implementing [Monoid] for [Double] with NaN/Infinity validation).
+ * Returns the safe [Double] monoid context (a singleton implementing [Monoid] for [Double] with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation).
  *
  * @return The safe [Monoid] context for [Double].
  */
 public fun Monoid.Companion.safeDefaultForDouble(): Monoid<Double> = SafeDoubleContext
 /**
- * Returns the safe [Double] commutative semigroup context (a singleton implementing [CommutativeSemigroup] for [Double] with NaN/Infinity validation).
+ * Returns the safe [Double] commutative semigroup context (a singleton implementing [CommutativeSemigroup] for [Double] with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation).
  *
  * @return The safe [CommutativeSemigroup] context for [Double].
  */
 public fun CommutativeSemigroup.Companion.safeDefaultForDouble(): CommutativeSemigroup<Double> = SafeDoubleContext
 /**
- * Returns the safe [Double] semigroup context (a singleton implementing [Semigroup] for [Double] with NaN/Infinity validation).
+ * Returns the safe [Double] semigroup context (a singleton implementing [Semigroup] for [Double] with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation).
  *
  * @return The safe [Semigroup] context for [Double].
  */
 public fun Semigroup.Companion.safeDefaultForDouble(): Semigroup<Double> = SafeDoubleContext
 
 /**
- * Registers the safe [Reification] context for [Double] (with NaN/Infinity validation) in the given [registry].
+ * Registers the safe [Reification] context for [Double] (with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation) in the given [registry].
  *
  * @param registry The mutable owned provider registry to register the context into.
  */
@@ -853,7 +849,7 @@ public fun Reification.Companion.setSafeDefaultForDouble() {
     Reification.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
- * Registers the safe [Equality] context for [Double] (with NaN/Infinity validation) in the given [registry].
+ * Registers the safe [Equality] context for [Double] (with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation) in the given [registry].
  *
  * @param registry The mutable owned provider registry to register the context into.
  */
@@ -862,7 +858,7 @@ public fun Equality.Companion.setSafeDefaultForDouble() {
     Equality.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
- * Registers the safe [Order] context for [Double] (with NaN/Infinity validation) in the given [registry].
+ * Registers the safe [Order] context for [Double] (with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation) in the given [registry].
  *
  * @param registry The mutable owned provider registry to register the context into.
  */
@@ -871,7 +867,7 @@ public fun Order.Companion.setSafeDefaultForDouble() {
     Order.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
- * Registers the safe [Hashing] context for [Double] (with NaN/Infinity validation) in the given [registry].
+ * Registers the safe [Hashing] context for [Double] (with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation) in the given [registry].
  *
  * @param registry The mutable owned provider registry to register the context into.
  */
@@ -880,7 +876,7 @@ public fun Hashing.Companion.setSafeDefaultForDouble() {
     Hashing.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
- * Registers the safe [Field] context for [Double] (with NaN/Infinity validation) in the given [registry].
+ * Registers the safe [Field] context for [Double] (with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation) in the given [registry].
  *
  * @param registry The mutable owned provider registry to register the context into.
  */
@@ -889,7 +885,7 @@ public fun Field.Companion.setSafeDefaultForDouble() {
     Field.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
- * Registers the safe [CommutativeRing] context for [Double] (with NaN/Infinity validation) in the given [registry].
+ * Registers the safe [CommutativeRing] context for [Double] (with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation) in the given [registry].
  *
  * @param registry The mutable owned provider registry to register the context into.
  */
@@ -898,7 +894,7 @@ public fun CommutativeRing.Companion.setSafeDefaultForDouble() {
     CommutativeRing.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
- * Registers the safe [Ring] context for [Double] (with NaN/Infinity validation) in the given [registry].
+ * Registers the safe [Ring] context for [Double] (with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation) in the given [registry].
  *
  * @param registry The mutable owned provider registry to register the context into.
  */
@@ -907,7 +903,7 @@ public fun Ring.Companion.setSafeDefaultForDouble() {
     Ring.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
- * Registers the safe [CommutativeSemiring] context for [Double] (with NaN/Infinity validation) in the given [registry].
+ * Registers the safe [CommutativeSemiring] context for [Double] (with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation) in the given [registry].
  *
  * @param registry The mutable owned provider registry to register the context into.
  */
@@ -916,7 +912,7 @@ public fun CommutativeSemiring.Companion.setSafeDefaultForDouble() {
     CommutativeSemiring.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
- * Registers the safe [Semiring] context for [Double] (with NaN/Infinity validation) in the given [registry].
+ * Registers the safe [Semiring] context for [Double] (with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation) in the given [registry].
  *
  * @param registry The mutable owned provider registry to register the context into.
  */
@@ -925,7 +921,7 @@ public fun Semiring.Companion.setSafeDefaultForDouble() {
     Semiring.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
- * Registers the safe [CommutativeGroup] context for [Double] (with NaN/Infinity validation) in the given [registry].
+ * Registers the safe [CommutativeGroup] context for [Double] (with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation) in the given [registry].
  *
  * @param registry The mutable owned provider registry to register the context into.
  */
@@ -934,7 +930,7 @@ public fun CommutativeGroup.Companion.setSafeDefaultForDouble() {
     CommutativeGroup.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
- * Registers the safe [Group] context for [Double] (with NaN/Infinity validation) in the given [registry].
+ * Registers the safe [Group] context for [Double] (with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation) in the given [registry].
  *
  * @param registry The mutable owned provider registry to register the context into.
  */
@@ -943,7 +939,7 @@ public fun Group.Companion.setSafeDefaultForDouble() {
     Group.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
- * Registers the safe [CommutativeMonoid] context for [Double] (with NaN/Infinity validation) in the given [registry].
+ * Registers the safe [CommutativeMonoid] context for [Double] (with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation) in the given [registry].
  *
  * @param registry The mutable owned provider registry to register the context into.
  */
@@ -952,7 +948,7 @@ public fun CommutativeMonoid.Companion.setSafeDefaultForDouble() {
     CommutativeMonoid.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
- * Registers the safe [Monoid] context for [Double] (with NaN/Infinity validation) in the given [registry].
+ * Registers the safe [Monoid] context for [Double] (with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation) in the given [registry].
  *
  * @param registry The mutable owned provider registry to register the context into.
  */
@@ -961,7 +957,7 @@ public fun Monoid.Companion.setSafeDefaultForDouble() {
     Monoid.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
- * Registers the safe [CommutativeSemigroup] context for [Double] (with NaN/Infinity validation) in the given [registry].
+ * Registers the safe [CommutativeSemigroup] context for [Double] (with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation) in the given [registry].
  *
  * @param registry The mutable owned provider registry to register the context into.
  */
@@ -970,7 +966,7 @@ public fun CommutativeSemigroup.Companion.setSafeDefaultForDouble() {
     CommutativeSemigroup.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
- * Registers the safe [Semigroup] context for [Double] (with NaN/Infinity validation) in the given [registry].
+ * Registers the safe [Semigroup] context for [Double] (with `NaN`/`POSITIVE_INFINITY`/`NEGATIVE_INFINITY` validation) in the given [registry].
  *
  * @param registry The mutable owned provider registry to register the context into.
  */
