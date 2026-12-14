@@ -120,97 +120,97 @@ private data object ByteContext: Reification<Byte>, Equality<Byte>, Order<Byte>,
  *
  * @return The [Reification] context for [Byte].
  */
-public fun Byte.Companion.reification(): Reification<Byte> = ByteContext
+public fun Reification.Companion.defaultForByte(): Reification<Byte> = ByteContext
 /**
  * Returns the [Byte] equality context (a singleton implementing [Equality] for [Byte]).
  *
  * @return The [Equality] context for [Byte].
  */
-public fun Byte.Companion.equality(): Equality<Byte> = ByteContext
+public fun Equality.Companion.defaultForByte(): Equality<Byte> = ByteContext
 /**
  * Returns the [Byte] order context (a singleton implementing [Order] for [Byte]).
  *
  * @return The [Order] context for [Byte].
  */
-public fun Byte.Companion.order(): Order<Byte> = ByteContext
+public fun Order.Companion.defaultForByte(): Order<Byte> = ByteContext
 /**
  * Returns the [Byte] hashing context (a singleton implementing [Hashing] for [Byte]).
  *
  * @return The [Hashing] context for [Byte].
  */
-public fun Byte.Companion.hashing(): Hashing<Byte> = ByteContext
+public fun Hashing.Companion.defaultForByte(): Hashing<Byte> = ByteContext
 /**
  * Returns the [Byte] euclidean ring context (a singleton implementing [EuclideanRing] for [Byte]).
  *
  * @return The [EuclideanRing] context for [Byte].
  */
-public fun Byte.Companion.euclideanRing(): EuclideanRing<Byte> = ByteContext
+public fun EuclideanRing.Companion.defaultForByte(): EuclideanRing<Byte> = ByteContext
 /**
  * Returns the [Byte] euclidean semiring context (a singleton implementing [EuclideanSemiring] for [Byte]).
  *
  * @return The [EuclideanSemiring] context for [Byte].
  */
-public fun Byte.Companion.euclideanSemiring(): EuclideanSemiring<Byte> = ByteContext
+public fun EuclideanSemiring.Companion.defaultForByte(): EuclideanSemiring<Byte> = ByteContext
 /**
  * Returns the [Byte] commutative ring context (a singleton implementing [CommutativeRing] for [Byte]).
  *
  * @return The [CommutativeRing] context for [Byte].
  */
-public fun Byte.Companion.commutativeRing(): CommutativeRing<Byte> = ByteContext
+public fun CommutativeRing.Companion.defaultForByte(): CommutativeRing<Byte> = ByteContext
 /**
  * Returns the [Byte] ring context (a singleton implementing [Ring] for [Byte]).
  *
  * @return The [Ring] context for [Byte].
  */
-public fun Byte.Companion.ring(): Ring<Byte> = ByteContext
+public fun Ring.Companion.defaultForByte(): Ring<Byte> = ByteContext
 /**
  * Returns the [Byte] commutative semiring context (a singleton implementing [CommutativeSemiring] for [Byte]).
  *
  * @return The [CommutativeSemiring] context for [Byte].
  */
-public fun Byte.Companion.commutativeSemiring(): CommutativeSemiring<Byte> = ByteContext
+public fun CommutativeSemiring.Companion.defaultForByte(): CommutativeSemiring<Byte> = ByteContext
 /**
  * Returns the [Byte] semiring context (a singleton implementing [Semiring] for [Byte]).
  *
  * @return The [Semiring] context for [Byte].
  */
-public fun Byte.Companion.semiring(): Semiring<Byte> = ByteContext
+public fun Semiring.Companion.defaultForByte(): Semiring<Byte> = ByteContext
 /**
  * Returns the [Byte] commutative group context (a singleton implementing [CommutativeGroup] for [Byte]).
  *
  * @return The [CommutativeGroup] context for [Byte].
  */
-public fun Byte.Companion.commutativeGroup(): CommutativeGroup<Byte> = ByteContext
+public fun CommutativeGroup.Companion.defaultForByte(): CommutativeGroup<Byte> = ByteContext
 /**
  * Returns the [Byte] group context (a singleton implementing [Group] for [Byte]).
  *
  * @return The [Group] context for [Byte].
  */
-public fun Byte.Companion.group(): Group<Byte> = ByteContext
+public fun Group.Companion.defaultForByte(): Group<Byte> = ByteContext
 /**
  * Returns the [Byte] commutative monoid context (a singleton implementing [CommutativeMonoid] for [Byte]).
  *
  * @return The [CommutativeMonoid] context for [Byte].
  */
-public fun Byte.Companion.commutativeMonoid(): CommutativeMonoid<Byte> = ByteContext
+public fun CommutativeMonoid.Companion.defaultForByte(): CommutativeMonoid<Byte> = ByteContext
 /**
  * Returns the [Byte] monoid context (a singleton implementing [Monoid] for [Byte]).
  *
  * @return The [Monoid] context for [Byte].
  */
-public fun Byte.Companion.monoid(): Monoid<Byte> = ByteContext
+public fun Monoid.Companion.defaultForByte(): Monoid<Byte> = ByteContext
 /**
  * Returns the [Byte] commutative semigroup context (a singleton implementing [CommutativeSemigroup] for [Byte]).
  *
  * @return The [CommutativeSemigroup] context for [Byte].
  */
-public fun Byte.Companion.commutativeSemigroup(): CommutativeSemigroup<Byte> = ByteContext
+public fun CommutativeSemigroup.Companion.defaultForByte(): CommutativeSemigroup<Byte> = ByteContext
 /**
  * Returns the [Byte] semigroup context (a singleton implementing [Semigroup] for [Byte]).
  *
  * @return The [Semigroup] context for [Byte].
  */
-public fun Byte.Companion.semigroup(): Semigroup<Byte> = ByteContext
+public fun Semigroup.Companion.defaultForByte(): Semigroup<Byte> = ByteContext
 
 /**
  * Registers the [Reification] context for [Byte] in the given [registry].
@@ -218,7 +218,7 @@ public fun Byte.Companion.semigroup(): Semigroup<Byte> = ByteContext
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Byte.Companion.setReification() {
+public fun Reification.Companion.setDefaultForByte() {
     Reification.Key<Byte>().withImpliedUsingFirst correspondsTo ByteContext
 }
 /**
@@ -227,7 +227,7 @@ public fun Byte.Companion.setReification() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Byte.Companion.setEquality() {
+public fun Equality.Companion.setDefaultForByte() {
     Equality.Key<Byte>().withImpliedUsingFirst correspondsTo ByteContext
 }
 /**
@@ -236,7 +236,7 @@ public fun Byte.Companion.setEquality() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Byte.Companion.setOrder() {
+public fun Order.Companion.setDefaultForByte() {
     Order.Key<Byte>().withImpliedUsingFirst correspondsTo ByteContext
 }
 /**
@@ -245,7 +245,7 @@ public fun Byte.Companion.setOrder() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Byte.Companion.setHashing() {
+public fun Hashing.Companion.setDefaultForByte() {
     Hashing.Key<Byte>().withImpliedUsingFirst correspondsTo ByteContext
 }
 /**
@@ -254,7 +254,7 @@ public fun Byte.Companion.setHashing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Byte.Companion.setEuclideanRing() {
+public fun EuclideanRing.Companion.setDefaultForByte() {
     EuclideanRing.Key<Byte>().withImpliedUsingFirst correspondsTo ByteContext
 }
 /**
@@ -263,7 +263,7 @@ public fun Byte.Companion.setEuclideanRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Byte.Companion.setEuclideanSemiring() {
+public fun EuclideanSemiring.Companion.setDefaultForByte() {
     EuclideanSemiring.Key<Byte>().withImpliedUsingFirst correspondsTo ByteContext
 }
 /**
@@ -272,7 +272,7 @@ public fun Byte.Companion.setEuclideanSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Byte.Companion.setCommutativeRing() {
+public fun CommutativeRing.Companion.setDefaultForByte() {
     CommutativeRing.Key<Byte>().withImpliedUsingFirst correspondsTo ByteContext
 }
 /**
@@ -281,7 +281,7 @@ public fun Byte.Companion.setCommutativeRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Byte.Companion.setRing() {
+public fun Ring.Companion.setDefaultForByte() {
     Ring.Key<Byte>().withImpliedUsingFirst correspondsTo ByteContext
 }
 /**
@@ -290,7 +290,7 @@ public fun Byte.Companion.setRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Byte.Companion.setCommutativeSemiring() {
+public fun CommutativeSemiring.Companion.setDefaultForByte() {
     CommutativeSemiring.Key<Byte>().withImpliedUsingFirst correspondsTo ByteContext
 }
 /**
@@ -299,7 +299,7 @@ public fun Byte.Companion.setCommutativeSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Byte.Companion.setSemiring() {
+public fun Semiring.Companion.setDefaultForByte() {
     Semiring.Key<Byte>().withImpliedUsingFirst correspondsTo ByteContext
 }
 /**
@@ -308,7 +308,7 @@ public fun Byte.Companion.setSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Byte.Companion.setCommutativeGroup() {
+public fun CommutativeGroup.Companion.setDefaultForByte() {
     CommutativeGroup.Key<Byte>().withImpliedUsingFirst correspondsTo ByteContext
 }
 /**
@@ -317,7 +317,7 @@ public fun Byte.Companion.setCommutativeGroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Byte.Companion.setGroup() {
+public fun Group.Companion.setDefaultForByte() {
     Group.Key<Byte>().withImpliedUsingFirst correspondsTo ByteContext
 }
 /**
@@ -326,7 +326,7 @@ public fun Byte.Companion.setGroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Byte.Companion.setCommutativeMonoid() {
+public fun CommutativeMonoid.Companion.setDefaultForByte() {
     CommutativeMonoid.Key<Byte>().withImpliedUsingFirst correspondsTo ByteContext
 }
 /**
@@ -335,7 +335,7 @@ public fun Byte.Companion.setCommutativeMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Byte.Companion.setMonoid() {
+public fun Monoid.Companion.setDefaultForByte() {
     Monoid.Key<Byte>().withImpliedUsingFirst correspondsTo ByteContext
 }
 /**
@@ -344,7 +344,7 @@ public fun Byte.Companion.setMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Byte.Companion.setCommutativeSemigroup() {
+public fun CommutativeSemigroup.Companion.setDefaultForByte() {
     CommutativeSemigroup.Key<Byte>().withImpliedUsingFirst correspondsTo ByteContext
 }
 /**
@@ -353,7 +353,7 @@ public fun Byte.Companion.setCommutativeSemigroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Byte.Companion.setSemigroup() {
+public fun Semigroup.Companion.setDefaultForByte() {
     Semigroup.Key<Byte>().withImpliedUsingFirst correspondsTo ByteContext
 }
 
@@ -454,97 +454,97 @@ private data object ShortContext: Reification<Short>, Equality<Short>, Order<Sho
  *
  * @return The [Reification] context for [Short].
  */
-public fun Short.Companion.reification(): Reification<Short> = ShortContext
+public fun Reification.Companion.defaultForShort(): Reification<Short> = ShortContext
 /**
  * Returns the [Short] equality context (a singleton implementing [Equality] for [Short]).
  *
  * @return The [Equality] context for [Short].
  */
-public fun Short.Companion.equality(): Equality<Short> = ShortContext
+public fun Equality.Companion.defaultForShort(): Equality<Short> = ShortContext
 /**
  * Returns the [Short] order context (a singleton implementing [Order] for [Short]).
  *
  * @return The [Order] context for [Short].
  */
-public fun Short.Companion.order(): Order<Short> = ShortContext
+public fun Order.Companion.defaultForShort(): Order<Short> = ShortContext
 /**
  * Returns the [Short] hashing context (a singleton implementing [Hashing] for [Short]).
  *
  * @return The [Hashing] context for [Short].
  */
-public fun Short.Companion.hashing(): Hashing<Short> = ShortContext
+public fun Hashing.Companion.defaultForShort(): Hashing<Short> = ShortContext
 /**
  * Returns the [Short] euclidean ring context (a singleton implementing [EuclideanRing] for [Short]).
  *
  * @return The [EuclideanRing] context for [Short].
  */
-public fun Short.Companion.euclideanRing(): EuclideanRing<Short> = ShortContext
+public fun EuclideanRing.Companion.defaultForShort(): EuclideanRing<Short> = ShortContext
 /**
  * Returns the [Short] euclidean semiring context (a singleton implementing [EuclideanSemiring] for [Short]).
  *
  * @return The [EuclideanSemiring] context for [Short].
  */
-public fun Short.Companion.euclideanSemiring(): EuclideanSemiring<Short> = ShortContext
+public fun EuclideanSemiring.Companion.defaultForShort(): EuclideanSemiring<Short> = ShortContext
 /**
  * Returns the [Short] commutative ring context (a singleton implementing [CommutativeRing] for [Short]).
  *
  * @return The [CommutativeRing] context for [Short].
  */
-public fun Short.Companion.commutativeRing(): CommutativeRing<Short> = ShortContext
+public fun CommutativeRing.Companion.defaultForShort(): CommutativeRing<Short> = ShortContext
 /**
  * Returns the [Short] ring context (a singleton implementing [Ring] for [Short]).
  *
  * @return The [Ring] context for [Short].
  */
-public fun Short.Companion.ring(): Ring<Short> = ShortContext
+public fun Ring.Companion.defaultForShort(): Ring<Short> = ShortContext
 /**
  * Returns the [Short] commutative semiring context (a singleton implementing [CommutativeSemiring] for [Short]).
  *
  * @return The [CommutativeSemiring] context for [Short].
  */
-public fun Short.Companion.commutativeSemiring(): CommutativeSemiring<Short> = ShortContext
+public fun CommutativeSemiring.Companion.defaultForShort(): CommutativeSemiring<Short> = ShortContext
 /**
  * Returns the [Short] semiring context (a singleton implementing [Semiring] for [Short]).
  *
  * @return The [Semiring] context for [Short].
  */
-public fun Short.Companion.semiring(): Semiring<Short> = ShortContext
+public fun Semiring.Companion.defaultForShort(): Semiring<Short> = ShortContext
 /**
  * Returns the [Short] commutative group context (a singleton implementing [CommutativeGroup] for [Short]).
  *
  * @return The [CommutativeGroup] context for [Short].
  */
-public fun Short.Companion.commutativeGroup(): CommutativeGroup<Short> = ShortContext
+public fun CommutativeGroup.Companion.defaultForShort(): CommutativeGroup<Short> = ShortContext
 /**
  * Returns the [Short] group context (a singleton implementing [Group] for [Short]).
  *
  * @return The [Group] context for [Short].
  */
-public fun Short.Companion.group(): Group<Short> = ShortContext
+public fun Group.Companion.defaultForShort(): Group<Short> = ShortContext
 /**
  * Returns the [Short] commutative monoid context (a singleton implementing [CommutativeMonoid] for [Short]).
  *
  * @return The [CommutativeMonoid] context for [Short].
  */
-public fun Short.Companion.commutativeMonoid(): CommutativeMonoid<Short> = ShortContext
+public fun CommutativeMonoid.Companion.defaultForShort(): CommutativeMonoid<Short> = ShortContext
 /**
  * Returns the [Short] monoid context (a singleton implementing [Monoid] for [Short]).
  *
  * @return The [Monoid] context for [Short].
  */
-public fun Short.Companion.monoid(): Monoid<Short> = ShortContext
+public fun Monoid.Companion.defaultForShort(): Monoid<Short> = ShortContext
 /**
  * Returns the [Short] commutative semigroup context (a singleton implementing [CommutativeSemigroup] for [Short]).
  *
  * @return The [CommutativeSemigroup] context for [Short].
  */
-public fun Short.Companion.commutativeSemigroup(): CommutativeSemigroup<Short> = ShortContext
+public fun CommutativeSemigroup.Companion.defaultForShort(): CommutativeSemigroup<Short> = ShortContext
 /**
  * Returns the [Short] semigroup context (a singleton implementing [Semigroup] for [Short]).
  *
  * @return The [Semigroup] context for [Short].
  */
-public fun Short.Companion.semigroup(): Semigroup<Short> = ShortContext
+public fun Semigroup.Companion.defaultForShort(): Semigroup<Short> = ShortContext
 
 /**
  * Registers the [Reification] context for [Short] in the given [registry].
@@ -552,7 +552,7 @@ public fun Short.Companion.semigroup(): Semigroup<Short> = ShortContext
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Short.Companion.setReification() {
+public fun Reification.Companion.setDefaultForShort() {
     Reification.Key<Short>().withImpliedUsingFirst correspondsTo ShortContext
 }
 /**
@@ -561,7 +561,7 @@ public fun Short.Companion.setReification() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Short.Companion.setEquality() {
+public fun Equality.Companion.setDefaultForShort() {
     Equality.Key<Short>().withImpliedUsingFirst correspondsTo ShortContext
 }
 /**
@@ -570,7 +570,7 @@ public fun Short.Companion.setEquality() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Short.Companion.setOrder() {
+public fun Order.Companion.setDefaultForShort() {
     Order.Key<Short>().withImpliedUsingFirst correspondsTo ShortContext
 }
 /**
@@ -579,7 +579,7 @@ public fun Short.Companion.setOrder() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Short.Companion.setHashing() {
+public fun Hashing.Companion.setDefaultForShort() {
     Hashing.Key<Short>().withImpliedUsingFirst correspondsTo ShortContext
 }
 /**
@@ -588,7 +588,7 @@ public fun Short.Companion.setHashing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Short.Companion.setEuclideanRing() {
+public fun EuclideanRing.Companion.setDefaultForShort() {
     EuclideanRing.Key<Short>().withImpliedUsingFirst correspondsTo ShortContext
 }
 /**
@@ -597,7 +597,7 @@ public fun Short.Companion.setEuclideanRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Short.Companion.setEuclideanSemiring() {
+public fun EuclideanSemiring.Companion.setDefaultForShort() {
     EuclideanSemiring.Key<Short>().withImpliedUsingFirst correspondsTo ShortContext
 }
 /**
@@ -606,7 +606,7 @@ public fun Short.Companion.setEuclideanSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Short.Companion.setCommutativeRing() {
+public fun CommutativeRing.Companion.setDefaultForShort() {
     CommutativeRing.Key<Short>().withImpliedUsingFirst correspondsTo ShortContext
 }
 /**
@@ -615,7 +615,7 @@ public fun Short.Companion.setCommutativeRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Short.Companion.setRing() {
+public fun Ring.Companion.setDefaultForShort() {
     Ring.Key<Short>().withImpliedUsingFirst correspondsTo ShortContext
 }
 /**
@@ -624,7 +624,7 @@ public fun Short.Companion.setRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Short.Companion.setCommutativeSemiring() {
+public fun CommutativeSemiring.Companion.setDefaultForShort() {
     CommutativeSemiring.Key<Short>().withImpliedUsingFirst correspondsTo ShortContext
 }
 /**
@@ -633,7 +633,7 @@ public fun Short.Companion.setCommutativeSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Short.Companion.setSemiring() {
+public fun Semiring.Companion.setDefaultForShort() {
     Semiring.Key<Short>().withImpliedUsingFirst correspondsTo ShortContext
 }
 /**
@@ -642,7 +642,7 @@ public fun Short.Companion.setSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Short.Companion.setCommutativeGroup() {
+public fun CommutativeGroup.Companion.setDefaultForShort() {
     CommutativeGroup.Key<Short>().withImpliedUsingFirst correspondsTo ShortContext
 }
 /**
@@ -651,7 +651,7 @@ public fun Short.Companion.setCommutativeGroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Short.Companion.setGroup() {
+public fun Group.Companion.setDefaultForShort() {
     Group.Key<Short>().withImpliedUsingFirst correspondsTo ShortContext
 }
 /**
@@ -660,7 +660,7 @@ public fun Short.Companion.setGroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Short.Companion.setCommutativeMonoid() {
+public fun CommutativeMonoid.Companion.setDefaultForShort() {
     CommutativeMonoid.Key<Short>().withImpliedUsingFirst correspondsTo ShortContext
 }
 /**
@@ -669,7 +669,7 @@ public fun Short.Companion.setCommutativeMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Short.Companion.setMonoid() {
+public fun Monoid.Companion.setDefaultForShort() {
     Monoid.Key<Short>().withImpliedUsingFirst correspondsTo ShortContext
 }
 /**
@@ -678,7 +678,7 @@ public fun Short.Companion.setMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Short.Companion.setCommutativeSemigroup() {
+public fun CommutativeSemigroup.Companion.setDefaultForShort() {
     CommutativeSemigroup.Key<Short>().withImpliedUsingFirst correspondsTo ShortContext
 }
 /**
@@ -687,7 +687,7 @@ public fun Short.Companion.setCommutativeSemigroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Short.Companion.setSemigroup() {
+public fun Semigroup.Companion.setDefaultForShort() {
     Semigroup.Key<Short>().withImpliedUsingFirst correspondsTo ShortContext
 }
 
@@ -788,97 +788,97 @@ private data object IntContext: Reification<Int>, Equality<Int>, Order<Int>, Has
  *
  * @return The [Reification] context for [Int].
  */
-public fun Int.Companion.reification(): Reification<Int> = IntContext
+public fun Reification.Companion.defaultForInt(): Reification<Int> = IntContext
 /**
  * Returns the [Int] equality context (a singleton implementing [Equality] for [Int]).
  *
  * @return The [Equality] context for [Int].
  */
-public fun Int.Companion.equality(): Equality<Int> = IntContext
+public fun Equality.Companion.defaultForInt(): Equality<Int> = IntContext
 /**
  * Returns the [Int] order context (a singleton implementing [Order] for [Int]).
  *
  * @return The [Order] context for [Int].
  */
-public fun Int.Companion.order(): Order<Int> = IntContext
+public fun Order.Companion.defaultForInt(): Order<Int> = IntContext
 /**
  * Returns the [Int] hashing context (a singleton implementing [Hashing] for [Int]).
  *
  * @return The [Hashing] context for [Int].
  */
-public fun Int.Companion.hashing(): Hashing<Int> = IntContext
+public fun Hashing.Companion.defaultForInt(): Hashing<Int> = IntContext
 /**
  * Returns the [Int] euclidean ring context (a singleton implementing [EuclideanRing] for [Int]).
  *
  * @return The [EuclideanRing] context for [Int].
  */
-public fun Int.Companion.euclideanRing(): EuclideanRing<Int> = IntContext
+public fun EuclideanRing.Companion.defaultForInt(): EuclideanRing<Int> = IntContext
 /**
  * Returns the [Int] euclidean semiring context (a singleton implementing [EuclideanSemiring] for [Int]).
  *
  * @return The [EuclideanSemiring] context for [Int].
  */
-public fun Int.Companion.euclideanSemiring(): EuclideanSemiring<Int> = IntContext
+public fun EuclideanSemiring.Companion.defaultForInt(): EuclideanSemiring<Int> = IntContext
 /**
  * Returns the [Int] commutative ring context (a singleton implementing [CommutativeRing] for [Int]).
  *
  * @return The [CommutativeRing] context for [Int].
  */
-public fun Int.Companion.commutativeRing(): CommutativeRing<Int> = IntContext
+public fun CommutativeRing.Companion.defaultForInt(): CommutativeRing<Int> = IntContext
 /**
  * Returns the [Int] ring context (a singleton implementing [Ring] for [Int]).
  *
  * @return The [Ring] context for [Int].
  */
-public fun Int.Companion.ring(): Ring<Int> = IntContext
+public fun Ring.Companion.defaultForInt(): Ring<Int> = IntContext
 /**
  * Returns the [Int] commutative semiring context (a singleton implementing [CommutativeSemiring] for [Int]).
  *
  * @return The [CommutativeSemiring] context for [Int].
  */
-public fun Int.Companion.commutativeSemiring(): CommutativeSemiring<Int> = IntContext
+public fun CommutativeSemiring.Companion.defaultForInt(): CommutativeSemiring<Int> = IntContext
 /**
  * Returns the [Int] semiring context (a singleton implementing [Semiring] for [Int]).
  *
  * @return The [Semiring] context for [Int].
  */
-public fun Int.Companion.semiring(): Semiring<Int> = IntContext
+public fun Semiring.Companion.defaultForInt(): Semiring<Int> = IntContext
 /**
  * Returns the [Int] commutative group context (a singleton implementing [CommutativeGroup] for [Int]).
  *
  * @return The [CommutativeGroup] context for [Int].
  */
-public fun Int.Companion.commutativeGroup(): CommutativeGroup<Int> = IntContext
+public fun CommutativeGroup.Companion.defaultForInt(): CommutativeGroup<Int> = IntContext
 /**
  * Returns the [Int] group context (a singleton implementing [Group] for [Int]).
  *
  * @return The [Group] context for [Int].
  */
-public fun Int.Companion.group(): Group<Int> = IntContext
+public fun Group.Companion.defaultForInt(): Group<Int> = IntContext
 /**
  * Returns the [Int] commutative monoid context (a singleton implementing [CommutativeMonoid] for [Int]).
  *
  * @return The [CommutativeMonoid] context for [Int].
  */
-public fun Int.Companion.commutativeMonoid(): CommutativeMonoid<Int> = IntContext
+public fun CommutativeMonoid.Companion.defaultForInt(): CommutativeMonoid<Int> = IntContext
 /**
  * Returns the [Int] monoid context (a singleton implementing [Monoid] for [Int]).
  *
  * @return The [Monoid] context for [Int].
  */
-public fun Int.Companion.monoid(): Monoid<Int> = IntContext
+public fun Monoid.Companion.defaultForInt(): Monoid<Int> = IntContext
 /**
  * Returns the [Int] commutative semigroup context (a singleton implementing [CommutativeSemigroup] for [Int]).
  *
  * @return The [CommutativeSemigroup] context for [Int].
  */
-public fun Int.Companion.commutativeSemigroup(): CommutativeSemigroup<Int> = IntContext
+public fun CommutativeSemigroup.Companion.defaultForInt(): CommutativeSemigroup<Int> = IntContext
 /**
  * Returns the [Int] semigroup context (a singleton implementing [Semigroup] for [Int]).
  *
  * @return The [Semigroup] context for [Int].
  */
-public fun Int.Companion.semigroup(): Semigroup<Int> = IntContext
+public fun Semigroup.Companion.defaultForInt(): Semigroup<Int> = IntContext
 
 /**
  * Registers the [Reification] context for [Int] in the given [registry].
@@ -886,7 +886,7 @@ public fun Int.Companion.semigroup(): Semigroup<Int> = IntContext
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Int.Companion.setReification() {
+public fun Reification.Companion.setDefaultForInt() {
     Reification.Key<Int>().withImpliedUsingFirst correspondsTo IntContext
 }
 /**
@@ -895,7 +895,7 @@ public fun Int.Companion.setReification() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Int.Companion.setEquality() {
+public fun Equality.Companion.setDefaultForInt() {
     Equality.Key<Int>().withImpliedUsingFirst correspondsTo IntContext
 }
 /**
@@ -904,7 +904,7 @@ public fun Int.Companion.setEquality() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Int.Companion.setOrder() {
+public fun Order.Companion.setDefaultForInt() {
     Order.Key<Int>().withImpliedUsingFirst correspondsTo IntContext
 }
 /**
@@ -913,7 +913,7 @@ public fun Int.Companion.setOrder() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Int.Companion.setHashing() {
+public fun Hashing.Companion.setDefaultForInt() {
     Hashing.Key<Int>().withImpliedUsingFirst correspondsTo IntContext
 }
 /**
@@ -922,7 +922,7 @@ public fun Int.Companion.setHashing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Int.Companion.setEuclideanRing() {
+public fun EuclideanRing.Companion.setDefaultForInt() {
     EuclideanRing.Key<Int>().withImpliedUsingFirst correspondsTo IntContext
 }
 /**
@@ -931,7 +931,7 @@ public fun Int.Companion.setEuclideanRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Int.Companion.setEuclideanSemiring() {
+public fun EuclideanSemiring.Companion.setDefaultForInt() {
     EuclideanSemiring.Key<Int>().withImpliedUsingFirst correspondsTo IntContext
 }
 /**
@@ -940,7 +940,7 @@ public fun Int.Companion.setEuclideanSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Int.Companion.setCommutativeRing() {
+public fun CommutativeRing.Companion.setDefaultForInt() {
     CommutativeRing.Key<Int>().withImpliedUsingFirst correspondsTo IntContext
 }
 /**
@@ -949,7 +949,7 @@ public fun Int.Companion.setCommutativeRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Int.Companion.setRing() {
+public fun Ring.Companion.setDefaultForInt() {
     Ring.Key<Int>().withImpliedUsingFirst correspondsTo IntContext
 }
 /**
@@ -958,7 +958,7 @@ public fun Int.Companion.setRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Int.Companion.setCommutativeSemiring() {
+public fun CommutativeSemiring.Companion.setDefaultForInt() {
     CommutativeSemiring.Key<Int>().withImpliedUsingFirst correspondsTo IntContext
 }
 /**
@@ -967,7 +967,7 @@ public fun Int.Companion.setCommutativeSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Int.Companion.setSemiring() {
+public fun Semiring.Companion.setDefaultForInt() {
     Semiring.Key<Int>().withImpliedUsingFirst correspondsTo IntContext
 }
 /**
@@ -976,7 +976,7 @@ public fun Int.Companion.setSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Int.Companion.setCommutativeGroup() {
+public fun CommutativeGroup.Companion.setDefaultForInt() {
     CommutativeGroup.Key<Int>().withImpliedUsingFirst correspondsTo IntContext
 }
 /**
@@ -985,7 +985,7 @@ public fun Int.Companion.setCommutativeGroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Int.Companion.setGroup() {
+public fun Group.Companion.setDefaultForInt() {
     Group.Key<Int>().withImpliedUsingFirst correspondsTo IntContext
 }
 /**
@@ -994,7 +994,7 @@ public fun Int.Companion.setGroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Int.Companion.setCommutativeMonoid() {
+public fun CommutativeMonoid.Companion.setDefaultForInt() {
     CommutativeMonoid.Key<Int>().withImpliedUsingFirst correspondsTo IntContext
 }
 /**
@@ -1003,7 +1003,7 @@ public fun Int.Companion.setCommutativeMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Int.Companion.setMonoid() {
+public fun Monoid.Companion.setDefaultForInt() {
     Monoid.Key<Int>().withImpliedUsingFirst correspondsTo IntContext
 }
 /**
@@ -1012,7 +1012,7 @@ public fun Int.Companion.setMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Int.Companion.setCommutativeSemigroup() {
+public fun CommutativeSemigroup.Companion.setDefaultForInt() {
     CommutativeSemigroup.Key<Int>().withImpliedUsingFirst correspondsTo IntContext
 }
 /**
@@ -1021,7 +1021,7 @@ public fun Int.Companion.setCommutativeSemigroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Int.Companion.setSemigroup() {
+public fun Semigroup.Companion.setDefaultForInt() {
     Semigroup.Key<Int>().withImpliedUsingFirst correspondsTo IntContext
 }
 
@@ -1122,97 +1122,97 @@ private data object LongContext: Reification<Long>, Equality<Long>, Order<Long>,
  *
  * @return The [Reification] context for [Long].
  */
-public fun Long.Companion.reification(): Reification<Long> = LongContext
+public fun Reification.Companion.defaultForLong(): Reification<Long> = LongContext
 /**
  * Returns the [Long] equality context (a singleton implementing [Equality] for [Long]).
  *
  * @return The [Equality] context for [Long].
  */
-public fun Long.Companion.equality(): Equality<Long> = LongContext
+public fun Equality.Companion.defaultForLong(): Equality<Long> = LongContext
 /**
  * Returns the [Long] order context (a singleton implementing [Order] for [Long]).
  *
  * @return The [Order] context for [Long].
  */
-public fun Long.Companion.order(): Order<Long> = LongContext
+public fun Order.Companion.defaultForLong(): Order<Long> = LongContext
 /**
  * Returns the [Long] hashing context (a singleton implementing [Hashing] for [Long]).
  *
  * @return The [Hashing] context for [Long].
  */
-public fun Long.Companion.hashing(): Hashing<Long> = LongContext
+public fun Hashing.Companion.defaultForLong(): Hashing<Long> = LongContext
 /**
  * Returns the [Long] euclidean ring context (a singleton implementing [EuclideanRing] for [Long]).
  *
  * @return The [EuclideanRing] context for [Long].
  */
-public fun Long.Companion.euclideanRing(): EuclideanRing<Long> = LongContext
+public fun EuclideanRing.Companion.defaultForLong(): EuclideanRing<Long> = LongContext
 /**
  * Returns the [Long] euclidean semiring context (a singleton implementing [EuclideanSemiring] for [Long]).
  *
  * @return The [EuclideanSemiring] context for [Long].
  */
-public fun Long.Companion.euclideanSemiring(): EuclideanSemiring<Long> = LongContext
+public fun EuclideanSemiring.Companion.defaultForLong(): EuclideanSemiring<Long> = LongContext
 /**
  * Returns the [Long] commutative ring context (a singleton implementing [CommutativeRing] for [Long]).
  *
  * @return The [CommutativeRing] context for [Long].
  */
-public fun Long.Companion.commutativeRing(): CommutativeRing<Long> = LongContext
+public fun CommutativeRing.Companion.defaultForLong(): CommutativeRing<Long> = LongContext
 /**
  * Returns the [Long] ring context (a singleton implementing [Ring] for [Long]).
  *
  * @return The [Ring] context for [Long].
  */
-public fun Long.Companion.ring(): Ring<Long> = LongContext
+public fun Ring.Companion.defaultForLong(): Ring<Long> = LongContext
 /**
  * Returns the [Long] commutative semiring context (a singleton implementing [CommutativeSemiring] for [Long]).
  *
  * @return The [CommutativeSemiring] context for [Long].
  */
-public fun Long.Companion.commutativeSemiring(): CommutativeSemiring<Long> = LongContext
+public fun CommutativeSemiring.Companion.defaultForLong(): CommutativeSemiring<Long> = LongContext
 /**
  * Returns the [Long] semiring context (a singleton implementing [Semiring] for [Long]).
  *
  * @return The [Semiring] context for [Long].
  */
-public fun Long.Companion.semiring(): Semiring<Long> = LongContext
+public fun Semiring.Companion.defaultForLong(): Semiring<Long> = LongContext
 /**
  * Returns the [Long] commutative group context (a singleton implementing [CommutativeGroup] for [Long]).
  *
  * @return The [CommutativeGroup] context for [Long].
  */
-public fun Long.Companion.commutativeGroup(): CommutativeGroup<Long> = LongContext
+public fun CommutativeGroup.Companion.defaultForLong(): CommutativeGroup<Long> = LongContext
 /**
  * Returns the [Long] group context (a singleton implementing [Group] for [Long]).
  *
  * @return The [Group] context for [Long].
  */
-public fun Long.Companion.group(): Group<Long> = LongContext
+public fun Group.Companion.defaultForLong(): Group<Long> = LongContext
 /**
  * Returns the [Long] commutative monoid context (a singleton implementing [CommutativeMonoid] for [Long]).
  *
  * @return The [CommutativeMonoid] context for [Long].
  */
-public fun Long.Companion.commutativeMonoid(): CommutativeMonoid<Long> = LongContext
+public fun CommutativeMonoid.Companion.defaultForLong(): CommutativeMonoid<Long> = LongContext
 /**
  * Returns the [Long] monoid context (a singleton implementing [Monoid] for [Long]).
  *
  * @return The [Monoid] context for [Long].
  */
-public fun Long.Companion.monoid(): Monoid<Long> = LongContext
+public fun Monoid.Companion.defaultForLong(): Monoid<Long> = LongContext
 /**
  * Returns the [Long] commutative semigroup context (a singleton implementing [CommutativeSemigroup] for [Long]).
  *
  * @return The [CommutativeSemigroup] context for [Long].
  */
-public fun Long.Companion.commutativeSemigroup(): CommutativeSemigroup<Long> = LongContext
+public fun CommutativeSemigroup.Companion.defaultForLong(): CommutativeSemigroup<Long> = LongContext
 /**
  * Returns the [Long] semigroup context (a singleton implementing [Semigroup] for [Long]).
  *
  * @return The [Semigroup] context for [Long].
  */
-public fun Long.Companion.semigroup(): Semigroup<Long> = LongContext
+public fun Semigroup.Companion.defaultForLong(): Semigroup<Long> = LongContext
 
 /**
  * Registers the [Reification] context for [Long] in the given [registry].
@@ -1220,7 +1220,7 @@ public fun Long.Companion.semigroup(): Semigroup<Long> = LongContext
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setReification() {
+public fun Reification.Companion.setDefaultForLong() {
     Reification.Key<Long>().withImpliedUsingFirst correspondsTo LongContext
 }
 /**
@@ -1229,7 +1229,7 @@ public fun Long.Companion.setReification() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setEquality() {
+public fun Equality.Companion.setDefaultForLong() {
     Equality.Key<Long>().withImpliedUsingFirst correspondsTo LongContext
 }
 /**
@@ -1238,7 +1238,7 @@ public fun Long.Companion.setEquality() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setOrder() {
+public fun Order.Companion.setDefaultForLong() {
     Order.Key<Long>().withImpliedUsingFirst correspondsTo LongContext
 }
 /**
@@ -1247,7 +1247,7 @@ public fun Long.Companion.setOrder() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setHashing() {
+public fun Hashing.Companion.setDefaultForLong() {
     Hashing.Key<Long>().withImpliedUsingFirst correspondsTo LongContext
 }
 /**
@@ -1256,7 +1256,7 @@ public fun Long.Companion.setHashing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setEuclideanRing() {
+public fun EuclideanRing.Companion.setDefaultForLong() {
     EuclideanRing.Key<Long>().withImpliedUsingFirst correspondsTo LongContext
 }
 /**
@@ -1265,7 +1265,7 @@ public fun Long.Companion.setEuclideanRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setEuclideanSemiring() {
+public fun EuclideanSemiring.Companion.setDefaultForLong() {
     EuclideanSemiring.Key<Long>().withImpliedUsingFirst correspondsTo LongContext
 }
 /**
@@ -1274,7 +1274,7 @@ public fun Long.Companion.setEuclideanSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setCommutativeRing() {
+public fun CommutativeRing.Companion.setDefaultForLong() {
     CommutativeRing.Key<Long>().withImpliedUsingFirst correspondsTo LongContext
 }
 /**
@@ -1283,7 +1283,7 @@ public fun Long.Companion.setCommutativeRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setRing() {
+public fun Ring.Companion.setDefaultForLong() {
     Ring.Key<Long>().withImpliedUsingFirst correspondsTo LongContext
 }
 /**
@@ -1292,7 +1292,7 @@ public fun Long.Companion.setRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setCommutativeSemiring() {
+public fun CommutativeSemiring.Companion.setDefaultForLong() {
     CommutativeSemiring.Key<Long>().withImpliedUsingFirst correspondsTo LongContext
 }
 /**
@@ -1301,7 +1301,7 @@ public fun Long.Companion.setCommutativeSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSemiring() {
+public fun Semiring.Companion.setDefaultForLong() {
     Semiring.Key<Long>().withImpliedUsingFirst correspondsTo LongContext
 }
 /**
@@ -1310,7 +1310,7 @@ public fun Long.Companion.setSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setCommutativeGroup() {
+public fun CommutativeGroup.Companion.setDefaultForLong() {
     CommutativeGroup.Key<Long>().withImpliedUsingFirst correspondsTo LongContext
 }
 /**
@@ -1319,7 +1319,7 @@ public fun Long.Companion.setCommutativeGroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setGroup() {
+public fun Group.Companion.setDefaultForLong() {
     Group.Key<Long>().withImpliedUsingFirst correspondsTo LongContext
 }
 /**
@@ -1328,7 +1328,7 @@ public fun Long.Companion.setGroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setCommutativeMonoid() {
+public fun CommutativeMonoid.Companion.setDefaultForLong() {
     CommutativeMonoid.Key<Long>().withImpliedUsingFirst correspondsTo LongContext
 }
 /**
@@ -1337,7 +1337,7 @@ public fun Long.Companion.setCommutativeMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setMonoid() {
+public fun Monoid.Companion.setDefaultForLong() {
     Monoid.Key<Long>().withImpliedUsingFirst correspondsTo LongContext
 }
 /**
@@ -1346,7 +1346,7 @@ public fun Long.Companion.setMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setCommutativeSemigroup() {
+public fun CommutativeSemigroup.Companion.setDefaultForLong() {
     CommutativeSemigroup.Key<Long>().withImpliedUsingFirst correspondsTo LongContext
 }
 /**
@@ -1355,7 +1355,7 @@ public fun Long.Companion.setCommutativeSemigroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSemigroup() {
+public fun Semigroup.Companion.setDefaultForLong() {
     Semigroup.Key<Long>().withImpliedUsingFirst correspondsTo LongContext
 }
 
@@ -1433,67 +1433,67 @@ private data object UByteContext: Reification<UByte>, Equality<UByte>, Order<UBy
  *
  * @return The [Reification] context for [UByte].
  */
-public fun UByte.Companion.reification(): Reification<UByte> = UByteContext
+public fun Reification.Companion.defaultForUByte(): Reification<UByte> = UByteContext
 /**
  * Returns the [UByte] equality context (a singleton implementing [Equality] for [UByte]).
  *
  * @return The [Equality] context for [UByte].
  */
-public fun UByte.Companion.equality(): Equality<UByte> = UByteContext
+public fun Equality.Companion.defaultForUByte(): Equality<UByte> = UByteContext
 /**
  * Returns the [UByte] order context (a singleton implementing [Order] for [UByte]).
  *
  * @return The [Order] context for [UByte].
  */
-public fun UByte.Companion.order(): Order<UByte> = UByteContext
+public fun Order.Companion.defaultForUByte(): Order<UByte> = UByteContext
 /**
  * Returns the [UByte] hashing context (a singleton implementing [Hashing] for [UByte]).
  *
  * @return The [Hashing] context for [UByte].
  */
-public fun UByte.Companion.hashing(): Hashing<UByte> = UByteContext
+public fun Hashing.Companion.defaultForUByte(): Hashing<UByte> = UByteContext
 /**
  * Returns the [UByte] euclidean semiring context (a singleton implementing [EuclideanSemiring] for [UByte]).
  *
  * @return The [EuclideanSemiring] context for [UByte].
  */
-public fun UByte.Companion.euclideanSemiring(): EuclideanSemiring<UByte> = UByteContext
+public fun EuclideanSemiring.Companion.defaultForUByte(): EuclideanSemiring<UByte> = UByteContext
 /**
  * Returns the [UByte] commutative semiring context (a singleton implementing [CommutativeSemiring] for [UByte]).
  *
  * @return The [CommutativeSemiring] context for [UByte].
  */
-public fun UByte.Companion.commutativeSemiring(): CommutativeSemiring<UByte> = UByteContext
+public fun CommutativeSemiring.Companion.defaultForUByte(): CommutativeSemiring<UByte> = UByteContext
 /**
  * Returns the [UByte] semiring context (a singleton implementing [Semiring] for [UByte]).
  *
  * @return The [Semiring] context for [UByte].
  */
-public fun UByte.Companion.semiring(): Semiring<UByte> = UByteContext
+public fun Semiring.Companion.defaultForUByte(): Semiring<UByte> = UByteContext
 /**
  * Returns the [UByte] commutative monoid context (a singleton implementing [CommutativeMonoid] for [UByte]).
  *
  * @return The [CommutativeMonoid] context for [UByte].
  */
-public fun UByte.Companion.commutativeMonoid(): CommutativeMonoid<UByte> = UByteContext
+public fun CommutativeMonoid.Companion.defaultForUByte(): CommutativeMonoid<UByte> = UByteContext
 /**
  * Returns the [UByte] monoid context (a singleton implementing [Monoid] for [UByte]).
  *
  * @return The [Monoid] context for [UByte].
  */
-public fun UByte.Companion.monoid(): Monoid<UByte> = UByteContext
+public fun Monoid.Companion.defaultForUByte(): Monoid<UByte> = UByteContext
 /**
  * Returns the [UByte] commutative semigroup context (a singleton implementing [CommutativeSemigroup] for [UByte]).
  *
  * @return The [CommutativeSemigroup] context for [UByte].
  */
-public fun UByte.Companion.commutativeSemigroup(): CommutativeSemigroup<UByte> = UByteContext
+public fun CommutativeSemigroup.Companion.defaultForUByte(): CommutativeSemigroup<UByte> = UByteContext
 /**
  * Returns the [UByte] semigroup context (a singleton implementing [Semigroup] for [UByte]).
  *
  * @return The [Semigroup] context for [UByte].
  */
-public fun UByte.Companion.semigroup(): Semigroup<UByte> = UByteContext
+public fun Semigroup.Companion.defaultForUByte(): Semigroup<UByte> = UByteContext
 
 /**
  * Registers the [Reification] context for [UByte] in the given [registry].
@@ -1501,7 +1501,7 @@ public fun UByte.Companion.semigroup(): Semigroup<UByte> = UByteContext
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UByte.Companion.setReification() {
+public fun Reification.Companion.setDefaultForUByte() {
     Reification.Key<UByte>().withImpliedUsingFirst correspondsTo UByteContext
 }
 /**
@@ -1510,7 +1510,7 @@ public fun UByte.Companion.setReification() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UByte.Companion.setEquality() {
+public fun Equality.Companion.setDefaultForUByte() {
     Equality.Key<UByte>().withImpliedUsingFirst correspondsTo UByteContext
 }
 /**
@@ -1519,7 +1519,7 @@ public fun UByte.Companion.setEquality() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UByte.Companion.setOrder() {
+public fun Order.Companion.setDefaultForUByte() {
     Order.Key<UByte>().withImpliedUsingFirst correspondsTo UByteContext
 }
 /**
@@ -1528,7 +1528,7 @@ public fun UByte.Companion.setOrder() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UByte.Companion.setHashing() {
+public fun Hashing.Companion.setDefaultForUByte() {
     Hashing.Key<UByte>().withImpliedUsingFirst correspondsTo UByteContext
 }
 /**
@@ -1537,7 +1537,7 @@ public fun UByte.Companion.setHashing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UByte.Companion.setEuclideanSemiring() {
+public fun EuclideanSemiring.Companion.setDefaultForUByte() {
     EuclideanSemiring.Key<UByte>().withImpliedUsingFirst correspondsTo UByteContext
 }
 /**
@@ -1546,7 +1546,7 @@ public fun UByte.Companion.setEuclideanSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UByte.Companion.setCommutativeSemiring() {
+public fun CommutativeSemiring.Companion.setDefaultForUByte() {
     CommutativeSemiring.Key<UByte>().withImpliedUsingFirst correspondsTo UByteContext
 }
 /**
@@ -1555,7 +1555,7 @@ public fun UByte.Companion.setCommutativeSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UByte.Companion.setSemiring() {
+public fun Semiring.Companion.setDefaultForUByte() {
     Semiring.Key<UByte>().withImpliedUsingFirst correspondsTo UByteContext
 }
 /**
@@ -1564,7 +1564,7 @@ public fun UByte.Companion.setSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UByte.Companion.setCommutativeMonoid() {
+public fun CommutativeMonoid.Companion.setDefaultForUByte() {
     CommutativeMonoid.Key<UByte>().withImpliedUsingFirst correspondsTo UByteContext
 }
 /**
@@ -1573,7 +1573,7 @@ public fun UByte.Companion.setCommutativeMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UByte.Companion.setMonoid() {
+public fun Monoid.Companion.setDefaultForUByte() {
     Monoid.Key<UByte>().withImpliedUsingFirst correspondsTo UByteContext
 }
 /**
@@ -1582,7 +1582,7 @@ public fun UByte.Companion.setMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UByte.Companion.setCommutativeSemigroup() {
+public fun CommutativeSemigroup.Companion.setDefaultForUByte() {
     CommutativeSemigroup.Key<UByte>().withImpliedUsingFirst correspondsTo UByteContext
 }
 /**
@@ -1591,7 +1591,7 @@ public fun UByte.Companion.setCommutativeSemigroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UByte.Companion.setSemigroup() {
+public fun Semigroup.Companion.setDefaultForUByte() {
     Semigroup.Key<UByte>().withImpliedUsingFirst correspondsTo UByteContext
 }
 
@@ -1669,67 +1669,67 @@ private data object UShortContext: Reification<UShort>, Equality<UShort>, Order<
  *
  * @return The [Reification] context for [UShort].
  */
-public fun UShort.Companion.reification(): Reification<UShort> = UShortContext
+public fun Reification.Companion.defaultForUShort(): Reification<UShort> = UShortContext
 /**
  * Returns the [UShort] equality context (a singleton implementing [Equality] for [UShort]).
  *
  * @return The [Equality] context for [UShort].
  */
-public fun UShort.Companion.equality(): Equality<UShort> = UShortContext
+public fun Equality.Companion.defaultForUShort(): Equality<UShort> = UShortContext
 /**
  * Returns the [UShort] order context (a singleton implementing [Order] for [UShort]).
  *
  * @return The [Order] context for [UShort].
  */
-public fun UShort.Companion.order(): Order<UShort> = UShortContext
+public fun Order.Companion.defaultForUShort(): Order<UShort> = UShortContext
 /**
  * Returns the [UShort] hashing context (a singleton implementing [Hashing] for [UShort]).
  *
  * @return The [Hashing] context for [UShort].
  */
-public fun UShort.Companion.hashing(): Hashing<UShort> = UShortContext
+public fun Hashing.Companion.defaultForUShort(): Hashing<UShort> = UShortContext
 /**
  * Returns the [UShort] euclidean semiring context (a singleton implementing [EuclideanSemiring] for [UShort]).
  *
  * @return The [EuclideanSemiring] context for [UShort].
  */
-public fun UShort.Companion.euclideanSemiring(): EuclideanSemiring<UShort> = UShortContext
+public fun EuclideanSemiring.Companion.defaultForUShort(): EuclideanSemiring<UShort> = UShortContext
 /**
  * Returns the [UShort] commutative semiring context (a singleton implementing [CommutativeSemiring] for [UShort]).
  *
  * @return The [CommutativeSemiring] context for [UShort].
  */
-public fun UShort.Companion.commutativeSemiring(): CommutativeSemiring<UShort> = UShortContext
+public fun CommutativeSemiring.Companion.defaultForUShort(): CommutativeSemiring<UShort> = UShortContext
 /**
  * Returns the [UShort] semiring context (a singleton implementing [Semiring] for [UShort]).
  *
  * @return The [Semiring] context for [UShort].
  */
-public fun UShort.Companion.semiring(): Semiring<UShort> = UShortContext
+public fun Semiring.Companion.defaultForUShort(): Semiring<UShort> = UShortContext
 /**
  * Returns the [UShort] commutative monoid context (a singleton implementing [CommutativeMonoid] for [UShort]).
  *
  * @return The [CommutativeMonoid] context for [UShort].
  */
-public fun UShort.Companion.commutativeMonoid(): CommutativeMonoid<UShort> = UShortContext
+public fun CommutativeMonoid.Companion.defaultForUShort(): CommutativeMonoid<UShort> = UShortContext
 /**
  * Returns the [UShort] monoid context (a singleton implementing [Monoid] for [UShort]).
  *
  * @return The [Monoid] context for [UShort].
  */
-public fun UShort.Companion.monoid(): Monoid<UShort> = UShortContext
+public fun Monoid.Companion.defaultForUShort(): Monoid<UShort> = UShortContext
 /**
  * Returns the [UShort] commutative semigroup context (a singleton implementing [CommutativeSemigroup] for [UShort]).
  *
  * @return The [CommutativeSemigroup] context for [UShort].
  */
-public fun UShort.Companion.commutativeSemigroup(): CommutativeSemigroup<UShort> = UShortContext
+public fun CommutativeSemigroup.Companion.defaultForUShort(): CommutativeSemigroup<UShort> = UShortContext
 /**
  * Returns the [UShort] semigroup context (a singleton implementing [Semigroup] for [UShort]).
  *
  * @return The [Semigroup] context for [UShort].
  */
-public fun UShort.Companion.semigroup(): Semigroup<UShort> = UShortContext
+public fun Semigroup.Companion.defaultForUShort(): Semigroup<UShort> = UShortContext
 
 /**
  * Registers the [Reification] context for [UShort] in the given [registry].
@@ -1737,7 +1737,7 @@ public fun UShort.Companion.semigroup(): Semigroup<UShort> = UShortContext
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UShort.Companion.setReification() {
+public fun Reification.Companion.setDefaultForUShort() {
     Reification.Key<UShort>().withImpliedUsingFirst correspondsTo UShortContext
 }
 /**
@@ -1746,7 +1746,7 @@ public fun UShort.Companion.setReification() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UShort.Companion.setEquality() {
+public fun Equality.Companion.setDefaultForUShort() {
     Equality.Key<UShort>().withImpliedUsingFirst correspondsTo UShortContext
 }
 /**
@@ -1755,7 +1755,7 @@ public fun UShort.Companion.setEquality() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UShort.Companion.setOrder() {
+public fun Order.Companion.setDefaultForUShort() {
     Order.Key<UShort>().withImpliedUsingFirst correspondsTo UShortContext
 }
 /**
@@ -1764,7 +1764,7 @@ public fun UShort.Companion.setOrder() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UShort.Companion.setHashing() {
+public fun Hashing.Companion.setDefaultForUShort() {
     Hashing.Key<UShort>().withImpliedUsingFirst correspondsTo UShortContext
 }
 /**
@@ -1773,7 +1773,7 @@ public fun UShort.Companion.setHashing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UShort.Companion.setEuclideanSemiring() {
+public fun EuclideanSemiring.Companion.setDefaultForUShort() {
     EuclideanSemiring.Key<UShort>().withImpliedUsingFirst correspondsTo UShortContext
 }
 /**
@@ -1782,7 +1782,7 @@ public fun UShort.Companion.setEuclideanSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UShort.Companion.setCommutativeSemiring() {
+public fun CommutativeSemiring.Companion.setDefaultForUShort() {
     CommutativeSemiring.Key<UShort>().withImpliedUsingFirst correspondsTo UShortContext
 }
 /**
@@ -1791,7 +1791,7 @@ public fun UShort.Companion.setCommutativeSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UShort.Companion.setSemiring() {
+public fun Semiring.Companion.setDefaultForUShort() {
     Semiring.Key<UShort>().withImpliedUsingFirst correspondsTo UShortContext
 }
 /**
@@ -1800,7 +1800,7 @@ public fun UShort.Companion.setSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UShort.Companion.setCommutativeMonoid() {
+public fun CommutativeMonoid.Companion.setDefaultForUShort() {
     CommutativeMonoid.Key<UShort>().withImpliedUsingFirst correspondsTo UShortContext
 }
 /**
@@ -1809,7 +1809,7 @@ public fun UShort.Companion.setCommutativeMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UShort.Companion.setMonoid() {
+public fun Monoid.Companion.setDefaultForUShort() {
     Monoid.Key<UShort>().withImpliedUsingFirst correspondsTo UShortContext
 }
 /**
@@ -1818,7 +1818,7 @@ public fun UShort.Companion.setMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UShort.Companion.setCommutativeSemigroup() {
+public fun CommutativeSemigroup.Companion.setDefaultForUShort() {
     CommutativeSemigroup.Key<UShort>().withImpliedUsingFirst correspondsTo UShortContext
 }
 /**
@@ -1827,7 +1827,7 @@ public fun UShort.Companion.setCommutativeSemigroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UShort.Companion.setSemigroup() {
+public fun Semigroup.Companion.setDefaultForUShort() {
     Semigroup.Key<UShort>().withImpliedUsingFirst correspondsTo UShortContext
 }
 
@@ -1905,67 +1905,67 @@ private data object UIntContext: Reification<UInt>, Equality<UInt>, Order<UInt>,
  *
  * @return The [Reification] context for [UInt].
  */
-public fun UInt.Companion.reification(): Reification<UInt> = UIntContext
+public fun Reification.Companion.defaultForUInt(): Reification<UInt> = UIntContext
 /**
  * Returns the [UInt] equality context (a singleton implementing [Equality] for [UInt]).
  *
  * @return The [Equality] context for [UInt].
  */
-public fun UInt.Companion.equality(): Equality<UInt> = UIntContext
+public fun Equality.Companion.defaultForUInt(): Equality<UInt> = UIntContext
 /**
  * Returns the [UInt] order context (a singleton implementing [Order] for [UInt]).
  *
  * @return The [Order] context for [UInt].
  */
-public fun UInt.Companion.order(): Order<UInt> = UIntContext
+public fun Order.Companion.defaultForUInt(): Order<UInt> = UIntContext
 /**
  * Returns the [UInt] hashing context (a singleton implementing [Hashing] for [UInt]).
  *
  * @return The [Hashing] context for [UInt].
  */
-public fun UInt.Companion.hashing(): Hashing<UInt> = UIntContext
+public fun Hashing.Companion.defaultForUInt(): Hashing<UInt> = UIntContext
 /**
  * Returns the [UInt] euclidean semiring context (a singleton implementing [EuclideanSemiring] for [UInt]).
  *
  * @return The [EuclideanSemiring] context for [UInt].
  */
-public fun UInt.Companion.euclideanSemiring(): EuclideanSemiring<UInt> = UIntContext
+public fun EuclideanSemiring.Companion.defaultForUInt(): EuclideanSemiring<UInt> = UIntContext
 /**
  * Returns the [UInt] commutative semiring context (a singleton implementing [CommutativeSemiring] for [UInt]).
  *
  * @return The [CommutativeSemiring] context for [UInt].
  */
-public fun UInt.Companion.commutativeSemiring(): CommutativeSemiring<UInt> = UIntContext
+public fun CommutativeSemiring.Companion.defaultForUInt(): CommutativeSemiring<UInt> = UIntContext
 /**
  * Returns the [UInt] semiring context (a singleton implementing [Semiring] for [UInt]).
  *
  * @return The [Semiring] context for [UInt].
  */
-public fun UInt.Companion.semiring(): Semiring<UInt> = UIntContext
+public fun Semiring.Companion.defaultForUInt(): Semiring<UInt> = UIntContext
 /**
  * Returns the [UInt] commutative monoid context (a singleton implementing [CommutativeMonoid] for [UInt]).
  *
  * @return The [CommutativeMonoid] context for [UInt].
  */
-public fun UInt.Companion.commutativeMonoid(): CommutativeMonoid<UInt> = UIntContext
+public fun CommutativeMonoid.Companion.defaultForUInt(): CommutativeMonoid<UInt> = UIntContext
 /**
  * Returns the [UInt] monoid context (a singleton implementing [Monoid] for [UInt]).
  *
  * @return The [Monoid] context for [UInt].
  */
-public fun UInt.Companion.monoid(): Monoid<UInt> = UIntContext
+public fun Monoid.Companion.defaultForUInt(): Monoid<UInt> = UIntContext
 /**
  * Returns the [UInt] commutative semigroup context (a singleton implementing [CommutativeSemigroup] for [UInt]).
  *
  * @return The [CommutativeSemigroup] context for [UInt].
  */
-public fun UInt.Companion.commutativeSemigroup(): CommutativeSemigroup<UInt> = UIntContext
+public fun CommutativeSemigroup.Companion.defaultForUInt(): CommutativeSemigroup<UInt> = UIntContext
 /**
  * Returns the [UInt] semigroup context (a singleton implementing [Semigroup] for [UInt]).
  *
  * @return The [Semigroup] context for [UInt].
  */
-public fun UInt.Companion.semigroup(): Semigroup<UInt> = UIntContext
+public fun Semigroup.Companion.defaultForUInt(): Semigroup<UInt> = UIntContext
 
 /**
  * Registers the [Reification] context for [UInt] in the given [registry].
@@ -1973,7 +1973,7 @@ public fun UInt.Companion.semigroup(): Semigroup<UInt> = UIntContext
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UInt.Companion.setReification() {
+public fun Reification.Companion.setDefaultForUInt() {
     Reification.Key<UInt>().withImpliedUsingFirst correspondsTo UIntContext
 }
 /**
@@ -1982,7 +1982,7 @@ public fun UInt.Companion.setReification() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UInt.Companion.setEquality() {
+public fun Equality.Companion.setDefaultForUInt() {
     Equality.Key<UInt>().withImpliedUsingFirst correspondsTo UIntContext
 }
 /**
@@ -1991,7 +1991,7 @@ public fun UInt.Companion.setEquality() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UInt.Companion.setOrder() {
+public fun Order.Companion.setDefaultForUInt() {
     Order.Key<UInt>().withImpliedUsingFirst correspondsTo UIntContext
 }
 /**
@@ -2000,7 +2000,7 @@ public fun UInt.Companion.setOrder() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UInt.Companion.setHashing() {
+public fun Hashing.Companion.setDefaultForUInt() {
     Hashing.Key<UInt>().withImpliedUsingFirst correspondsTo UIntContext
 }
 /**
@@ -2009,7 +2009,7 @@ public fun UInt.Companion.setHashing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UInt.Companion.setEuclideanSemiring() {
+public fun EuclideanSemiring.Companion.setDefaultForUInt() {
     EuclideanSemiring.Key<UInt>().withImpliedUsingFirst correspondsTo UIntContext
 }
 /**
@@ -2018,7 +2018,7 @@ public fun UInt.Companion.setEuclideanSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UInt.Companion.setCommutativeSemiring() {
+public fun CommutativeSemiring.Companion.setDefaultForUInt() {
     CommutativeSemiring.Key<UInt>().withImpliedUsingFirst correspondsTo UIntContext
 }
 /**
@@ -2027,7 +2027,7 @@ public fun UInt.Companion.setCommutativeSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UInt.Companion.setSemiring() {
+public fun Semiring.Companion.setDefaultForUInt() {
     Semiring.Key<UInt>().withImpliedUsingFirst correspondsTo UIntContext
 }
 /**
@@ -2036,7 +2036,7 @@ public fun UInt.Companion.setSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UInt.Companion.setCommutativeMonoid() {
+public fun CommutativeMonoid.Companion.setDefaultForUInt() {
     CommutativeMonoid.Key<UInt>().withImpliedUsingFirst correspondsTo UIntContext
 }
 /**
@@ -2045,7 +2045,7 @@ public fun UInt.Companion.setCommutativeMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UInt.Companion.setMonoid() {
+public fun Monoid.Companion.setDefaultForUInt() {
     Monoid.Key<UInt>().withImpliedUsingFirst correspondsTo UIntContext
 }
 /**
@@ -2054,7 +2054,7 @@ public fun UInt.Companion.setMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UInt.Companion.setCommutativeSemigroup() {
+public fun CommutativeSemigroup.Companion.setDefaultForUInt() {
     CommutativeSemigroup.Key<UInt>().withImpliedUsingFirst correspondsTo UIntContext
 }
 /**
@@ -2063,7 +2063,7 @@ public fun UInt.Companion.setCommutativeSemigroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun UInt.Companion.setSemigroup() {
+public fun Semigroup.Companion.setDefaultForUInt() {
     Semigroup.Key<UInt>().withImpliedUsingFirst correspondsTo UIntContext
 }
 
@@ -2141,67 +2141,67 @@ private data object ULongContext: Reification<ULong>, Equality<ULong>, Order<ULo
  *
  * @return The [Reification] context for [ULong].
  */
-public fun ULong.Companion.reification(): Reification<ULong> = ULongContext
+public fun Reification.Companion.defaultForULong(): Reification<ULong> = ULongContext
 /**
  * Returns the [ULong] equality context (a singleton implementing [Equality] for [ULong]).
  *
  * @return The [Equality] context for [ULong].
  */
-public fun ULong.Companion.equality(): Equality<ULong> = ULongContext
+public fun Equality.Companion.defaultForULong(): Equality<ULong> = ULongContext
 /**
  * Returns the [ULong] order context (a singleton implementing [Order] for [ULong]).
  *
  * @return The [Order] context for [ULong].
  */
-public fun ULong.Companion.order(): Order<ULong> = ULongContext
+public fun Order.Companion.defaultForULong(): Order<ULong> = ULongContext
 /**
  * Returns the [ULong] hashing context (a singleton implementing [Hashing] for [ULong]).
  *
  * @return The [Hashing] context for [ULong].
  */
-public fun ULong.Companion.hashing(): Hashing<ULong> = ULongContext
+public fun Hashing.Companion.defaultForULong(): Hashing<ULong> = ULongContext
 /**
  * Returns the [ULong] euclidean semiring context (a singleton implementing [EuclideanSemiring] for [ULong]).
  *
  * @return The [EuclideanSemiring] context for [ULong].
  */
-public fun ULong.Companion.euclideanSemiring(): EuclideanSemiring<ULong> = ULongContext
+public fun EuclideanSemiring.Companion.defaultForULong(): EuclideanSemiring<ULong> = ULongContext
 /**
  * Returns the [ULong] commutative semiring context (a singleton implementing [CommutativeSemiring] for [ULong]).
  *
  * @return The [CommutativeSemiring] context for [ULong].
  */
-public fun ULong.Companion.commutativeSemiring(): CommutativeSemiring<ULong> = ULongContext
+public fun CommutativeSemiring.Companion.defaultForULong(): CommutativeSemiring<ULong> = ULongContext
 /**
  * Returns the [ULong] semiring context (a singleton implementing [Semiring] for [ULong]).
  *
  * @return The [Semiring] context for [ULong].
  */
-public fun ULong.Companion.semiring(): Semiring<ULong> = ULongContext
+public fun Semiring.Companion.defaultForULong(): Semiring<ULong> = ULongContext
 /**
  * Returns the [ULong] commutative monoid context (a singleton implementing [CommutativeMonoid] for [ULong]).
  *
  * @return The [CommutativeMonoid] context for [ULong].
  */
-public fun ULong.Companion.commutativeMonoid(): CommutativeMonoid<ULong> = ULongContext
+public fun CommutativeMonoid.Companion.defaultForULong(): CommutativeMonoid<ULong> = ULongContext
 /**
  * Returns the [ULong] monoid context (a singleton implementing [Monoid] for [ULong]).
  *
  * @return The [Monoid] context for [ULong].
  */
-public fun ULong.Companion.monoid(): Monoid<ULong> = ULongContext
+public fun Monoid.Companion.defaultForULong(): Monoid<ULong> = ULongContext
 /**
  * Returns the [ULong] commutative semigroup context (a singleton implementing [CommutativeSemigroup] for [ULong]).
  *
  * @return The [CommutativeSemigroup] context for [ULong].
  */
-public fun ULong.Companion.commutativeSemigroup(): CommutativeSemigroup<ULong> = ULongContext
+public fun CommutativeSemigroup.Companion.defaultForULong(): CommutativeSemigroup<ULong> = ULongContext
 /**
  * Returns the [ULong] semigroup context (a singleton implementing [Semigroup] for [ULong]).
  *
  * @return The [Semigroup] context for [ULong].
  */
-public fun ULong.Companion.semigroup(): Semigroup<ULong> = ULongContext
+public fun Semigroup.Companion.defaultForULong(): Semigroup<ULong> = ULongContext
 
 /**
  * Registers the [Reification] context for [ULong] in the given [registry].
@@ -2209,7 +2209,7 @@ public fun ULong.Companion.semigroup(): Semigroup<ULong> = ULongContext
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun ULong.Companion.setReification() {
+public fun Reification.Companion.setDefaultForULong() {
     Reification.Key<ULong>().withImpliedUsingFirst correspondsTo ULongContext
 }
 /**
@@ -2218,7 +2218,7 @@ public fun ULong.Companion.setReification() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun ULong.Companion.setEquality() {
+public fun Equality.Companion.setDefaultForULong() {
     Equality.Key<ULong>().withImpliedUsingFirst correspondsTo ULongContext
 }
 /**
@@ -2227,7 +2227,7 @@ public fun ULong.Companion.setEquality() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun ULong.Companion.setOrder() {
+public fun Order.Companion.setDefaultForULong() {
     Order.Key<ULong>().withImpliedUsingFirst correspondsTo ULongContext
 }
 /**
@@ -2236,7 +2236,7 @@ public fun ULong.Companion.setOrder() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun ULong.Companion.setHashing() {
+public fun Hashing.Companion.setDefaultForULong() {
     Hashing.Key<ULong>().withImpliedUsingFirst correspondsTo ULongContext
 }
 /**
@@ -2245,7 +2245,7 @@ public fun ULong.Companion.setHashing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun ULong.Companion.setEuclideanSemiring() {
+public fun EuclideanSemiring.Companion.setDefaultForULong() {
     EuclideanSemiring.Key<ULong>().withImpliedUsingFirst correspondsTo ULongContext
 }
 /**
@@ -2254,7 +2254,7 @@ public fun ULong.Companion.setEuclideanSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun ULong.Companion.setCommutativeSemiring() {
+public fun CommutativeSemiring.Companion.setDefaultForULong() {
     CommutativeSemiring.Key<ULong>().withImpliedUsingFirst correspondsTo ULongContext
 }
 /**
@@ -2263,7 +2263,7 @@ public fun ULong.Companion.setCommutativeSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun ULong.Companion.setSemiring() {
+public fun Semiring.Companion.setDefaultForULong() {
     Semiring.Key<ULong>().withImpliedUsingFirst correspondsTo ULongContext
 }
 /**
@@ -2272,7 +2272,7 @@ public fun ULong.Companion.setSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun ULong.Companion.setCommutativeMonoid() {
+public fun CommutativeMonoid.Companion.setDefaultForULong() {
     CommutativeMonoid.Key<ULong>().withImpliedUsingFirst correspondsTo ULongContext
 }
 /**
@@ -2281,7 +2281,7 @@ public fun ULong.Companion.setCommutativeMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun ULong.Companion.setMonoid() {
+public fun Monoid.Companion.setDefaultForULong() {
     Monoid.Key<ULong>().withImpliedUsingFirst correspondsTo ULongContext
 }
 /**
@@ -2290,7 +2290,7 @@ public fun ULong.Companion.setMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun ULong.Companion.setCommutativeSemigroup() {
+public fun CommutativeSemigroup.Companion.setDefaultForULong() {
     CommutativeSemigroup.Key<ULong>().withImpliedUsingFirst correspondsTo ULongContext
 }
 /**
@@ -2299,7 +2299,7 @@ public fun ULong.Companion.setCommutativeSemigroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun ULong.Companion.setSemigroup() {
+public fun Semigroup.Companion.setDefaultForULong() {
     Semigroup.Key<ULong>().withImpliedUsingFirst correspondsTo ULongContext
 }
 
@@ -2398,91 +2398,91 @@ private data object DoubleContext: Reification<Double>, Equality<Double>, Order<
  *
  * @return The [Reification] context for [Double].
  */
-public fun Double.Companion.reification(): Reification<Double> = DoubleContext
+public fun Reification.Companion.defaultForDouble(): Reification<Double> = DoubleContext
 /**
  * Returns the [Double] equality context (a singleton implementing [Equality] for [Double]).
  *
  * @return The [Equality] context for [Double].
  */
-public fun Double.Companion.equality(): Equality<Double> = DoubleContext
+public fun Equality.Companion.defaultForDouble(): Equality<Double> = DoubleContext
 /**
  * Returns the [Double] order context (a singleton implementing [Order] for [Double]).
  *
  * @return The [Order] context for [Double].
  */
-public fun Double.Companion.order(): Order<Double> = DoubleContext
+public fun Order.Companion.defaultForDouble(): Order<Double> = DoubleContext
 /**
  * Returns the [Double] hashing context (a singleton implementing [Hashing] for [Double]).
  *
  * @return The [Hashing] context for [Double].
  */
-public fun Double.Companion.hashing(): Hashing<Double> = DoubleContext
+public fun Hashing.Companion.defaultForDouble(): Hashing<Double> = DoubleContext
 /**
  * Returns the [Double] field context (a singleton implementing [Field] for [Double]).
  *
  * @return The [Field] context for [Double].
  */
-public fun Double.Companion.field(): Field<Double> = DoubleContext
+public fun Field.Companion.defaultForDouble(): Field<Double> = DoubleContext
 /**
  * Returns the [Double] commutative ring context (a singleton implementing [CommutativeRing] for [Double]).
  *
  * @return The [CommutativeRing] context for [Double].
  */
-public fun Double.Companion.commutativeRing(): CommutativeRing<Double> = DoubleContext
+public fun CommutativeRing.Companion.defaultForDouble(): CommutativeRing<Double> = DoubleContext
 /**
  * Returns the [Double] ring context (a singleton implementing [Ring] for [Double]).
  *
  * @return The [Ring] context for [Double].
  */
-public fun Double.Companion.ring(): Ring<Double> = DoubleContext
+public fun Ring.Companion.defaultForDouble(): Ring<Double> = DoubleContext
 /**
  * Returns the [Double] commutative semiring context (a singleton implementing [CommutativeSemiring] for [Double]).
  *
  * @return The [CommutativeSemiring] context for [Double].
  */
-public fun Double.Companion.commutativeSemiring(): CommutativeSemiring<Double> = DoubleContext
+public fun CommutativeSemiring.Companion.defaultForDouble(): CommutativeSemiring<Double> = DoubleContext
 /**
  * Returns the [Double] semiring context (a singleton implementing [Semiring] for [Double]).
  *
  * @return The [Semiring] context for [Double].
  */
-public fun Double.Companion.semiring(): Semiring<Double> = DoubleContext
+public fun Semiring.Companion.defaultForDouble(): Semiring<Double> = DoubleContext
 /**
  * Returns the [Double] commutative group context (a singleton implementing [CommutativeGroup] for [Double]).
  *
  * @return The [CommutativeGroup] context for [Double].
  */
-public fun Double.Companion.commutativeGroup(): CommutativeGroup<Double> = DoubleContext
+public fun CommutativeGroup.Companion.defaultForDouble(): CommutativeGroup<Double> = DoubleContext
 /**
  * Returns the [Double] group context (a singleton implementing [Group] for [Double]).
  *
  * @return The [Group] context for [Double].
  */
-public fun Double.Companion.group(): Group<Double> = DoubleContext
+public fun Group.Companion.defaultForDouble(): Group<Double> = DoubleContext
 /**
  * Returns the [Double] commutative monoid context (a singleton implementing [CommutativeMonoid] for [Double]).
  *
  * @return The [CommutativeMonoid] context for [Double].
  */
-public fun Double.Companion.commutativeMonoid(): CommutativeMonoid<Double> = DoubleContext
+public fun CommutativeMonoid.Companion.defaultForDouble(): CommutativeMonoid<Double> = DoubleContext
 /**
  * Returns the [Double] monoid context (a singleton implementing [Monoid] for [Double]).
  *
  * @return The [Monoid] context for [Double].
  */
-public fun Double.Companion.monoid(): Monoid<Double> = DoubleContext
+public fun Monoid.Companion.defaultForDouble(): Monoid<Double> = DoubleContext
 /**
  * Returns the [Double] commutative semigroup context (a singleton implementing [CommutativeSemigroup] for [Double]).
  *
  * @return The [CommutativeSemigroup] context for [Double].
  */
-public fun Double.Companion.commutativeSemigroup(): CommutativeSemigroup<Double> = DoubleContext
+public fun CommutativeSemigroup.Companion.defaultForDouble(): CommutativeSemigroup<Double> = DoubleContext
 /**
  * Returns the [Double] semigroup context (a singleton implementing [Semigroup] for [Double]).
  *
  * @return The [Semigroup] context for [Double].
  */
-public fun Double.Companion.semigroup(): Semigroup<Double> = DoubleContext
+public fun Semigroup.Companion.defaultForDouble(): Semigroup<Double> = DoubleContext
 
 /**
  * Registers the [Reification] context for [Double] in the given [registry].
@@ -2490,7 +2490,7 @@ public fun Double.Companion.semigroup(): Semigroup<Double> = DoubleContext
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setReification() {
+public fun Reification.Companion.setDefaultForDouble() {
     Reification.Key<Double>().withImpliedUsingFirst correspondsTo DoubleContext
 }
 /**
@@ -2499,7 +2499,7 @@ public fun Double.Companion.setReification() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setEquality() {
+public fun Equality.Companion.setDefaultForDouble() {
     Equality.Key<Double>().withImpliedUsingFirst correspondsTo DoubleContext
 }
 /**
@@ -2508,7 +2508,7 @@ public fun Double.Companion.setEquality() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setOrder() {
+public fun Order.Companion.setDefaultForDouble() {
     Order.Key<Double>().withImpliedUsingFirst correspondsTo DoubleContext
 }
 /**
@@ -2517,7 +2517,7 @@ public fun Double.Companion.setOrder() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setHashing() {
+public fun Hashing.Companion.setDefaultForDouble() {
     Hashing.Key<Double>().withImpliedUsingFirst correspondsTo DoubleContext
 }
 /**
@@ -2526,7 +2526,7 @@ public fun Double.Companion.setHashing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setField() {
+public fun Field.Companion.setDefaultForDouble() {
     Field.Key<Double>().withImpliedUsingFirst correspondsTo DoubleContext
 }
 /**
@@ -2535,7 +2535,7 @@ public fun Double.Companion.setField() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setCommutativeRing() {
+public fun CommutativeRing.Companion.setDefaultForDouble() {
     CommutativeRing.Key<Double>().withImpliedUsingFirst correspondsTo DoubleContext
 }
 /**
@@ -2544,7 +2544,7 @@ public fun Double.Companion.setCommutativeRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setRing() {
+public fun Ring.Companion.setDefaultForDouble() {
     Ring.Key<Double>().withImpliedUsingFirst correspondsTo DoubleContext
 }
 /**
@@ -2553,7 +2553,7 @@ public fun Double.Companion.setRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setCommutativeSemiring() {
+public fun CommutativeSemiring.Companion.setDefaultForDouble() {
     CommutativeSemiring.Key<Double>().withImpliedUsingFirst correspondsTo DoubleContext
 }
 /**
@@ -2562,7 +2562,7 @@ public fun Double.Companion.setCommutativeSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setSemiring() {
+public fun Semiring.Companion.setDefaultForDouble() {
     Semiring.Key<Double>().withImpliedUsingFirst correspondsTo DoubleContext
 }
 /**
@@ -2571,7 +2571,7 @@ public fun Double.Companion.setSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setCommutativeGroup() {
+public fun CommutativeGroup.Companion.setDefaultForDouble() {
     CommutativeGroup.Key<Double>().withImpliedUsingFirst correspondsTo DoubleContext
 }
 /**
@@ -2580,7 +2580,7 @@ public fun Double.Companion.setCommutativeGroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setGroup() {
+public fun Group.Companion.setDefaultForDouble() {
     Group.Key<Double>().withImpliedUsingFirst correspondsTo DoubleContext
 }
 /**
@@ -2589,7 +2589,7 @@ public fun Double.Companion.setGroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setCommutativeMonoid() {
+public fun CommutativeMonoid.Companion.setDefaultForDouble() {
     CommutativeMonoid.Key<Double>().withImpliedUsingFirst correspondsTo DoubleContext
 }
 /**
@@ -2598,7 +2598,7 @@ public fun Double.Companion.setCommutativeMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setMonoid() {
+public fun Monoid.Companion.setDefaultForDouble() {
     Monoid.Key<Double>().withImpliedUsingFirst correspondsTo DoubleContext
 }
 /**
@@ -2607,7 +2607,7 @@ public fun Double.Companion.setMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setCommutativeSemigroup() {
+public fun CommutativeSemigroup.Companion.setDefaultForDouble() {
     CommutativeSemigroup.Key<Double>().withImpliedUsingFirst correspondsTo DoubleContext
 }
 /**
@@ -2616,7 +2616,7 @@ public fun Double.Companion.setCommutativeSemigroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setSemigroup() {
+public fun Semigroup.Companion.setDefaultForDouble() {
     Semigroup.Key<Double>().withImpliedUsingFirst correspondsTo DoubleContext
 }
 
@@ -2718,91 +2718,91 @@ private data object FloatContext: Reification<Float>, Equality<Float>, Order<Flo
  *
  * @return The [Reification] context for [Float].
  */
-public fun Float.Companion.reification(): Reification<Float> = FloatContext
+public fun Reification.Companion.defaultForFloat(): Reification<Float> = FloatContext
 /**
  * Returns the [Float] equality context (a singleton implementing [Equality] for [Float]).
  *
  * @return The [Equality] context for [Float].
  */
-public fun Float.Companion.equality(): Equality<Float> = FloatContext
+public fun Equality.Companion.defaultForFloat(): Equality<Float> = FloatContext
 /**
  * Returns the [Float] order context (a singleton implementing [Order] for [Float]).
  *
  * @return The [Order] context for [Float].
  */
-public fun Float.Companion.order(): Order<Float> = FloatContext
+public fun Order.Companion.defaultForFloat(): Order<Float> = FloatContext
 /**
  * Returns the [Float] hashing context (a singleton implementing [Hashing] for [Float]).
  *
  * @return The [Hashing] context for [Float].
  */
-public fun Float.Companion.hashing(): Hashing<Float> = FloatContext
+public fun Hashing.Companion.defaultForFloat(): Hashing<Float> = FloatContext
 /**
  * Returns the [Float] field context (a singleton implementing [Field] for [Float]).
  *
  * @return The [Field] context for [Float].
  */
-public fun Float.Companion.field(): Field<Float> = FloatContext
+public fun Field.Companion.defaultForFloat(): Field<Float> = FloatContext
 /**
  * Returns the [Float] commutative ring context (a singleton implementing [CommutativeRing] for [Float]).
  *
  * @return The [CommutativeRing] context for [Float].
  */
-public fun Float.Companion.commutativeRing(): CommutativeRing<Float> = FloatContext
+public fun CommutativeRing.Companion.defaultForFloat(): CommutativeRing<Float> = FloatContext
 /**
  * Returns the [Float] ring context (a singleton implementing [Ring] for [Float]).
  *
  * @return The [Ring] context for [Float].
  */
-public fun Float.Companion.ring(): Ring<Float> = FloatContext
+public fun Ring.Companion.defaultForFloat(): Ring<Float> = FloatContext
 /**
  * Returns the [Float] commutative semiring context (a singleton implementing [CommutativeSemiring] for [Float]).
  *
  * @return The [CommutativeSemiring] context for [Float].
  */
-public fun Float.Companion.commutativeSemiring(): CommutativeSemiring<Float> = FloatContext
+public fun CommutativeSemiring.Companion.defaultForFloat(): CommutativeSemiring<Float> = FloatContext
 /**
  * Returns the [Float] semiring context (a singleton implementing [Semiring] for [Float]).
  *
  * @return The [Semiring] context for [Float].
  */
-public fun Float.Companion.semiring(): Semiring<Float> = FloatContext
+public fun Semiring.Companion.defaultForFloat(): Semiring<Float> = FloatContext
 /**
  * Returns the [Float] commutative group context (a singleton implementing [CommutativeGroup] for [Float]).
  *
  * @return The [CommutativeGroup] context for [Float].
  */
-public fun Float.Companion.commutativeGroup(): CommutativeGroup<Float> = FloatContext
+public fun CommutativeGroup.Companion.defaultForFloat(): CommutativeGroup<Float> = FloatContext
 /**
  * Returns the [Float] group context (a singleton implementing [Group] for [Float]).
  *
  * @return The [Group] context for [Float].
  */
-public fun Float.Companion.group(): Group<Float> = FloatContext
+public fun Group.Companion.defaultForFloat(): Group<Float> = FloatContext
 /**
  * Returns the [Float] commutative monoid context (a singleton implementing [CommutativeMonoid] for [Float]).
  *
  * @return The [CommutativeMonoid] context for [Float].
  */
-public fun Float.Companion.commutativeMonoid(): CommutativeMonoid<Float> = FloatContext
+public fun CommutativeMonoid.Companion.defaultForFloat(): CommutativeMonoid<Float> = FloatContext
 /**
  * Returns the [Float] monoid context (a singleton implementing [Monoid] for [Float]).
  *
  * @return The [Monoid] context for [Float].
  */
-public fun Float.Companion.monoid(): Monoid<Float> = FloatContext
+public fun Monoid.Companion.defaultForFloat(): Monoid<Float> = FloatContext
 /**
  * Returns the [Float] commutative semigroup context (a singleton implementing [CommutativeSemigroup] for [Float]).
  *
  * @return The [CommutativeSemigroup] context for [Float].
  */
-public fun Float.Companion.commutativeSemigroup(): CommutativeSemigroup<Float> = FloatContext
+public fun CommutativeSemigroup.Companion.defaultForFloat(): CommutativeSemigroup<Float> = FloatContext
 /**
  * Returns the [Float] semigroup context (a singleton implementing [Semigroup] for [Float]).
  *
  * @return The [Semigroup] context for [Float].
  */
-public fun Float.Companion.semigroup(): Semigroup<Float> = FloatContext
+public fun Semigroup.Companion.defaultForFloat(): Semigroup<Float> = FloatContext
 
 /**
  * Registers the [Reification] context for [Float] in the given [registry].
@@ -2810,7 +2810,7 @@ public fun Float.Companion.semigroup(): Semigroup<Float> = FloatContext
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Float.Companion.setReification() {
+public fun Reification.Companion.setDefaultForFloat() {
     Reification.Key<Float>().withImpliedUsingFirst correspondsTo FloatContext
 }
 /**
@@ -2819,7 +2819,7 @@ public fun Float.Companion.setReification() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Float.Companion.setEquality() {
+public fun Equality.Companion.setDefaultForFloat() {
     Equality.Key<Float>().withImpliedUsingFirst correspondsTo FloatContext
 }
 /**
@@ -2828,7 +2828,7 @@ public fun Float.Companion.setEquality() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Float.Companion.setOrder() {
+public fun Order.Companion.setDefaultForFloat() {
     Order.Key<Float>().withImpliedUsingFirst correspondsTo FloatContext
 }
 /**
@@ -2837,7 +2837,7 @@ public fun Float.Companion.setOrder() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Float.Companion.setHashing() {
+public fun Hashing.Companion.setDefaultForFloat() {
     Hashing.Key<Float>().withImpliedUsingFirst correspondsTo FloatContext
 }
 /**
@@ -2846,7 +2846,7 @@ public fun Float.Companion.setHashing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Float.Companion.setField() {
+public fun Field.Companion.setDefaultForFloat() {
     Field.Key<Float>().withImpliedUsingFirst correspondsTo FloatContext
 }
 /**
@@ -2855,7 +2855,7 @@ public fun Float.Companion.setField() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Float.Companion.setCommutativeRing() {
+public fun CommutativeRing.Companion.setDefaultForFloat() {
     CommutativeRing.Key<Float>().withImpliedUsingFirst correspondsTo FloatContext
 }
 /**
@@ -2864,7 +2864,7 @@ public fun Float.Companion.setCommutativeRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Float.Companion.setRing() {
+public fun Ring.Companion.setDefaultForFloat() {
     Ring.Key<Float>().withImpliedUsingFirst correspondsTo FloatContext
 }
 /**
@@ -2873,7 +2873,7 @@ public fun Float.Companion.setRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Float.Companion.setCommutativeSemiring() {
+public fun CommutativeSemiring.Companion.setDefaultForFloat() {
     CommutativeSemiring.Key<Float>().withImpliedUsingFirst correspondsTo FloatContext
 }
 /**
@@ -2882,7 +2882,7 @@ public fun Float.Companion.setCommutativeSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Float.Companion.setSemiring() {
+public fun Semiring.Companion.setDefaultForFloat() {
     Semiring.Key<Float>().withImpliedUsingFirst correspondsTo FloatContext
 }
 /**
@@ -2891,7 +2891,7 @@ public fun Float.Companion.setSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Float.Companion.setCommutativeGroup() {
+public fun CommutativeGroup.Companion.setDefaultForFloat() {
     CommutativeGroup.Key<Float>().withImpliedUsingFirst correspondsTo FloatContext
 }
 /**
@@ -2900,7 +2900,7 @@ public fun Float.Companion.setCommutativeGroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Float.Companion.setGroup() {
+public fun Group.Companion.setDefaultForFloat() {
     Group.Key<Float>().withImpliedUsingFirst correspondsTo FloatContext
 }
 /**
@@ -2909,7 +2909,7 @@ public fun Float.Companion.setGroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Float.Companion.setCommutativeMonoid() {
+public fun CommutativeMonoid.Companion.setDefaultForFloat() {
     CommutativeMonoid.Key<Float>().withImpliedUsingFirst correspondsTo FloatContext
 }
 /**
@@ -2918,7 +2918,7 @@ public fun Float.Companion.setCommutativeMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Float.Companion.setMonoid() {
+public fun Monoid.Companion.setDefaultForFloat() {
     Monoid.Key<Float>().withImpliedUsingFirst correspondsTo FloatContext
 }
 /**
@@ -2927,7 +2927,7 @@ public fun Float.Companion.setMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Float.Companion.setCommutativeSemigroup() {
+public fun CommutativeSemigroup.Companion.setDefaultForFloat() {
     CommutativeSemigroup.Key<Float>().withImpliedUsingFirst correspondsTo FloatContext
 }
 /**
@@ -2936,6 +2936,6 @@ public fun Float.Companion.setCommutativeSemigroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Float.Companion.setSemigroup() {
+public fun Semigroup.Companion.setDefaultForFloat() {
     Semigroup.Key<Float>().withImpliedUsingFirst correspondsTo FloatContext
 }
