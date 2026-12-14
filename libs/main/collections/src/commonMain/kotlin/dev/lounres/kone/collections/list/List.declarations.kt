@@ -10,6 +10,7 @@ import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.DelicateSeveralElementsInserterAPI
 import dev.lounres.kone.collections.KoneBulkElementsRemover
 import dev.lounres.kone.collections.KoneSeveralElementsInserter
+import dev.lounres.kone.collections.basedOnIterator
 import dev.lounres.kone.collections.iterable.KoneLinearIterable
 import dev.lounres.kone.collections.iterable.KoneMutableLinearIterable
 import dev.lounres.kone.collections.iterable.KoneSettableLinearIterable
@@ -173,7 +174,8 @@ public interface KoneMutableList<Element> : KoneSettableList<Element>, KoneMutab
     public fun addAt(index: UInt, element: Element)
     // TODO: Add docs
     @DelicateSeveralElementsInserterAPI
-    public fun startAddingSeveralAt(index: UInt, number: UInt): KoneSeveralElementsInserter<Element>
+    public fun startAddingSeveralAt(index: UInt, number: UInt): KoneSeveralElementsInserter<Element> =
+        KoneSeveralElementsInserter.basedOnIterator(number, iteratorFrom(index))
     
     /**
      * Removes element with the provided [index].
@@ -190,7 +192,8 @@ public interface KoneMutableList<Element> : KoneSettableList<Element>, KoneMutab
     public fun removeAt(index: UInt)
     // TODO: Add docs
     @DelicateBulkElementsRemoverAPI
-    public fun startBulkyRemoving(): KoneBulkElementsRemover<Element>
+    public fun startBulkyRemoving(): KoneBulkElementsRemover<Element> =
+        KoneBulkElementsRemover.basedOnIterator(iterator())
     /**
      * Removes all elements and their places from the collection.
      */

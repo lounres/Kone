@@ -33,13 +33,10 @@ public fun <Element> KoneList<Element>.getMaybe(index: UInt): Maybe<Element> = i
 public fun <Element> KoneList<Element>.getOrElse(index: UInt, block: () -> Element): Element = if (index < size) this[index] else block()
 
 @OptIn(DelicateSeveralElementsInserterAPI::class)
-public inline fun <Element> KoneMutableList<Element>.addSeveral(number: UInt, builder: (index: UInt) -> Element) {
+public inline fun <Element> KoneMutableList<Element>.addSeveral(number: UInt, crossinline builder: (index: UInt) -> Element) {
     val inserter = startAddingSeveralAt(index = size, number = number)
-    try {
-        repeat(number) { inserter.insert(builder(it)) }
-    } finally {
-        inserter.close()
-    }
+    repeat(number) { inserter.insert(builder(it)) }
+    inserter.close()
 }
 @OptIn(DelicateSeveralElementsInserterAPI::class)
 public inline fun <Element> KoneMutableList<Element>.addSeveralAt(index: UInt, number: UInt, builder: (index: UInt) -> Element) {
