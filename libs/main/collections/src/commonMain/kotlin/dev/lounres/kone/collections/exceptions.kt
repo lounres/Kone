@@ -132,17 +132,42 @@ public class DisposedInstanceException(message: String = "The object is already 
 public fun disposedInstanceException(message: String = "The object is already disposed, so the operation is undefined in that case."): Nothing =
     throw DisposedInstanceException(message)
 
+/**
+ * Represents exception that is thrown when user tries to add more element via [KoneSeveralElementsInserter]
+ * than the number of elements [KoneSeveralElementsInserter] was supposed to add.
+ */
 public class SeveralElementsInserterOverflowException(message: String = "Too many elements were inserted into 'KoneSeveralElementsInserter' inheritor.") : IllegalStateException(message)
 
+/**
+ * Throws [SeveralElementsInserterOverflowException] with the provided [message] describing
+ * that too many elements were inserted into 'KoneSeveralElementsInserter' inheritor.
+ */
 public fun severalElementsInserterOverflowException(message: String = "Too many elements were inserted into 'KoneSeveralElementsInserter' inheritor."): Nothing =
     throw SeveralElementsInserterOverflowException(message)
 
+/**
+ * Represents exception that is thrown when user tries to close [KoneSeveralElementsInserter]
+ * when the number of added elements is less
+ * than the number of elements [KoneSeveralElementsInserter] was supposed to add.
+ */
 public class SeveralElementsInserterElementsLackException(message: String = "Not enough elements were inserted into 'KoneSeveralElementsInserter' inheritor.") : IllegalStateException(message)
 
+/**
+ * Throws [SeveralElementsInserterOverflowException] with the provided [message] describing
+ * that not enough elements were inserted into 'KoneSeveralElementsInserter' inheritor.
+ */
 public fun severalElementsInserterElementsLackException(message: String = "Not enough elements were inserted into 'KoneSeveralElementsInserter' inheritor."): Nothing =
     throw SeveralElementsInserterElementsLackException(message)
 
+/**
+ * Represents exception that is thrown when user tries to move to next element of [KoneBulkElementsRemover]
+ * when there is no next one (i.e. the instance already visited all elements in collection).
+ */
 public class NoFollowingElementInBulkElementsRemoverException(message: String = "There is no next element in the 'KoneBulkElementsRemover' inheritor.") : IllegalStateException(message)
 
+/**
+ * Throws [SeveralElementsInserterOverflowException] with the provided [message] describing
+ * that there is no next element in the 'KoneBulkElementsRemover' inheritor.
+ */
 public fun noNextElementInBulkElementsRemoverException(message: String = "There is no next element in the 'KoneBulkElementsRemover' inheritor."): Nothing =
     throw NoFollowingElementInBulkElementsRemoverException(message)
