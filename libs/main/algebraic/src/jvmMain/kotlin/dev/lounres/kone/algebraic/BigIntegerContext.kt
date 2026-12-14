@@ -82,84 +82,84 @@ private data object BigIntegerContext : Reification<BigInteger>, Equality<BigInt
 // TODO: KT-11968
 public data object BigIntegerCompanion
 
-public fun BigIntegerCompanion.reification(): Reification<BigInteger> = BigIntegerContext
-public fun BigIntegerCompanion.equality(): Equality<BigInteger> = BigIntegerContext
-public fun BigIntegerCompanion.order(): Order<BigInteger> = BigIntegerContext
-public fun BigIntegerCompanion.hashing(): Hashing<BigInteger> = BigIntegerContext
-public fun BigIntegerCompanion.euclideanRing(): EuclideanRing<BigInteger> = BigIntegerContext
-public fun BigIntegerCompanion.euclideanSemiring(): EuclideanSemiring<BigInteger> = BigIntegerContext
-public fun BigIntegerCompanion.commutativeRing(): CommutativeRing<BigInteger> = BigIntegerContext
-public fun BigIntegerCompanion.ring(): Ring<BigInteger> = BigIntegerContext
-public fun BigIntegerCompanion.commutativeSemiring(): CommutativeSemiring<BigInteger> = BigIntegerContext
-public fun BigIntegerCompanion.semiring(): Semiring<BigInteger> = BigIntegerContext
-public fun BigIntegerCompanion.commutativeGroup(): CommutativeGroup<BigInteger> = BigIntegerContext
-public fun BigIntegerCompanion.group(): Group<BigInteger> = BigIntegerContext
-public fun BigIntegerCompanion.commutativeMonoid(): CommutativeMonoid<BigInteger> = BigIntegerContext
-public fun BigIntegerCompanion.monoid(): Monoid<BigInteger> = BigIntegerContext
-public fun BigIntegerCompanion.commutativeSemigroup(): CommutativeSemigroup<BigInteger> = BigIntegerContext
-public fun BigIntegerCompanion.semigroup(): Semigroup<BigInteger> = BigIntegerContext
+public fun Reification.Companion.defaultForBigInteger(): Reification<BigInteger> = BigIntegerContext
+public fun Equality.Companion.defaultForBigInteger(): Equality<BigInteger> = BigIntegerContext
+public fun Order.Companion.defaultForBigInteger(): Order<BigInteger> = BigIntegerContext
+public fun Hashing.Companion.defaultForBigInteger(): Hashing<BigInteger> = BigIntegerContext
+public fun EuclideanRing.Companion.defaultForBigInteger(): EuclideanRing<BigInteger> = BigIntegerContext
+public fun EuclideanSemiring.Companion.defaultForBigInteger(): EuclideanSemiring<BigInteger> = BigIntegerContext
+public fun CommutativeRing.Companion.defaultForBigInteger(): CommutativeRing<BigInteger> = BigIntegerContext
+public fun Ring.Companion.defaultForBigInteger(): Ring<BigInteger> = BigIntegerContext
+public fun CommutativeSemiring.Companion.defaultForBigInteger(): CommutativeSemiring<BigInteger> = BigIntegerContext
+public fun Semiring.Companion.defaultForBigInteger(): Semiring<BigInteger> = BigIntegerContext
+public fun CommutativeGroup.Companion.defaultForBigInteger(): CommutativeGroup<BigInteger> = BigIntegerContext
+public fun Group.Companion.defaultForBigInteger(): Group<BigInteger> = BigIntegerContext
+public fun CommutativeMonoid.Companion.defaultForBigInteger(): CommutativeMonoid<BigInteger> = BigIntegerContext
+public fun Monoid.Companion.defaultForBigInteger(): Monoid<BigInteger> = BigIntegerContext
+public fun CommutativeSemigroup.Companion.defaultForBigInteger(): CommutativeSemigroup<BigInteger> = BigIntegerContext
+public fun Semigroup.Companion.defaultForBigInteger(): Semigroup<BigInteger> = BigIntegerContext
 
 context(_: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun BigIntegerCompanion.setReification() {
+public fun Reification.Companion.setDefaultForBigInteger() {
     Reification.Key<BigInteger>().withImpliedUsingFirst correspondsTo BigIntegerContext
 }
 context(_: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun BigIntegerCompanion.setEquality() {
+public fun Equality.Companion.setDefaultForBigInteger() {
     Equality.Key<BigInteger>().withImpliedUsingFirst correspondsTo BigIntegerContext
 }
 context(_: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun BigIntegerCompanion.setOrder() {
+public fun Order.Companion.setDefaultForBigInteger() {
     Order.Key<BigInteger>().withImpliedUsingFirst correspondsTo BigIntegerContext
 }
 context(_: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun BigIntegerCompanion.setHashing() {
+public fun Hashing.Companion.setDefaultForBigInteger() {
     Hashing.Key<BigInteger>().withImpliedUsingFirst correspondsTo BigIntegerContext
 }
 context(_: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun BigIntegerCompanion.setEuclideanRing() {
+public fun EuclideanRing.Companion.setDefaultForBigInteger() {
     EuclideanRing.Key<BigInteger>().withImpliedUsingFirst correspondsTo BigIntegerContext
 }
 context(_: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun BigIntegerCompanion.setEuclideanSemiring() {
+public fun EuclideanSemiring.Companion.setDefaultForBigInteger() {
     EuclideanSemiring.Key<BigInteger>().withImpliedUsingFirst correspondsTo BigIntegerContext
 }
 context(_: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun BigIntegerCompanion.setCommutativeRing() {
+public fun CommutativeRing.Companion.setDefaultForBigInteger() {
     CommutativeRing.Key<BigInteger>().withImpliedUsingFirst correspondsTo BigIntegerContext
 }
 context(_: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun BigIntegerCompanion.setRing() {
+public fun Ring.Companion.setDefaultForBigInteger() {
     Ring.Key<BigInteger>().withImpliedUsingFirst correspondsTo BigIntegerContext
 }
 context(_: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun BigIntegerCompanion.setCommutativeSemiring() {
+public fun CommutativeSemiring.Companion.setDefaultForBigInteger() {
     CommutativeSemiring.Key<BigInteger>().withImpliedUsingFirst correspondsTo BigIntegerContext
 }
 context(_: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun BigIntegerCompanion.setSemiring() {
+public fun Semiring.Companion.setDefaultForBigInteger() {
     Semiring.Key<BigInteger>().withImpliedUsingFirst correspondsTo BigIntegerContext
 }
 context(_: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun BigIntegerCompanion.setCommutativeGroup() {
+public fun CommutativeGroup.Companion.setDefaultForBigInteger() {
     CommutativeGroup.Key<BigInteger>().withImpliedUsingFirst correspondsTo BigIntegerContext
 }
 context(_: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun BigIntegerCompanion.setGroup() {
+public fun Group.Companion.setDefaultForBigInteger() {
     Group.Key<BigInteger>().withImpliedUsingFirst correspondsTo BigIntegerContext
 }
 context(_: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun BigIntegerCompanion.setCommutativeMonoid() {
+public fun CommutativeMonoid.Companion.setDefaultForBigInteger() {
     CommutativeMonoid.Key<BigInteger>().withImpliedUsingFirst correspondsTo BigIntegerContext
 }
 context(_: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun BigIntegerCompanion.setMonoid() {
+public fun Monoid.Companion.setDefaultForBigInteger() {
     Monoid.Key<BigInteger>().withImpliedUsingFirst correspondsTo BigIntegerContext
 }
 context(_: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun BigIntegerCompanion.setCommutativeSemigroup() {
+public fun CommutativeSemigroup.Companion.setDefaultForBigInteger() {
     CommutativeSemigroup.Key<BigInteger>().withImpliedUsingFirst correspondsTo BigIntegerContext
 }
 context(_: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun BigIntegerCompanion.setSemigroup() {
+public fun Semigroup.Companion.setDefaultForBigInteger() {
     Semigroup.Key<BigInteger>().withImpliedUsingFirst correspondsTo BigIntegerContext
 }

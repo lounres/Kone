@@ -246,97 +246,97 @@ private data object SafeLongContext: Reification<Long>, Equality<Long>, Order<Lo
  *
  * @return The safe [Reification] context for [Long].
  */
-public fun Long.Companion.safeReification(): Reification<Long> = SafeLongContext
+public fun Reification.Companion.safeDefaultForLong(): Reification<Long> = SafeLongContext
 /**
  * Returns the safe [Long] equality context (a singleton implementing [Equality] for [Long] with overflow checking).
  *
  * @return The safe [Equality] context for [Long].
  */
-public fun Long.Companion.safeEquality(): Equality<Long> = SafeLongContext
+public fun Equality.Companion.safeDefaultForLong(): Equality<Long> = SafeLongContext
 /**
  * Returns the safe [Long] order context (a singleton implementing [Order] for [Long] with overflow checking).
  *
  * @return The safe [Order] context for [Long].
  */
-public fun Long.Companion.safeOrder(): Order<Long> = SafeLongContext
+public fun Order.Companion.safeDefaultForLong(): Order<Long> = SafeLongContext
 /**
  * Returns the safe [Long] hashing context (a singleton implementing [Hashing] for [Long] with overflow checking).
  *
  * @return The safe [Hashing] context for [Long].
  */
-public fun Long.Companion.safeHashing(): Hashing<Long> = SafeLongContext
+public fun Hashing.Companion.safeDefaultForLong(): Hashing<Long> = SafeLongContext
 /**
  * Returns the safe [Long] Euclidean ring context (a singleton implementing [EuclideanRing] for [Long] with overflow checking).
  *
  * @return The safe [EuclideanRing] context for [Long].
  */
-public fun Long.Companion.safeEuclideanRing(): EuclideanRing<Long> = SafeLongContext
+public fun EuclideanRing.Companion.safeDefaultForLong(): EuclideanRing<Long> = SafeLongContext
 /**
  * Returns the safe [Long] Euclidean semiring context (a singleton implementing [EuclideanSemiring] for [Long] with overflow checking).
  *
  * @return The safe [EuclideanSemiring] context for [Long].
  */
-public fun Long.Companion.safeEuclideanSemiring(): EuclideanSemiring<Long> = SafeLongContext
+public fun EuclideanSemiring.Companion.safeDefaultForLong(): EuclideanSemiring<Long> = SafeLongContext
 /**
  * Returns the safe [Long] commutative ring context (a singleton implementing [CommutativeRing] for [Long] with overflow checking).
  *
  * @return The safe [CommutativeRing] context for [Long].
  */
-public fun Long.Companion.safeCommutativeRing(): CommutativeRing<Long> = SafeLongContext
+public fun CommutativeRing.Companion.safeDefaultForLong(): CommutativeRing<Long> = SafeLongContext
 /**
  * Returns the safe [Long] ring context (a singleton implementing [Ring] for [Long] with overflow checking).
  *
  * @return The safe [Ring] context for [Long].
  */
-public fun Long.Companion.safeRing(): Ring<Long> = SafeLongContext
+public fun Ring.Companion.safeDefaultForLong(): Ring<Long> = SafeLongContext
 /**
  * Returns the safe [Long] commutative semiring context (a singleton implementing [CommutativeSemiring] for [Long] with overflow checking).
  *
  * @return The safe [CommutativeSemiring] context for [Long].
  */
-public fun Long.Companion.safeCommutativeSemiring(): CommutativeSemiring<Long> = SafeLongContext
+public fun CommutativeSemiring.Companion.safeDefaultForLong(): CommutativeSemiring<Long> = SafeLongContext
 /**
  * Returns the safe [Long] semiring context (a singleton implementing [Semiring] for [Long] with overflow checking).
  *
  * @return The safe [Semiring] context for [Long].
  */
-public fun Long.Companion.safeSemiring(): Semiring<Long> = SafeLongContext
+public fun Semiring.Companion.safeDefaultForLong(): Semiring<Long> = SafeLongContext
 /**
  * Returns the safe [Long] commutative group context (a singleton implementing [CommutativeGroup] for [Long] with overflow checking).
  *
  * @return The safe [CommutativeGroup] context for [Long].
  */
-public fun Long.Companion.safeCommutativeGroup(): CommutativeGroup<Long> = SafeLongContext
+public fun CommutativeGroup.Companion.safeDefaultForLong(): CommutativeGroup<Long> = SafeLongContext
 /**
  * Returns the safe [Long] group context (a singleton implementing [Group] for [Long] with overflow checking).
  *
  * @return The safe [Group] context for [Long].
  */
-public fun Long.Companion.safeGroup(): Group<Long> = SafeLongContext
+public fun Group.Companion.safeDefaultForLong(): Group<Long> = SafeLongContext
 /**
  * Returns the safe [Long] commutative monoid context (a singleton implementing [CommutativeMonoid] for [Long] with overflow checking).
  *
  * @return The safe [CommutativeMonoid] context for [Long].
  */
-public fun Long.Companion.safeCommutativeMonoid(): CommutativeMonoid<Long> = SafeLongContext
+public fun CommutativeMonoid.Companion.safeDefaultForLong(): CommutativeMonoid<Long> = SafeLongContext
 /**
  * Returns the safe [Long] monoid context (a singleton implementing [Monoid] for [Long] with overflow checking).
  *
  * @return The safe [Monoid] context for [Long].
  */
-public fun Long.Companion.safeMonoid(): Monoid<Long> = SafeLongContext
+public fun Monoid.Companion.safeDefaultForLong(): Monoid<Long> = SafeLongContext
 /**
  * Returns the safe [Long] commutative semigroup context (a singleton implementing [CommutativeSemigroup] for [Long] with overflow checking).
  *
  * @return The safe [CommutativeSemigroup] context for [Long].
  */
-public fun Long.Companion.safeCommutativeSemigroup(): CommutativeSemigroup<Long> = SafeLongContext
+public fun CommutativeSemigroup.Companion.safeDefaultForLong(): CommutativeSemigroup<Long> = SafeLongContext
 /**
  * Returns the safe [Long] semigroup context (a singleton implementing [Semigroup] for [Long] with overflow checking).
  *
  * @return The safe [Semigroup] context for [Long].
  */
-public fun Long.Companion.safeSemigroup(): Semigroup<Long> = SafeLongContext
+public fun Semigroup.Companion.safeDefaultForLong(): Semigroup<Long> = SafeLongContext
 
 /**
  * Registers the safe [Reification] context for [Long] (with overflow checking) in the given [registry].
@@ -344,7 +344,7 @@ public fun Long.Companion.safeSemigroup(): Semigroup<Long> = SafeLongContext
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSafeReification() {
+public fun Reification.Companion.setSafeDefaultForLong() {
     Reification.Key<Long>().withImpliedUsingFirst correspondsTo SafeLongContext
 }
 /**
@@ -353,7 +353,7 @@ public fun Long.Companion.setSafeReification() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSafeEquality() {
+public fun Equality.Companion.setSafeDefaultForLong() {
     Equality.Key<Long>().withImpliedUsingFirst correspondsTo SafeLongContext
 }
 /**
@@ -362,7 +362,7 @@ public fun Long.Companion.setSafeEquality() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSafeOrder() {
+public fun Order.Companion.setSafeDefaultForLong() {
     Order.Key<Long>().withImpliedUsingFirst correspondsTo SafeLongContext
 }
 /**
@@ -371,7 +371,7 @@ public fun Long.Companion.setSafeOrder() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSafeHashing() {
+public fun Hashing.Companion.setSafeDefaultForLong() {
     Hashing.Key<Long>().withImpliedUsingFirst correspondsTo SafeLongContext
 }
 /**
@@ -380,7 +380,7 @@ public fun Long.Companion.setSafeHashing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSafeEuclideanRing() {
+public fun EuclideanRing.Companion.setSafeDefaultForLong() {
     EuclideanRing.Key<Long>().withImpliedUsingFirst correspondsTo SafeLongContext
 }
 /**
@@ -389,7 +389,7 @@ public fun Long.Companion.setSafeEuclideanRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSafeEuclideanSemiring() {
+public fun EuclideanSemiring.Companion.setSafeDefaultForLong() {
     EuclideanSemiring.Key<Long>().withImpliedUsingFirst correspondsTo SafeLongContext
 }
 /**
@@ -398,7 +398,7 @@ public fun Long.Companion.setSafeEuclideanSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSafeCommutativeRing() {
+public fun CommutativeRing.Companion.setSafeDefaultForLong() {
     CommutativeRing.Key<Long>().withImpliedUsingFirst correspondsTo SafeLongContext
 }
 /**
@@ -407,7 +407,7 @@ public fun Long.Companion.setSafeCommutativeRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSafeRing() {
+public fun Ring.Companion.setSafeDefaultForLong() {
     Ring.Key<Long>().withImpliedUsingFirst correspondsTo SafeLongContext
 }
 /**
@@ -416,7 +416,7 @@ public fun Long.Companion.setSafeRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSafeCommutativeSemiring() {
+public fun CommutativeSemiring.Companion.setSafeDefaultForLong() {
     CommutativeSemiring.Key<Long>().withImpliedUsingFirst correspondsTo SafeLongContext
 }
 /**
@@ -425,7 +425,7 @@ public fun Long.Companion.setSafeCommutativeSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSafeSemiring() {
+public fun Semiring.Companion.setSafeDefaultForLong() {
     Semiring.Key<Long>().withImpliedUsingFirst correspondsTo SafeLongContext
 }
 /**
@@ -434,7 +434,7 @@ public fun Long.Companion.setSafeSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSafeCommutativeGroup() {
+public fun CommutativeGroup.Companion.setSafeDefaultForLong() {
     CommutativeGroup.Key<Long>().withImpliedUsingFirst correspondsTo SafeLongContext
 }
 /**
@@ -443,7 +443,7 @@ public fun Long.Companion.setSafeCommutativeGroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSafeGroup() {
+public fun Group.Companion.setSafeDefaultForLong() {
     Group.Key<Long>().withImpliedUsingFirst correspondsTo SafeLongContext
 }
 /**
@@ -452,7 +452,7 @@ public fun Long.Companion.setSafeGroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSafeCommutativeMonoid() {
+public fun CommutativeMonoid.Companion.setSafeDefaultForLong() {
     CommutativeMonoid.Key<Long>().withImpliedUsingFirst correspondsTo SafeLongContext
 }
 /**
@@ -461,7 +461,7 @@ public fun Long.Companion.setSafeCommutativeMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSafeMonoid() {
+public fun Monoid.Companion.setSafeDefaultForLong() {
     Monoid.Key<Long>().withImpliedUsingFirst correspondsTo SafeLongContext
 }
 /**
@@ -470,7 +470,7 @@ public fun Long.Companion.setSafeMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSafeCommutativeSemigroup() {
+public fun CommutativeSemigroup.Companion.setSafeDefaultForLong() {
     CommutativeSemigroup.Key<Long>().withImpliedUsingFirst correspondsTo SafeLongContext
 }
 /**
@@ -479,7 +479,7 @@ public fun Long.Companion.setSafeCommutativeSemigroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Long.Companion.setSafeSemigroup() {
+public fun Semigroup.Companion.setSafeDefaultForLong() {
     Semigroup.Key<Long>().withImpliedUsingFirst correspondsTo SafeLongContext
 }
 
@@ -757,91 +757,91 @@ private data object SafeDoubleContext: Reification<Double>, Equality<Double>, Or
  *
  * @return The safe [Reification] context for [Double].
  */
-public fun Double.Companion.safeReification(): Reification<Double> = SafeDoubleContext
+public fun Reification.Companion.safeDefaultForDouble(): Reification<Double> = SafeDoubleContext
 /**
  * Returns the safe [Double] equality context (a singleton implementing [Equality] for [Double] with NaN/Infinity validation).
  *
  * @return The safe [Equality] context for [Double].
  */
-public fun Double.Companion.safeEquality(): Equality<Double> = SafeDoubleContext
+public fun Equality.Companion.safeDefaultForDouble(): Equality<Double> = SafeDoubleContext
 /**
  * Returns the safe [Double] order context (a singleton implementing [Order] for [Double] with NaN/Infinity validation).
  *
  * @return The safe [Order] context for [Double].
  */
-public fun Double.Companion.safeOrder(): Order<Double> = SafeDoubleContext
+public fun Order.Companion.safeDefaultForDouble(): Order<Double> = SafeDoubleContext
 /**
  * Returns the safe [Double] hashing context (a singleton implementing [Hashing] for [Double] with NaN/Infinity validation).
  *
  * @return The safe [Hashing] context for [Double].
  */
-public fun Double.Companion.safeHashing(): Hashing<Double> = SafeDoubleContext
+public fun Hashing.Companion.safeDefaultForDouble(): Hashing<Double> = SafeDoubleContext
 /**
  * Returns the safe [Double] field context (a singleton implementing [Field] for [Double] with NaN/Infinity validation).
  *
  * @return The safe [Field] context for [Double].
  */
-public fun Double.Companion.safeField(): Field<Double> = SafeDoubleContext
+public fun Field.Companion.safeDefaultForDouble(): Field<Double> = SafeDoubleContext
 /**
  * Returns the safe [Double] commutative ring context (a singleton implementing [CommutativeRing] for [Double] with NaN/Infinity validation).
  *
  * @return The safe [CommutativeRing] context for [Double].
  */
-public fun Double.Companion.safeCommutativeRing(): CommutativeRing<Double> = SafeDoubleContext
+public fun CommutativeRing.Companion.safeDefaultForDouble(): CommutativeRing<Double> = SafeDoubleContext
 /**
  * Returns the safe [Double] ring context (a singleton implementing [Ring] for [Double] with NaN/Infinity validation).
  *
  * @return The safe [Ring] context for [Double].
  */
-public fun Double.Companion.safeRing(): Ring<Double> = SafeDoubleContext
+public fun Ring.Companion.safeDefaultForDouble(): Ring<Double> = SafeDoubleContext
 /**
  * Returns the safe [Double] commutative semiring context (a singleton implementing [CommutativeSemiring] for [Double] with NaN/Infinity validation).
  *
  * @return The safe [CommutativeSemiring] context for [Double].
  */
-public fun Double.Companion.safeCommutativeSemiring(): CommutativeSemiring<Double> = SafeDoubleContext
+public fun CommutativeSemiring.Companion.safeDefaultForDouble(): CommutativeSemiring<Double> = SafeDoubleContext
 /**
  * Returns the safe [Double] semiring context (a singleton implementing [Semiring] for [Double] with NaN/Infinity validation).
  *
  * @return The safe [Semiring] context for [Double].
  */
-public fun Double.Companion.safeSemiring(): Semiring<Double> = SafeDoubleContext
+public fun Semiring.Companion.safeDefaultForDouble(): Semiring<Double> = SafeDoubleContext
 /**
  * Returns the safe [Double] commutative group context (a singleton implementing [CommutativeGroup] for [Double] with NaN/Infinity validation).
  *
  * @return The safe [CommutativeGroup] context for [Double].
  */
-public fun Double.Companion.safeCommutativeGroup(): CommutativeGroup<Double> = SafeDoubleContext
+public fun CommutativeGroup.Companion.safeDefaultForDouble(): CommutativeGroup<Double> = SafeDoubleContext
 /**
  * Returns the safe [Double] group context (a singleton implementing [Group] for [Double] with NaN/Infinity validation).
  *
  * @return The safe [Group] context for [Double].
  */
-public fun Double.Companion.safeGroup(): Group<Double> = SafeDoubleContext
+public fun Group.Companion.safeDefaultForDouble(): Group<Double> = SafeDoubleContext
 /**
  * Returns the safe [Double] commutative monoid context (a singleton implementing [CommutativeMonoid] for [Double] with NaN/Infinity validation).
  *
  * @return The safe [CommutativeMonoid] context for [Double].
  */
-public fun Double.Companion.safeCommutativeMonoid(): CommutativeMonoid<Double> = SafeDoubleContext
+public fun CommutativeMonoid.Companion.safeDefaultForDouble(): CommutativeMonoid<Double> = SafeDoubleContext
 /**
  * Returns the safe [Double] monoid context (a singleton implementing [Monoid] for [Double] with NaN/Infinity validation).
  *
  * @return The safe [Monoid] context for [Double].
  */
-public fun Double.Companion.safeMonoid(): Monoid<Double> = SafeDoubleContext
+public fun Monoid.Companion.safeDefaultForDouble(): Monoid<Double> = SafeDoubleContext
 /**
  * Returns the safe [Double] commutative semigroup context (a singleton implementing [CommutativeSemigroup] for [Double] with NaN/Infinity validation).
  *
  * @return The safe [CommutativeSemigroup] context for [Double].
  */
-public fun Double.Companion.safeCommutativeSemigroup(): CommutativeSemigroup<Double> = SafeDoubleContext
+public fun CommutativeSemigroup.Companion.safeDefaultForDouble(): CommutativeSemigroup<Double> = SafeDoubleContext
 /**
  * Returns the safe [Double] semigroup context (a singleton implementing [Semigroup] for [Double] with NaN/Infinity validation).
  *
  * @return The safe [Semigroup] context for [Double].
  */
-public fun Double.Companion.safeSemigroup(): Semigroup<Double> = SafeDoubleContext
+public fun Semigroup.Companion.safeDefaultForDouble(): Semigroup<Double> = SafeDoubleContext
 
 /**
  * Registers the safe [Reification] context for [Double] (with NaN/Infinity validation) in the given [registry].
@@ -849,7 +849,7 @@ public fun Double.Companion.safeSemigroup(): Semigroup<Double> = SafeDoubleConte
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setSafeReification() {
+public fun Reification.Companion.setSafeDefaultForDouble() {
     Reification.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
@@ -858,7 +858,7 @@ public fun Double.Companion.setSafeReification() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setSafeEquality() {
+public fun Equality.Companion.setSafeDefaultForDouble() {
     Equality.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
@@ -867,7 +867,7 @@ public fun Double.Companion.setSafeEquality() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setSafeOrder() {
+public fun Order.Companion.setSafeDefaultForDouble() {
     Order.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
@@ -876,7 +876,7 @@ public fun Double.Companion.setSafeOrder() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setSafeHashing() {
+public fun Hashing.Companion.setSafeDefaultForDouble() {
     Hashing.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
@@ -885,7 +885,7 @@ public fun Double.Companion.setSafeHashing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setSafeField() {
+public fun Field.Companion.setSafeDefaultForDouble() {
     Field.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
@@ -894,7 +894,7 @@ public fun Double.Companion.setSafeField() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setSafeCommutativeRing() {
+public fun CommutativeRing.Companion.setSafeDefaultForDouble() {
     CommutativeRing.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
@@ -903,7 +903,7 @@ public fun Double.Companion.setSafeCommutativeRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setSafeRing() {
+public fun Ring.Companion.setSafeDefaultForDouble() {
     Ring.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
@@ -912,7 +912,7 @@ public fun Double.Companion.setSafeRing() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setSafeCommutativeSemiring() {
+public fun CommutativeSemiring.Companion.setSafeDefaultForDouble() {
     CommutativeSemiring.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
@@ -921,7 +921,7 @@ public fun Double.Companion.setSafeCommutativeSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setSafeSemiring() {
+public fun Semiring.Companion.setSafeDefaultForDouble() {
     Semiring.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
@@ -930,7 +930,7 @@ public fun Double.Companion.setSafeSemiring() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setSafeCommutativeGroup() {
+public fun CommutativeGroup.Companion.setSafeDefaultForDouble() {
     CommutativeGroup.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
@@ -939,7 +939,7 @@ public fun Double.Companion.setSafeCommutativeGroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setSafeGroup() {
+public fun Group.Companion.setSafeDefaultForDouble() {
     Group.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
@@ -948,7 +948,7 @@ public fun Double.Companion.setSafeGroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setSafeCommutativeMonoid() {
+public fun CommutativeMonoid.Companion.setSafeDefaultForDouble() {
     CommutativeMonoid.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
@@ -957,7 +957,7 @@ public fun Double.Companion.setSafeCommutativeMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setSafeMonoid() {
+public fun Monoid.Companion.setSafeDefaultForDouble() {
     Monoid.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
@@ -966,7 +966,7 @@ public fun Double.Companion.setSafeMonoid() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setSafeCommutativeSemigroup() {
+public fun CommutativeSemigroup.Companion.setSafeDefaultForDouble() {
     CommutativeSemigroup.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
 /**
@@ -975,6 +975,6 @@ public fun Double.Companion.setSafeCommutativeSemigroup() {
  * @param registry The mutable owned provider registry to register the context into.
  */
 context(registry: MutableOwnedProviderRegistry<KoneContextRegistry>)
-public fun Double.Companion.setSafeSemigroup() {
+public fun Semigroup.Companion.setSafeDefaultForDouble() {
     Semigroup.Key<Double>().withImpliedUsingFirst correspondsTo SafeDoubleContext
 }
