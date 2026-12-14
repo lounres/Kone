@@ -187,7 +187,7 @@ public fun LabeledPolynomial.MonomialSignature.Companion.degreeLexicographicOrde
 ): Order<LabeledPolynomial.MonomialSignature> = object : Order<LabeledPolynomial.MonomialSignature> {
     private val fallbackOrder = LabeledPolynomial.MonomialSignature.lexicographicOrder(variableOrder, degreeOrder)
     override fun LabeledPolynomial.MonomialSignature.compareWith(other: LabeledPolynomial.MonomialSignature): ComparisonResult {
-        val degreeComparisonResult = context(degreeOrder, UInt.monoid()) { this.valuesView.sum() compareWith other.valuesView.sum() }
+        val degreeComparisonResult = context(degreeOrder, Monoid.defaultForUInt()) { this.valuesView.sum() compareWith other.valuesView.sum() }
         if (degreeComparisonResult != Equal) return degreeComparisonResult
         return with(fallbackOrder) { this@compareWith compareWith other }
     }
@@ -199,7 +199,7 @@ public fun LabeledPolynomial.MonomialSignature.Companion.degreeLexicographicComp
 ): Comparator<LabeledPolynomial.MonomialSignature> = object : Comparator<LabeledPolynomial.MonomialSignature> {
     private val fallbackComparator = LabeledPolynomial.MonomialSignature.lexicographicComparator(variableOrder, degreeOrder)
     override fun compare(left: LabeledPolynomial.MonomialSignature, right: LabeledPolynomial.MonomialSignature): ComparisonResult {
-        val degreeComparisonResult = context(UInt.monoid()) { degreeOrder.compare(left.valuesView.sum(), right.valuesView.sum()) }
+        val degreeComparisonResult = context(Monoid.defaultForUInt()) { degreeOrder.compare(left.valuesView.sum(), right.valuesView.sum()) }
         if (degreeComparisonResult != Equal) return degreeComparisonResult
         return fallbackComparator.compare(left, right)
     }
@@ -1745,7 +1745,7 @@ private open class LabeledPolynomialSpace<Number>(
             override val LabeledPolynomial<Number>.degree: UInt
                 get() =
                     if (this.coefficients.isEmpty()) zeroPolynomialDegreeException()
-                    else this.coefficients.keysView.maxOf { (UInt.monoid()) { it.degrees.valuesView.sum() } }
+                    else this.coefficients.keysView.maxOf { context(Monoid.defaultForUInt()) { it.degrees.valuesView.sum() } }
         }
 }
 
