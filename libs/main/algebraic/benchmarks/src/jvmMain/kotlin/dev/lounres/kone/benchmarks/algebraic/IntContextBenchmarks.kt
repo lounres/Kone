@@ -7,9 +7,10 @@
 
 package dev.lounres.kone.benchmarks.algebraic
 
-import dev.lounres.kone.algebraic.equality
-import dev.lounres.kone.algebraic.order
-import dev.lounres.kone.algebraic.reification
+import dev.lounres.kone.algebraic.defaultForInt
+import dev.lounres.kone.relations.Equality
+import dev.lounres.kone.relations.Order
+import dev.lounres.kone.relations.Reification
 import dev.lounres.kone.contexts.invoke
 import dev.lounres.kone.relations.eq
 import dev.lounres.kone.relations.lt
@@ -35,7 +36,7 @@ class IntContextEqualityBenchmarks {
     @Param("0", "1")
     final var b: Int = 0
     
-    final val equality = Int.equality()
+    final val equality = Equality.defaultForInt()
     
     @Benchmark
     fun equality_via_primitives() = a == b
@@ -53,7 +54,7 @@ class IntContextEqualityBulkBenchmarks {
     
     final var index: Int = 0
     
-    final val equality = Int.equality()
+    final val equality = Equality.defaultForInt()
     
     @Benchmark
     fun Blackhole.idle_on_inputs() {
@@ -84,7 +85,7 @@ class IntContextOrderBenchmarks {
     @Param("0", "1")
     final var b: Int = 0
     
-    val order = Int.order()
+    val order = Order.defaultForInt()
     
     @Benchmark
     fun comparison_via_primitives() = a < b
@@ -100,7 +101,7 @@ class IntContextOrderBulkBenchmarks {
     
     final var index: Int = 0
     
-    final val order = Int.order()
+    final val order = Order.defaultForInt()
     
     @Benchmark
     fun Blackhole.idle_on_inputs() {
@@ -153,7 +154,7 @@ class IntContextOrderBulkBenchmarks {
 class IntContextReificationBenchmarks {
     var a: Int = 1846030199
 
-    val reification = Int.reification()
+    val reification = Reification.defaultForInt()
 
     @Benchmark
     fun reifibility_successful() = a in reification
