@@ -118,7 +118,7 @@ public value class KoneMutableArray<Element>(internal val array: Array<Element>)
 //    }
 
     /**
-     * [KoneLinearIterator] implementation for [KoneArray].
+     * [KoneSettableLinearIterator] implementation for [KoneMutableArray].
      *
      * @param array The [Array] to iterate over.
      * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
@@ -143,6 +143,8 @@ public value class KoneMutableArray<Element>(internal val array: Array<Element>)
 // FIXME: KT-42977
 /**
  * An immutable wrapper for standard [BooleanArray] with unsigned indexation that also implements [KoneList].
+ *
+ * @param array The backing [BooleanArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -170,6 +172,12 @@ public value class KoneBooleanArray(internal val array: BooleanArray): KoneList<
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneLinearIterator] implementation for [KoneBooleanArray].
+     *
+     * @param array The [BooleanArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal open class Iterator(val array: BooleanArray, protected var index: Int = 0): KoneLinearIterator<Boolean> {
         override fun hasNext(): Boolean = index < array.size
         override fun getNext(): Boolean = if (hasNext()) array[index] else indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -200,6 +208,8 @@ public value class KoneBooleanArray(internal val array: BooleanArray): KoneList<
 
 /**
  * A wrapper for standard [BooleanArray] with unsigned indexation that also implements [KoneSettableList].
+ *
+ * @param array The backing [BooleanArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -231,6 +241,12 @@ public value class KoneMutableBooleanArray(internal val array: BooleanArray): Ko
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneSettableLinearIterator] implementation for [KoneMutableBooleanArray].
+     *
+     * @param array The [BooleanArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal class Iterator(array: BooleanArray, index: Int = 0): KoneBooleanArray.Iterator(array, index), KoneSettableLinearIterator<Boolean> {
         override fun setNext(element: Boolean) {
             if (!hasNext()) indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -251,6 +267,8 @@ public value class KoneMutableBooleanArray(internal val array: BooleanArray): Ko
 // FIXME: KT-42977
 /**
  * An immutable wrapper for standard [CharArray] with unsigned indexation that also implements [KoneList].
+ *
+ * @param array The backing [CharArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -278,6 +296,12 @@ public value class KoneCharArray(internal val array: CharArray): KoneList<Char> 
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneLinearIterator] implementation for [KoneCharArray].
+     *
+     * @param array The [CharArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal open class Iterator(val array: CharArray, protected var index: Int = 0): KoneLinearIterator<Char> {
         override fun hasNext(): Boolean = index < array.size
         override fun getNext(): Char = if (hasNext()) array[index] else indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -308,6 +332,8 @@ public value class KoneCharArray(internal val array: CharArray): KoneList<Char> 
 
 /**
  * A wrapper for standard [CharArray] with unsigned indexation that also implements [KoneSettableList].
+ *
+ * @param array The backing [CharArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -339,6 +365,12 @@ public value class KoneMutableCharArray(internal val array: CharArray): KoneSett
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneSettableLinearIterator] implementation for [KoneMutableCharArray].
+     *
+     * @param array The [CharArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal class Iterator(array: CharArray, index: Int = 0): KoneCharArray.Iterator(array, index), KoneSettableLinearIterator<Char> {
         override fun setNext(element: Char) {
             if (!hasNext()) indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -359,6 +391,8 @@ public value class KoneMutableCharArray(internal val array: CharArray): KoneSett
 // FIXME: KT-42977
 /**
  * An immutable wrapper for standard [ByteArray] with unsigned indexation that also implements [KoneList].
+ *
+ * @param array The backing [ByteArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -386,6 +420,12 @@ public value class KoneByteArray(internal val array: ByteArray): KoneList<Byte> 
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneLinearIterator] implementation for [KoneByteArray].
+     *
+     * @param array The [ByteArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal open class Iterator(val array: ByteArray, protected var index: Int = 0): KoneLinearIterator<Byte> {
         override fun hasNext(): Boolean = index < array.size
         override fun getNext(): Byte = if (hasNext()) array[index] else indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -416,6 +456,8 @@ public value class KoneByteArray(internal val array: ByteArray): KoneList<Byte> 
 
 /**
  * A wrapper for standard [ByteArray] with unsigned indexation that also implements [KoneSettableList].
+ *
+ * @param array The backing [ByteArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -447,6 +489,12 @@ public value class KoneMutableByteArray(internal val array: ByteArray): KoneSett
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneSettableLinearIterator] implementation for [KoneMutableByteArray].
+     *
+     * @param array The [ByteArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal class Iterator(array: ByteArray, index: Int = 0): KoneByteArray.Iterator(array, index), KoneSettableLinearIterator<Byte> {
         override fun setNext(element: Byte) {
             if (!hasNext()) indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -467,6 +515,8 @@ public value class KoneMutableByteArray(internal val array: ByteArray): KoneSett
 // FIXME: KT-42977
 /**
  * An immutable wrapper for standard [ShortArray] with unsigned indexation that also implements [KoneList].
+ *
+ * @param array The backing [ShortArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -494,6 +544,12 @@ public value class KoneShortArray(internal val array: ShortArray): KoneList<Shor
 //        return array.contentEquals(other.array)
 //    }
 
+    /**
+     * [KoneLinearIterator] implementation for [KoneShortArray].
+     *
+     * @param array The [ShortArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal open class Iterator(val array: ShortArray, protected var index: Int = 0): KoneLinearIterator<Short> {
         override fun hasNext(): Boolean = index < array.size
         override fun getNext(): Short = if (hasNext()) array[index] else indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -524,6 +580,8 @@ public value class KoneShortArray(internal val array: ShortArray): KoneList<Shor
 
 /**
  * A wrapper for standard [ShortArray] with unsigned indexation that also implements [KoneSettableList].
+ *
+ * @param array The backing [ShortArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -555,6 +613,12 @@ public value class KoneMutableShortArray(internal val array: ShortArray): KoneSe
 //        return array.contentEquals(other.array)
 //    }
 
+    /**
+     * [KoneSettableLinearIterator] implementation for [KoneMutableShortArray].
+     *
+     * @param array The [ShortArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal class Iterator(array: ShortArray, index: Int = 0): KoneShortArray.Iterator(array, index), KoneSettableLinearIterator<Short> {
         override fun setNext(element: Short) {
             if (!hasNext()) indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -575,6 +639,8 @@ public value class KoneMutableShortArray(internal val array: ShortArray): KoneSe
 // FIXME: KT-42977
 /**
  * An immutable wrapper for standard [IntArray] with unsigned indexation that also implements [KoneList].
+ *
+ * @param array The backing [IntArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -602,6 +668,12 @@ public value class KoneIntArray(internal val array: IntArray): KoneList<Int> {
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneLinearIterator] implementation for [KoneIntArray].
+     *
+     * @param array The [IntArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal open class Iterator(val array: IntArray, protected var index: Int = 0): KoneLinearIterator<Int> {
         override fun hasNext(): Boolean = index < array.size
         override fun getNext(): Int = if (hasNext()) array[index] else indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -632,6 +704,8 @@ public value class KoneIntArray(internal val array: IntArray): KoneList<Int> {
 
 /**
  * A wrapper for standard [IntArray] with unsigned indexation that also implements [KoneSettableList].
+ *
+ * @param array The backing [IntArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -663,6 +737,12 @@ public value class KoneMutableIntArray(internal val array: IntArray): KoneSettab
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneSettableLinearIterator] implementation for [KoneMutableIntArray].
+     *
+     * @param array The [IntArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal class Iterator(array: IntArray, index: Int = 0): KoneIntArray.Iterator(array, index), KoneSettableLinearIterator<Int> {
         override fun setNext(element: Int) {
             if (!hasNext()) indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -683,6 +763,8 @@ public value class KoneMutableIntArray(internal val array: IntArray): KoneSettab
 // FIXME: KT-42977
 /**
  * An immutable wrapper for standard [LongArray] with unsigned indexation that also implements [KoneList].
+ *
+ * @param array The backing [LongArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -710,6 +792,12 @@ public value class KoneLongArray(internal val array: LongArray): KoneList<Long> 
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneLinearIterator] implementation for [KoneLongArray].
+     *
+     * @param array The [LongArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal open class Iterator(val array: LongArray, protected var index: Int = 0): KoneLinearIterator<Long> {
         override fun hasNext(): Boolean = index < array.size
         override fun getNext(): Long = if (hasNext()) array[index] else indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -740,6 +828,8 @@ public value class KoneLongArray(internal val array: LongArray): KoneList<Long> 
 
 /**
  * A wrapper for standard [LongArray] with unsigned indexation that also implements [KoneSettableList].
+ *
+ * @param array The backing [LongArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -771,6 +861,12 @@ public value class KoneMutableLongArray(internal val array: LongArray): KoneSett
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneSettableLinearIterator] implementation for [KoneMutableLongArray].
+     *
+     * @param array The [LongArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal class Iterator(array: LongArray, index: Int = 0): KoneLongArray.Iterator(array, index), KoneSettableLinearIterator<Long> {
         override fun setNext(element: Long) {
             if (!hasNext()) indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -791,6 +887,8 @@ public value class KoneMutableLongArray(internal val array: LongArray): KoneSett
 // FIXME: KT-42977
 /**
  * An immutable wrapper for standard [FloatArray] with unsigned indexation that also implements [KoneList].
+ *
+ * @param array The backing [FloatArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -818,6 +916,12 @@ public value class KoneFloatArray(internal val array: FloatArray): KoneList<Floa
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneLinearIterator] implementation for [KoneFloatArray].
+     *
+     * @param array The [FloatArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal open class Iterator(val array: FloatArray, protected var index: Int = 0): KoneLinearIterator<Float> {
         override fun hasNext(): Boolean = index < array.size
         override fun getNext(): Float = if (hasNext()) array[index] else indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -848,6 +952,8 @@ public value class KoneFloatArray(internal val array: FloatArray): KoneList<Floa
 
 /**
  * A wrapper for standard [FloatArray] with unsigned indexation that also implements [KoneSettableList].
+ *
+ * @param array The backing [FloatArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -879,6 +985,12 @@ public value class KoneMutableFloatArray(internal val array: FloatArray): KoneSe
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneSettableLinearIterator] implementation for [KoneMutableFloatArray].
+     *
+     * @param array The [FloatArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal class Iterator(array: FloatArray, index: Int = 0): KoneFloatArray.Iterator(array, index), KoneSettableLinearIterator<Float> {
         override fun setNext(element: Float) {
             if (!hasNext()) indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -899,6 +1011,8 @@ public value class KoneMutableFloatArray(internal val array: FloatArray): KoneSe
 // FIXME: KT-42977
 /**
  * An immutable wrapper for standard [DoubleArray] with unsigned indexation that also implements [KoneList].
+ *
+ * @param array The backing [DoubleArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -926,6 +1040,12 @@ public value class KoneDoubleArray(internal val array: DoubleArray): KoneList<Do
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneLinearIterator] implementation for [KoneDoubleArray].
+     *
+     * @param array The [DoubleArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal open class Iterator(val array: DoubleArray, protected var index: Int = 0): KoneLinearIterator<Double> {
         override fun hasNext(): Boolean = index < array.size
         override fun getNext(): Double = if (hasNext()) array[index] else indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -956,6 +1076,8 @@ public value class KoneDoubleArray(internal val array: DoubleArray): KoneList<Do
 
 /**
  * A wrapper for standard [DoubleArray] with unsigned indexation that also implements [KoneSettableList].
+ *
+ * @param array The backing [DoubleArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -987,6 +1109,12 @@ public value class KoneMutableDoubleArray(internal val array: DoubleArray): Kone
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneSettableLinearIterator] implementation for [KoneMutableDoubleArray].
+     *
+     * @param array The [DoubleArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal class Iterator(array: DoubleArray, index: Int = 0): KoneDoubleArray.Iterator(array, index), KoneSettableLinearIterator<Double> {
         override fun setNext(element: Double) {
             if (!hasNext()) indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -1007,6 +1135,8 @@ public value class KoneMutableDoubleArray(internal val array: DoubleArray): Kone
 // FIXME: KT-42977
 /**
  * An immutable wrapper for standard [UByteArray] with unsigned indexation that also implements [KoneList].
+ *
+ * @param array The backing [UByteArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -1034,6 +1164,12 @@ public value class KoneUByteArray(internal val array: UByteArray): KoneList<UByt
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneLinearIterator] implementation for [KoneUByteArray].
+     *
+     * @param array The [UByteArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal open class Iterator(val array: UByteArray, protected var index: Int = 0): KoneLinearIterator<UByte> {
         override fun hasNext(): Boolean = index < array.size
         override fun getNext(): UByte = if (hasNext()) array[index] else indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -1064,6 +1200,8 @@ public value class KoneUByteArray(internal val array: UByteArray): KoneList<UByt
 
 /**
  * A wrapper for standard [UByteArray] with unsigned indexation that also implements [KoneSettableList].
+ *
+ * @param array The backing [UByteArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -1095,6 +1233,12 @@ public value class KoneMutableUByteArray(internal val array: UByteArray): KoneSe
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneSettableLinearIterator] implementation for [KoneMutableUByteArray].
+     *
+     * @param array The [UByteArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal class Iterator(array: UByteArray, index: Int = 0): KoneUByteArray.Iterator(array, index), KoneSettableLinearIterator<UByte> {
         override fun setNext(element: UByte) {
             if (!hasNext()) indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -1115,6 +1259,8 @@ public value class KoneMutableUByteArray(internal val array: UByteArray): KoneSe
 // FIXME: KT-42977
 /**
  * An immutable wrapper for standard [UShortArray] with unsigned indexation that also implements [KoneList].
+ *
+ * @param array The backing [UShortArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -1142,6 +1288,12 @@ public value class KoneUShortArray(internal val array: UShortArray): KoneList<US
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneLinearIterator] implementation for [KoneUShortArray].
+     *
+     * @param array The [UShortArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal open class Iterator(val array: UShortArray, protected var index: Int = 0): KoneLinearIterator<UShort> {
         override fun hasNext(): Boolean = index < array.size
         override fun getNext(): UShort = if (hasNext()) array[index] else indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -1172,6 +1324,8 @@ public value class KoneUShortArray(internal val array: UShortArray): KoneList<US
 
 /**
  * A wrapper for standard [UShortArray] with unsigned indexation that also implements [KoneSettableList].
+ *
+ * @param array The backing [UShortArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -1203,6 +1357,12 @@ public value class KoneMutableUShortArray(internal val array: UShortArray): Kone
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneSettableLinearIterator] implementation for [KoneMutableUShortArray].
+     *
+     * @param array The [UShortArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal class Iterator(array: UShortArray, index: Int = 0): KoneUShortArray.Iterator(array, index), KoneSettableLinearIterator<UShort> {
         override fun setNext(element: UShort) {
             if (!hasNext()) indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -1223,6 +1383,8 @@ public value class KoneMutableUShortArray(internal val array: UShortArray): Kone
 // FIXME: KT-42977
 /**
  * An immutable wrapper for standard [UIntArray] with unsigned indexation that also implements [KoneList].
+ *
+ * @param array The backing [UIntArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -1250,6 +1412,12 @@ public value class KoneUIntArray(internal val array: UIntArray): KoneList<UInt> 
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneLinearIterator] implementation for [KoneUIntArray].
+     *
+     * @param array The [UIntArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal open class Iterator(val array: UIntArray, protected var index: Int = 0): KoneLinearIterator<UInt> {
         override fun hasNext(): Boolean = index < array.size
         override fun getNext(): UInt = if (hasNext()) array[index] else indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -1280,6 +1448,8 @@ public value class KoneUIntArray(internal val array: UIntArray): KoneList<UInt> 
 
 /**
  * A wrapper for standard [UIntArray] with unsigned indexation that also implements [KoneSettableList].
+ *
+ * @param array The backing [UIntArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -1311,6 +1481,12 @@ public value class KoneMutableUIntArray(internal val array: UIntArray): KoneSett
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneSettableLinearIterator] implementation for [KoneMutableUIntArray].
+     *
+     * @param array The [UIntArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal class Iterator(array: UIntArray, index: Int = 0): KoneUIntArray.Iterator(array, index), KoneSettableLinearIterator<UInt> {
         override fun setNext(element: UInt) {
             if (!hasNext()) indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -1331,6 +1507,8 @@ public value class KoneMutableUIntArray(internal val array: UIntArray): KoneSett
 // FIXME: KT-42977
 /**
  * An immutable wrapper for standard [ULongArray] with unsigned indexation that also implements [KoneList].
+ *
+ * @param array The backing [ULongArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -1358,6 +1536,12 @@ public value class KoneULongArray(internal val array: ULongArray): KoneList<ULon
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneLinearIterator] implementation for [KoneULongArray].
+     *
+     * @param array The [ULongArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal open class Iterator(val array: ULongArray, protected var index: Int = 0): KoneLinearIterator<ULong> {
         override fun hasNext(): Boolean = index < array.size
         override fun getNext(): ULong = if (hasNext()) array[index] else indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -1388,6 +1572,8 @@ public value class KoneULongArray(internal val array: ULongArray): KoneList<ULon
 
 /**
  * A wrapper for standard [ULongArray] with unsigned indexation that also implements [KoneSettableList].
+ *
+ * @param array The backing [ULongArray] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
@@ -1419,6 +1605,12 @@ public value class KoneMutableULongArray(internal val array: ULongArray): KoneSe
 //        return array.contentEquals(other.array)
 //    }
     
+    /**
+     * [KoneSettableLinearIterator] implementation for [KoneMutableULongArray].
+     *
+     * @param array The [ULongArray] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal class Iterator(array: ULongArray, index: Int = 0): KoneULongArray.Iterator(array, index), KoneSettableLinearIterator<ULong> {
         override fun setNext(element: ULong) {
             if (!hasNext()) indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
