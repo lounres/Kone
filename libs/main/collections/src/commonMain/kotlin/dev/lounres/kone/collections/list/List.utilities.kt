@@ -39,13 +39,10 @@ public inline fun <Element> KoneMutableList<Element>.addSeveral(number: UInt, cr
     inserter.close()
 }
 @OptIn(DelicateSeveralElementsInserterAPI::class)
-public inline fun <Element> KoneMutableList<Element>.addSeveralAt(index: UInt, number: UInt, builder: (index: UInt) -> Element) {
+public inline fun <Element> KoneMutableList<Element>.addSeveralAt(index: UInt, number: UInt, crossinline builder: (index: UInt) -> Element) {
     val inserter = startAddingSeveralAt(index = index, number = number)
-    try {
-        repeat(number) { inserter.insert(builder(it)) }
-    } finally {
-        inserter.close()
-    }
+    repeat(number) { inserter.insert(builder(it)) }
+    inserter.close()
 }
 /**
  * Adds provided [elements] at the end of the ordered collection.

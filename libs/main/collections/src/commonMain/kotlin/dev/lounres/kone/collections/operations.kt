@@ -65,7 +65,7 @@ private class KoneSeveralElementsInserterBackedByIterator<in Element>(
     private val iterator: KoneExtendableIterator<Element>,
 ) : KoneSeveralElementsInserter<Element> {
     /**
-     * Counter gf currently added elements.
+     * Counter of currently added elements.
      */
     private var currentNumberOfAddedElements = 0u
 
@@ -95,20 +95,70 @@ public fun <Element> KoneSeveralElementsInserter.Companion.basedOnIterator(
     iterator = iterator,
 )
 
+/**
+ * Represents a controller for action of removing several elements from a collection.
+ * It means that the usual workflow is the following:
+ * 1. User "freezes" collection and receives [KoneBulkElementsRemover] instance.
+ *    ("Frozen" collection is prohibited from execution of other operations on it.
+ *    Behaviour of operation called on frozen collection is undefined
+ *    and depends on the collection implementation.)
+ * 2. User iterates over elements of the collection
+ *    by checking presence of next element via the [hasNext] method of the received [KoneSeveralElementsInserter] instance
+ *    and either skipping or removing the next element via [moveNext] and [removeNext] methods.
+ *    While iterating, user can access current element and its (initial) index in the collection via [getNext] and [nextIndex] methods.
+ * 3. After iterating over all of the elements (when [hasNext] returns `false`) or earlier,
+ *    user calls [close] method of the received [KoneSeveralElementsInserter] instance.
+ *    After the call the [KoneSeveralElementsInserter] instance is not usable,
+ *    but the initial collection is unfrozen.
+ *
+ * @usesMathJax
+ */
 public interface KoneBulkElementsRemover<out Element> {
+    /**
+     * Returns `true` if there is non-visited element of the collection.
+     */
     public fun hasNext(): Boolean
+
+    /**
+     * Returns currently visited element of the collection.
+     */
     public fun getNext(): Element
+
+    /**
+     * Returns (initial) index if currently visited element of the collection.
+     */
     public fun nextIndex(): UInt
+
+    /**
+     * Moves to the next element leaving currently visited element of the collection untouched.
+     */
     public fun moveNext()
+
+    /**
+     * Moves to the next element removing currently visited element of the collection.
+     */
     public fun removeNext()
+
+    /**
+     * Closes the remover submitting the removal of the elements and unfreezing the corresponding collection.
+     */
     public fun close()
 
     public companion object;
 }
 
+/**
+ * Default [KoneBulkElementsRemover] implementation that implements its logic via [KoneRemovableIterator].
+ *
+ * @param iterator The iterator that backs the remover implementation.
+ */
 private class KoneBulkElementsRemoverBackedByIterator<out Element>(
     private val iterator: KoneRemovableIterator<Element>,
 ) : KoneBulkElementsRemover<Element> {
+    /**
+     * Counter of already iterated elements.
+     * Used to return (initial) index of currently visited element.
+     */
     private var nextElementIndex = 0u
     override fun hasNext(): Boolean = iterator.hasNext()
     override fun getNext(): Element = iterator.getNext()
@@ -118,6 +168,7 @@ private class KoneBulkElementsRemoverBackedByIterator<out Element>(
         iterator.moveNext()
     }
     override fun removeNext() {
+        nextElementIndex++
         iterator.removeNext()
     }
     override fun close() {}
