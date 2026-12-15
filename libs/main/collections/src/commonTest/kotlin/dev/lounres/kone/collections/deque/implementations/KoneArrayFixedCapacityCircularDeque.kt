@@ -18,6 +18,9 @@ import dev.lounres.kone.collections.deque.KoneDequeValidator
 import dev.lounres.kone.collections.deque.KoneFixedCapacityDequeProducer
 
 
+/**
+ * [DequeImplementationDescription] for [KoneArrayFixedCapacityCircularDeque].
+ */
 object KoneArrayFixedCapacityCircularDequeDescription : DequeImplementationDescription {
     override val name: String get() = "KoneArrayFixedCapacityCircularDeque"
     
