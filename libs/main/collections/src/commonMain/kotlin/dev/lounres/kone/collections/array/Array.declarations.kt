@@ -20,6 +20,8 @@ import kotlin.jvm.JvmInline
 // FIXME: KT-42977
 /**
  * An immutable wrapper for standard [Array] with unsigned indexation that also implements [KoneList].
+ *
+ * @param array The backing [Array] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @JvmInline
@@ -46,6 +48,12 @@ public value class KoneArray<out Element>(internal val array: Array<out Element>
 //        return array.contentEquals(other.array)
 //    }
 
+    /**
+     * [KoneLinearIterator] implementation for [KoneArray].
+     *
+     * @param array The [Array] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal open class Iterator<Element>(open val array: Array<out Element>, protected var index: Int = 0): KoneLinearIterator<Element> {
         override fun hasNext(): Boolean = index < array.size
         override fun getNext(): Element = if (hasNext()) array[index] else indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
@@ -76,6 +84,8 @@ public value class KoneArray<out Element>(internal val array: Array<out Element>
 
 /**
  * A wrapper for standard [Array] with unsigned indexation that also implements [KoneSettableList].
+ *
+ * @param array The backing [Array] instance.
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @JvmInline
@@ -107,6 +117,12 @@ public value class KoneMutableArray<Element>(internal val array: Array<Element>)
 //        return array.contentEquals(other.array)
 //    }
 
+    /**
+     * [KoneLinearIterator] implementation for [KoneArray].
+     *
+     * @param array The [Array] to iterate over.
+     * @param index Stores current index of iterator's head. Must be from `0` to `array.size` inclusive.
+     */
     internal class Iterator<Element>(override val array: Array<Element>, index: Int = 0): KoneArray.Iterator<Element>(array, index), KoneSettableLinearIterator<Element> {
         override fun setNext(element: Element) {
             if (!hasNext()) indexOutOfBoundsException(index.toUInt(), array.size.toUInt())
