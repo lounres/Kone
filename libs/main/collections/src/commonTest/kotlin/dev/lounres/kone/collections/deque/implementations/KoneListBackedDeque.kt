@@ -20,6 +20,9 @@ import dev.lounres.kone.collections.list.contexts.KoneGrowableMutableListProduce
 import dev.lounres.kone.collections.list.contexts.KoneResizableMutableListProducer
 
 
+/**
+ * [DequeImplementationDescription] for [KoneListBackedDeque] over a list described in [listImplementationDescription].
+ */
 class KoneListBackedDequeDescription(
     private val listImplementationDescription: ListImplementationDescription
 ) : DequeImplementationDescription {

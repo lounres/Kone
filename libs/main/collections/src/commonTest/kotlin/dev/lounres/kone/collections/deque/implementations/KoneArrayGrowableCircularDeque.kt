@@ -21,6 +21,9 @@ import dev.lounres.kone.repeat
 import dev.lounres.kone.scope
 
 
+/**
+ * [DequeImplementationDescription] for [KoneArrayGrowableCircularDeque].
+ */
 object KoneArrayGrowableCircularDequeDescription : DequeImplementationDescription {
     override val name: String get() = "KoneArrayGrowableCircularDeque"
     
