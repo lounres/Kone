@@ -30,7 +30,7 @@ object KoneArrayGrowableCircularDequeDescription : DequeImplementationDescriptio
     }
     
     override val dequeValidator: KoneDequeValidator = object : KoneDequeValidator {
-        context(_: AssertionScope)
+        context(assertionScope: AssertionScope)
         override fun <Element : Any> validate(deque: KoneDeque<Element>) {
             if (deque !is KoneArrayGrowableCircularDeque) {
                 fail("The list is invalid")

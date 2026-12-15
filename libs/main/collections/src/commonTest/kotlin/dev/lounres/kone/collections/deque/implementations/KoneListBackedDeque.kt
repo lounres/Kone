@@ -40,7 +40,7 @@ class KoneListBackedDequeDescription(
     }
     
     override val dequeValidator: KoneDequeValidator = object : KoneDequeValidator {
-        context(_: AssertionScope)
+        context(assertionScope: AssertionScope)
         override fun <Element : Any> validate(deque: KoneDeque<Element>) {
             if (deque !is KoneListBackedDeque) {
                 fail("Deque is invalid")

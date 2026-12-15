@@ -25,7 +25,7 @@ object KoneArrayResizableCircularDequeDescription : DequeImplementationDescripti
     }
     
     override val dequeValidator: KoneDequeValidator = object : KoneDequeValidator {
-        context(_: AssertionScope)
+        context(assertionScope: AssertionScope)
         override fun <Element : Any> validate(deque: KoneDeque<Element>) {
             if (deque !is KoneArrayResizableCircularDeque) {
                 fail("The list is invalid")
