@@ -6,7 +6,6 @@
 package dev.lounres.kone.graphs
 
 import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
-import dev.lounres.kone.collections.array.toKoneArray
 import dev.lounres.kone.collections.noNextElementInIteratorException
 import dev.lounres.kone.collections.set.KoneReifiedSet
 import dev.lounres.kone.collections.set.KoneSetIterator
@@ -77,7 +76,6 @@ public operator fun HypergraphEdgeEnds.minus(vertex: HypergraphVertex): Hypergra
 public val HypergraphEdge.ends: HypergraphEdgeEnds
     get() {
         require(vertices.size == 2u) { TODO() }
-        val vertices = vertices.toKoneArray()
         return HypergraphEdgeEnds(vertices[0u], vertices[1u])
     }
 
@@ -90,7 +88,6 @@ public enum class GraphEdgeDirection {
 public val HypergraphEdge.start: HypergraphVertex
     get() {
         require(vertices.size == 2u) { TODO() }
-        val vertices = vertices.toKoneArray()
         return when (properties[GraphEdgeDirection.Key]) {
             FromFirstToSecond -> vertices[0u]
             FromSecondToFirst -> vertices[1u]
@@ -100,7 +97,6 @@ public val HypergraphEdge.start: HypergraphVertex
 public val HypergraphEdge.end: HypergraphVertex
     get() {
         require(vertices.size == 2u) { TODO() }
-        val vertices = vertices.toKoneArray()
         return when (properties[GraphEdgeDirection.Key]) {
             FromFirstToSecond -> vertices[1u]
             GraphEdgeDirection.FromSecondToFirst -> vertices[0u]
