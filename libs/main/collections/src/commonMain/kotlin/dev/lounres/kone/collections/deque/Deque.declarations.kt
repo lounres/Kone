@@ -11,7 +11,7 @@ import dev.lounres.kone.collections.EmptyDequeAccessException
 /**
  * Represents a finite sequence of elements that can be extended or reduced from both its ends.
  *
- * This interface's inheritors must have some specific structure that provides optimised elements access and mutability.
+ * This interface's inheritors must have some specific structure that provides optimized elements access and mutability.
  * Without it (or with bad time complexity like \(O(n)\)) the interface should not be used.
  */
 public interface KoneDeque<Element> {

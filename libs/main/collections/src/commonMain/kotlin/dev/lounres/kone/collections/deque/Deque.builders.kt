@@ -8,4 +8,7 @@ package dev.lounres.kone.collections.deque
 import dev.lounres.kone.collections.deque.implementations.KoneArrayResizableCircularDeque
 
 
+/**
+ * Returns empty deque.
+ */
 public fun <Element> KoneDeque.Companion.empty(): KoneDeque<Element> = KoneArrayResizableCircularDeque()
