@@ -144,6 +144,9 @@ public interface KoneBulkElementsRemover<out Element> {
      */
     public fun close()
 
+    /**
+     * Companion object for [KoneBulkElementsRemover] interface providing interface-associated functionality.
+     */
     public companion object;
 }
 
@@ -174,6 +177,11 @@ private class KoneBulkElementsRemoverBackedByIterator<out Element>(
     override fun close() {}
 }
 
+/**
+ * Returns default [KoneBulkElementsRemover] implementation that implements its logic via provided [iterator].
+ *
+ * @param iterator The iterator that backs the inserter implementation.
+ */
 public fun <Element> KoneBulkElementsRemover.Companion.basedOnIterator(
     iterator: KoneRemovableIterator<Element>,
 ): KoneBulkElementsRemover<Element> = KoneBulkElementsRemoverBackedByIterator(
