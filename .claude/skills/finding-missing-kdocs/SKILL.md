@@ -58,7 +58,7 @@ After you collected all declarations, in next steps, use only such found declara
 ### Step: Aggregate and output the gathered data
 
 Create a Markdown file `missing-kdocs-report.md`.
-If user does not specify the place for the file then create it in the agent's directory.
+If user does not specify the place for the file then create it in user temporary directory.
 All the following text must be added into the file.
 
 Group all the declarations by their modules.
@@ -68,7 +68,7 @@ Sort the groups by their module dependencies.
 Add section `# Summary` and a (Markdown) table with columns "Module" and "Undocumented declarations".
 In the table, each line corresponds to a group from previous paragraph. It contains the module name in form
 ```markdown
-[`/path/from/Kone/project/to/module`](#/path/from/Kone/project/to/module)
+[`/path/from/kone_project/to/module`](#/path/from/koneProject/to/module)
 ```
 in the first column and the number of elements in the group in the second column.
 
