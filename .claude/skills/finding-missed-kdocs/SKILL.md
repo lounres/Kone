@@ -7,25 +7,9 @@ description: Finds missing KDocs in Kone project and aggregates the result. Use 
 
 This skill presents a readable report of undocumented Kotlin declarations.
 
-## Terminology
+## Prerequisites
 
-Kotlin classifier
-: It is either Kotlin class, Kotlin interface, Kotlin object (a.k.a. singleton), Kotlin enum class, or Kotlin enum class entry (a.k.a. just "Kotlin enum entry"). Anonymous objects are not Kotlin classifiers.
-
-Kotlin class-like declaration
-: It is either Kotlin classifier or Kotlin type alias.
-
-Kotlin named function
-: It is `fun`-defined declaration. The `fun` must be followed by the function name. Otherwise, it is not a Kotlin named function.
-
-Kotlin property
-: It is a `val`/`var`-defined declaration. The `val`/`var` must be followed by the property name. Otherwise, it is not a Kotlin property. It may or may not have getter, setter, and backing field. Local variables and global constants are properties as well. Primary constructor `val`/`var`-defined parameters are the constructor parameters and Kotlin properties at the same time.
-
-Kotlin callable declaration
-: It is either Kotlin property or Kotlin named function.
-
-Kotlin declaration
-: Either Kotlin class-like declaration or Kotlin callable declaration.
+- In attempt to understand Kotlin terminology use `kotlin-helper` skill. Do not try to load the terminology from memory.
 
 ## Instruction to use
 
@@ -66,21 +50,19 @@ The files contain declarations you should collect. Collect them.
 
 ### Step: Filter the declarations
 
-In next steps, use all the found declarations that has no explicit nor implicit KDoc comments and are not local declarations.
-
-Explicit KDoc comment is written explicitly before the declaration.
-The only things that can separate the declaration from its explicit KDoc comment are modifiers, annotations, etc. of the declaration. Another declarations can not be defined between the declaration and its KDoc comment. (So KDoc comment is "attached" to the first declaration it has after it.)
-
-Implicit KDoc comment is written in KDoc comment of one of its parents in corresponding `@`-tagged section. For example, properties can be described right after `@property <the property name>` tag in some class's string. However, in case of `val`/`var`-defined primary constructor parameters, both the parameter and the corresponding property can be described by only `@param` or `@property` tag.
-
-Local declarations are declarations that are placed inside some function's body, some getter's body, some setter's body, or as some initializer of property or backing field.
-
-Again, declarations that are local, have explicit KDoc comment, or have implicit KDoc comment must be omitted. All other declarations must be used further.
+After you collected all declarations, in next steps, use only such found declarations that:
+1. They are not documented in KDocs (their own KDoc or via any KDoc tag like `@param`, `@property`, etc. in other KDocs).
+1. They are not local.
 
 ### Step: Aggregate and output the gathered data
 
 Group all the declarations by their modules.
-For each such module-wide group, write
+Sort the groups by their module dependencies.
+(I.e. for any two modules `A` and `B`, if `B` depends on `A` (which is defined by their `build.gradle.kts` files) then group corresponding to `A` should go before group corresponding to `B`.)
+
+Generate a (Markdown) table with columns "Module" and "Undocumented declarations". In the table, each line corresponds to a group from previous paragraph and contains the module name in the first column and the number of elements in the group in the second one.
+
+Then for each such module-wide group, write
 ```markdown
 # `/path/from/Kone/project/to/module`
 
