@@ -31,6 +31,7 @@ public interface AssertionScope {
      *
      * @param assertionResult The assertion to consume, containing the failure message and optional cause.
      */
+    // TODO: Make the method 'suspend' so that 'firmly { ... }' block will just throw the current coroutine out.
     public fun consumeAssertion(assertionResult: Assertion)
     
     /**
