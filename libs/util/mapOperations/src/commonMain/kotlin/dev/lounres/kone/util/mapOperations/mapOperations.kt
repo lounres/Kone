@@ -5,6 +5,8 @@
 
 package dev.lounres.kone.util.mapOperations
 
+import kotlinx.library.watchdog.IntentionallyMutableCollection
+import kotlinx.library.watchdog.IntentionallyPairOrTriple
 import kotlin.contracts.InvocationKind.*
 import kotlin.contracts.contract
 
@@ -153,6 +155,7 @@ public inline fun <K, V> Map<out K, V>.withPutOrChanged(key: K, valueOnPut: () -
  * @param destination The mutable map that receives copies of all entries from this map.
  * @return [destination] after all entries have been copied.
  */
+@IntentionallyMutableCollection(reason = API_DESIGN)
 @IgnorableReturnValue
 public fun <K, V, D: MutableMap<in K, in V>> Map<out K, V>.copyTo(destination: D): D {
     for ((val key, val value) in this) {
@@ -177,6 +180,7 @@ public fun <K, V, D: MutableMap<in K, in V>> Map<out K, V>.copyTo(destination: D
  * destination value, and the new value from this map, and returns the value to store.
  * @return [destination] after all entries have been merged.
  */
+@IntentionallyMutableCollection(reason = API_DESIGN)
 @IgnorableReturnValue
 public inline fun <K, V: W, W, D: MutableMap<in K, W>> Map<out K, V>.copyToBy(destination: D, resolve: (key: K, currentValue: W, newValue: V) -> W): D {
     for ((val key, val value) in this) {
@@ -200,6 +204,7 @@ public inline fun <K, V: W, W, D: MutableMap<in K, W>> Map<out K, V>.copyToBy(de
  * @param transform Called with each entry of this map; its result becomes the value stored under the entry's key.
  * @return [destination] after all transformed entries have been copied.
  */
+@IntentionallyMutableCollection(reason = API_DESIGN)
 @IgnorableReturnValue
 public inline fun <K, V, W, D: MutableMap<K, W>> Map<out K, V>.copyMapTo(destination: D, transform: (Map.Entry<K, V>) -> W): D {
     for (entry in this) {
@@ -225,6 +230,7 @@ public inline fun <K, V, W, D: MutableMap<K, W>> Map<out K, V>.copyMapTo(destina
  * destination value, and the original entry value from this map, and returns the value to store.
  * @return [destination] after all transformed entries have been merged.
  */
+@IntentionallyMutableCollection(reason = API_DESIGN)
 @IgnorableReturnValue
 public inline fun <K, V, W, D: MutableMap<K, W>> Map<out K, V>.copyMapToBy(destination: D, transform: (Map.Entry<K, V>) -> W, resolve: (key: K, currentValue: W, newValue: V) -> W): D {
     for (entry in this) {
@@ -248,6 +254,7 @@ public inline fun <K, V, W, D: MutableMap<K, W>> Map<out K, V>.copyMapToBy(desti
  * @param destination The mutable map that receives the merged entries.
  * @return [destination] after the merge completes.
  */
+@IntentionallyMutableCollection(reason = API_DESIGN)
 @IgnorableReturnValue
 public fun <K, V, D: MutableMap<in K, in V>> mergeTo(map1: Map<out K, V>, map2: Map<out K, V>, destination: D): D {
     for ((val key, val value) in map1) {
@@ -277,6 +284,7 @@ public fun <K, V, D: MutableMap<in K, in V>> mergeTo(map1: Map<out K, V>, map2: 
  * the key, the value from [map1], and the value from [map2], and returns the value to store.
  * @return [destination] after the merge completes.
  */
+@IntentionallyMutableCollection(reason = API_DESIGN)
 @IgnorableReturnValue
 public inline fun <K, V1: W, V2: W, W, D: MutableMap<K, W>> mergeToBy(map1: Map<out K, V1>, map2: Map<out K, V2>, destination: D, resolve: (key: K, value1: V1, value2: V2) -> W): D {
     for (key in map2.keys) {
@@ -347,6 +355,8 @@ public inline fun <K, V1: W, V2: W, W> mergeBy(map1: Map<out K, V1>, map2: Map<o
  * the new value, and returns the value to store.
  * @return [destination] after all pairs have been added.
  */
+@IntentionallyMutableCollection(reason = API_DESIGN)
+@IntentionallyPairOrTriple(reason = EXTERNAL_CONTRACT, description = "Pair is massively used Kotlin stdlib maps utilities. This function mimics the pattern.")
 @IgnorableReturnValue
 public inline fun <T, K, V, D : MutableMap<K, V>> Iterable<T>.associateTo(destination: D, transform: (T) -> Pair<K, V>, resolve: (key: K, currentValue: V, newValue: V) -> V): D {
     for (element in this) {
@@ -374,6 +384,7 @@ public inline fun <T, K, V, D : MutableMap<K, V>> Iterable<T>.associateTo(destin
  * the new value, and returns the value to store.
  * @return [destination] after all pairs have been added.
  */
+@IntentionallyMutableCollection(reason = API_DESIGN)
 @IgnorableReturnValue
 public inline fun <T, K, V, D : MutableMap<K, V>> Iterable<T>.associateByTo(destination: D, keySelector: (T) -> K, valueTransform: (T) -> V, resolve: (key: K, currentValue: V, newValue: V) -> V): D {
     for (element in this) {
@@ -400,6 +411,7 @@ public inline fun <T, K, V, D : MutableMap<K, V>> Iterable<T>.associateByTo(dest
  * the new value, and returns the value to store.
  * @return [destination] after all pairs have been added.
  */
+@IntentionallyMutableCollection(reason = API_DESIGN)
 @IgnorableReturnValue
 public inline fun <T, K, D : MutableMap<K, T>> Iterable<T>.associateByTo(destination: D, keySelector: (T) -> K, resolve: (key: K, currentValue: T, newValue: T) -> T): D {
     for (element in this) {
@@ -424,6 +436,7 @@ public inline fun <T, K, D : MutableMap<K, T>> Iterable<T>.associateByTo(destina
  * and returns the value to store.
  * @return A new map containing the generated key–value pairs.
  */
+@IntentionallyPairOrTriple(reason = EXTERNAL_CONTRACT, description = "Pair is massively used Kotlin stdlib maps utilities. This function mimics the pattern.")
 public inline fun <T, K, V> Iterable<T>.associate(transform: (T) -> Pair<K, V>, resolve: (key: K, currentValue: V, newValue: V) -> V): Map<K, V> =
     associateTo(LinkedHashMap(), transform, resolve)
 
@@ -477,6 +490,7 @@ public inline fun <T, K> Iterable<T>.associateBy(keySelector: (T) -> K, resolve:
  * transformed value, and returns the value to store.
  * @return [destination] after all transformed entries have been added.
  */
+@IntentionallyMutableCollection(reason = API_DESIGN)
 @IgnorableReturnValue
 public inline fun <K, V, W, D : MutableMap<K, W>> Map<out K, V>.mapValuesTo(destination: D, transform: (Map.Entry<K, V>) -> W, resolve: (key: K, currentValue: W, newValue: W) -> W): D =
     entries.associateByTo(destination, { it.key }, transform, resolve)
@@ -497,6 +511,7 @@ public inline fun <K, V, W, D : MutableMap<K, W>> Map<out K, V>.mapValuesTo(dest
  * and the new value, and returns the value to store.
  * @return [destination] after all transformed entries have been added.
  */
+@IntentionallyMutableCollection(reason = API_DESIGN)
 @IgnorableReturnValue
 public inline fun <K, V, L, D : MutableMap<L, V>> Map<out K, V>.mapKeysTo(destination: D, transform: (Map.Entry<K, V>) -> L, resolve: (key: L, currentValue: V, newValue: V) -> V): D =
     entries.associateByTo(destination, transform, { it.value }, resolve)
