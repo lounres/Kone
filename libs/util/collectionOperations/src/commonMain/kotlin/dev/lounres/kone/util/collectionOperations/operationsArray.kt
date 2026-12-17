@@ -5,6 +5,8 @@
 
 package dev.lounres.kone.util.collectionOperations
 
+import kotlinx.library.watchdog.IntentionallyNullableBoolean
+
 
 /**
  * Returns the first element in this object array for which [predicate] returns `true`.
@@ -250,6 +252,7 @@ public inline fun DoubleArray.firstThatOrNull(predicate: (index: Int, Double) ->
  * @param predicate Called with the index and each element; should return `true` for the element to return.
  * @return The first matching element, or `null` if no element satisfies [predicate].
  */
+@IntentionallyNullableBoolean(reason = API_DESIGN)
 public inline fun BooleanArray.firstThatOrNull(predicate: (index: Int, Boolean) -> Boolean): Boolean? {
     this.forEachIndexed { index, t -> if (predicate(index, t)) return t }
     return null
@@ -688,6 +691,7 @@ public inline fun DoubleArray.lastThatOrNull(predicate: (index: Int, Double) -> 
  * @param predicate Called with the index and each element; should return `true` for the element to return.
  * @return The last matching element, or `null` if no element satisfies [predicate].
  */
+@IntentionallyNullableBoolean(reason = API_DESIGN)
 public inline fun BooleanArray.lastThatOrNull(predicate: (index: Int, Boolean) -> Boolean): Boolean? {
     for (index in this.indices.reversed()) {
         val element = this[index]
