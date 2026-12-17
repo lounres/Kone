@@ -11,10 +11,17 @@ import kotlin.contracts.contract
 import kotlinx.atomicfu.locks.withLock as originalWithLock
 
 
+/**
+ * Wrapper around original `withLock` method.
+ * Runs the [block] under lock on [this] [ReentrantLock].
+ *
+ * It is made just to provide contracts.
+ */
 @Suppress("WRONG_INVOCATION_KIND")
 public inline fun <Result> ReentrantLock.withLock(block: () -> Result): Result {
     contract {
         callsInPlace(block, InvocationKind.EXACTLY_ONCE)
+        returnsResultOf(block)
     }
     return originalWithLock { block() }
 }
