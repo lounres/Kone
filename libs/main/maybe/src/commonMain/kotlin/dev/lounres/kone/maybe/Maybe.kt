@@ -28,9 +28,13 @@ public sealed interface Maybe<out Element>
  *
  * @param value The present value. See [Maybe] for more.
  */
-@IntentionallyDataClass(reason = API_DESIGN)
 @Serializable
-public data class Some<out Element>(val value: Element): Maybe<Element>
+@WillBecomeValue
+public class Some<out Element>(public val value: Element): Maybe<Element> {
+    override fun toString(): String = "Some($value)"
+    override fun equals(other: Any?): Boolean = other is Some<*> && value == other.value
+    override fun hashCode(): Int = value.hashCode()
+}
 
 /**
  * Just a simple marker of a value absence that is a part of [Maybe] purpose. See its docs for more.

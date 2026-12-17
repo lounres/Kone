@@ -342,6 +342,7 @@ stal {
 
                     // TODO: Enable eventually.
                     suggestAbiValidation = false
+                    javaInterop { enabled = false }
                 }
             }
             

@@ -33,6 +33,7 @@ public val koneOptIns: List<String> = listOf(
     "kotlin.ExperimentalStdlibApi",
     "kotlin.ExperimentalSubclassOptIn",
     "kotlin.ExperimentalUnsignedTypes",
+    "kotlin.ExperimentalValueClassesApi",
     "kotlin.uuid.ExperimentalUuidApi",
     "kotlin.concurrent.atomics.ExperimentalAtomicApi",
     "kotlinx.serialization.ExperimentalSerializationApi",
