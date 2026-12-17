@@ -14,8 +14,8 @@ import kotlin.contracts.contract
 /**
  * Represents a registration of an implied key with its mapping function.
  * 
- * @property key The [RegistryKey] that can be implied.
- * @property mapping A function that computes the value for the implied key from the source value.
+ * @param key The [RegistryKey] that can be implied.
+ * @param mapping A function that computes the value for the implied key from the source value.
  * @param I The type of the source value from which implied values are derived.
  * @param T The type of the value that the implied key will produce.
  */

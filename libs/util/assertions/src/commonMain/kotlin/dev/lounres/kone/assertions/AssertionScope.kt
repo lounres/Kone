@@ -44,9 +44,9 @@ public interface AssertionScope {
     /**
      * Represents the result of an assertion check.
      *
-     * @property message The failure message describing what went wrong. This message is used to construct
+     * @param message The failure message describing what went wrong. This message is used to construct
      *   the error message when the assertion fails.
-     * @property cause The throwable that caused the assertion to fail, if any. This is included as the
+     * @param cause The throwable that caused the assertion to fail, if any. This is included as the
      *   cause of the thrown [AssertionError].
      */
     public data class Assertion(val message: String, val cause: Throwable? = null)

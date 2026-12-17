@@ -18,8 +18,8 @@ import kotlin.contracts.contract
 /**
  * Represents a registration entry in a registry, containing a key-value pair.
  * 
- * @property key The [RegistryKey] associated with the [value].
- * @property value The value stored in the registry for the given [key].
+ * @param key The [RegistryKey] associated with the [value].
+ * @param value The value stored in the registry for the given [key].
  * @param T The type of the value.
  */
 public data class Registration<T>(
@@ -190,7 +190,7 @@ public infix fun <T> RegistryKey<in T>.correspondsTo(value: T) {
  * Default [MutableRegistry] implementation
  * delegating all operations to (non-thread-safe) [MutableMap] instance [content].
  *
- * @property content The [MutableMap] instance that backs the implementation.
+ * @param content The [MutableMap] instance that backs the implementation.
  *     Stores `registryKey -> value` pairs in `RegistryKeyMapWrapper(registryKey) -> value` way.
  */
 @Suppress("UNCHECKED_CAST")

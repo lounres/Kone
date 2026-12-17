@@ -23,7 +23,7 @@ public sealed interface Maybe<out Element>
 /**
  * Just a simple value container that is a part of [Maybe] purpose. See its docs for more.
  *
- * @property value The present value. See [Maybe] for more.
+ * @param value The present value. See [Maybe] for more.
  */
 @Serializable
 public data class Some<out Element>(val value: Element): Maybe<Element>

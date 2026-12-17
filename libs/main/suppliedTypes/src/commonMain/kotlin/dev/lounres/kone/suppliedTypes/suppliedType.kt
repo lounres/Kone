@@ -46,9 +46,9 @@ public sealed interface SuppliedType {
      * For now, this class's instances can be made only manually.
      * It is planned to make Kotlin compiler plugin that creates them automatically.
      *
-     * @property fullyQualifiedName It is a fully qualified name of the classifier.
-     * @property typeArguments It is a list of type arguments that are projections of other type suppliers.
-     * @property isNullable Defines if the type supplier describes nullable type.
+     * @param fullyQualifiedName It is a fully qualified name of the classifier.
+     * @param typeArguments It is a list of type arguments that are projections of other type suppliers.
+     * @param isNullable Defines if the type supplier describes nullable type.
      */
     @Serializable
     public class Regular @DelicateSuppliedTypeConstructor constructor(
@@ -126,8 +126,8 @@ public sealed interface SuppliedProjection {
      * For now, this class's instances can be made only manually.
      * It is planned to make Kotlin compiler plugin that creates them automatically.
      *
-     * @property variance is a variance of the type supplier.
-     * @property type ia a backing type supplier.
+     * @param variance is a variance of the type supplier.
+     * @param type ia a backing type supplier.
      */
     @Serializable
     public data class Regular(val variance: KVariance, val type: SuppliedType) : SuppliedProjection {

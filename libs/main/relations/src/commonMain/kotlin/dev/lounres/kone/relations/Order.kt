@@ -27,7 +27,7 @@ import kotlin.ranges.OpenEndRange as KotlinOpenEndRange
  *
  * Names of the enumerated elements say for themselves.
  *
- * @property kotlinComparisonResult The corresponding integer value for use with Kotlin's standard comparison.
+ * @param kotlinComparisonResult The corresponding integer value for use with Kotlin's standard comparison.
  *        `1` for [LeftIsGreaterThanRight], `-1` for [LeftIsLessThanRight], `0` for [Equal].
  */
 public enum class ComparisonResult(@JvmField internal val kotlinComparisonResult: Int) {

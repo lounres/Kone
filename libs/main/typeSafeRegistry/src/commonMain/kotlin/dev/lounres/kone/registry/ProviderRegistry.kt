@@ -68,8 +68,8 @@ public fun <T> RegisteredValueProvider.Companion.cached(provider: RegisteredValu
 /**
  * Represents a registration entry in a provider registry, containing a key-provider pair.
  * 
- * @property key The [RegistryKey] associated with the [provider].
- * @property provider The [RegisteredValueProvider] that computes the value for the given [key].
+ * @param key The [RegistryKey] associated with the [provider].
+ * @param provider The [RegisteredValueProvider] that computes the value for the given [key].
  * @param T The type of the value provided by the provider.
  */
 public data class ProvidingRegistration<T>(
@@ -199,7 +199,7 @@ public infix fun <T> RegistryKey<in T>.correspondsTo(provider: RegisteredValuePr
  * Default [MutableProviderRegistry] implementation
  * delegating all operations to (non-thread-safe) [MutableMap] instance [content].
  *
- * @property content The [MutableMap] instance that backs the implementation.
+ * @param content The [MutableMap] instance that backs the implementation.
  *     Stores `registryKey -> provider` pairs in `RegistryKeyMapWrapper(registryKey) -> provider` way.
  */
 @Suppress("UNCHECKED_CAST")
