@@ -68,13 +68,13 @@ Sort the groups by their module dependencies.
 Add section `# Summary` and a (Markdown) table with columns "Module" and "Undocumented declarations".
 In the table, each line corresponds to a group from previous paragraph. It contains the module name in form
 ```markdown
-[`/path/from/kone_project/to/module`](#/path/from/koneProject/to/module)
+[`/path/from/koneProject/to/module`](#/path/from/kone_project/to/module)
 ```
 in the first column and the number of elements in the group in the second column.
 
 Then add section `# Details` and, for each such module-wide group, write
 ```markdown
-<h2 id = "/path/from/Kone/project/to/module"><code>/path/from/Kone/project/to/module</code></h2>
+<h2 id = "/path/from/kone_project/to/module"><code>/path/from/koneProject/to/module</code></h2>
 
 ```
 and then apply the next paragraph.
@@ -121,11 +121,11 @@ Then the result should look like
 
 | Module                                                  | Undocumented declarations |
 |:--------------------------------------------------------|:-------------------------:|
-| [`/gradleLibs/jmhTaskPatch`](#/gradleLibs/jmhTaskPatch) |             3             |
+| [`/gradleLibs/jmhTaskPatch`](#/gradle_libs/jmh_task_patch) |             3             |
 
 # Details
 
-<h2 id = "/gradleLibs/jmhTaskPatch"><code>/gradleLibs/jmhTaskPatch</code></h2>
+<h2 id = "/gradle_libs/jmh_task_patch"><code>/gradleLibs/jmhTaskPatch</code></h2>
 
 ### `dev.lounres.kone.gradleLibs.jmhTaskPatch`
 
