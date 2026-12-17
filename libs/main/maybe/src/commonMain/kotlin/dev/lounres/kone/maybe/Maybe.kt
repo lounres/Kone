@@ -5,7 +5,6 @@
 
 package dev.lounres.kone.maybe
 
-import kotlinx.library.watchdog.IntentionallyDataClass
 import kotlinx.library.watchdog.IntentionallyExhaustive
 import kotlinx.serialization.Serializable
 
