@@ -5,9 +5,8 @@
 
 package dev.lounres.kone.computationalGeometry.polytopes
 
-import dev.lounres.kone.algebraic.equality
-import dev.lounres.kone.algebraic.hashing
-import dev.lounres.kone.algebraic.monoid
+import dev.lounres.kone.algebraic.Monoid
+import dev.lounres.kone.algebraic.defaultForUInt
 import dev.lounres.kone.collections.interop.toKoneList
 import dev.lounres.kone.collections.iterable.isNotEmpty
 import dev.lounres.kone.collections.iterator.next
@@ -86,18 +85,18 @@ public fun simplexOn(vertices: KoneList<Polytope>): Polytope {
     val faces = KoneArrayFixedCapacityList<KoneMap<KoneList<UInt>, Polytope>>(dimension + 2u)
     faces.add(
         vertices.withIndex().associate(
-            keyEquality = KoneList.equality(UInt.equality()),
-            keyHashing = KoneList.hashing(UInt.hashing()),
+            keyEquality = KoneList.equality(Equality.defaultForUInt()),
+            keyHashing = KoneList.hashing(Hashing.defaultForUInt()),
         ) { (val index, val vertex = value) ->
             KoneList.generate(dimension + 1u) { if (it == index) 1u else 0u } mapsTo vertex
         }
     )
     for (dim in 1u .. dimension + 1u) faces.add(
         KoneMap.build(
-            keyEquality = KoneList.equality(UInt.equality()),
-            keyHashing = KoneList.hashing(UInt.hashing()),
+            keyEquality = KoneList.equality(Equality.defaultForUInt()),
+            keyHashing = KoneList.hashing(Hashing.defaultForUInt()),
         ) {
-            for (flags in KoneList.generate(dimension + 1u) { if (it <= dim) 1u else 0u }.permutationsWithoutRepetitions(equality = UInt.equality()))
+            for (flags in KoneList.generate(dimension + 1u) { if (it <= dim) 1u else 0u }.permutationsWithoutRepetitions(equality = Equality.defaultForUInt()))
                 this[flags] = Polytope(
                     dimension = dim,
                     faces = KoneList.generate(dim) {
@@ -106,7 +105,7 @@ public fun simplexOn(vertices: KoneList<Polytope>): Polytope {
                             elementHashing = Hashing.defaultFor(),
                         )
                     }.apply {
-                        KoneContext.localUnwrap(UInt.monoid())
+                        KoneContext.localUnwrap(Monoid.defaultForUInt())
                         for (subflags in cartesianProduct(flags.map { (0u .. it).toKoneList() }))
                             if (subflags.sum() in 1u .. dim)
                                 this[subflags.sum() - 1u].add(faces[subflags.sum() - 1u][subflags])
