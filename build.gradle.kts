@@ -357,6 +357,11 @@ stal {
         "kotlin compiler library" {
             apply<DevKitCompilerLibrary>()
             the<KotlinMultiplatformExtension>().commonSettings()
+            pluginManager.withPlugin("org.jetbrains.kotlin.library.api-watchdog") {
+                dependencies {
+                    add("apiWatchdogExemptNonTransitive", "org.jetbrains.kotlin:kotlin-compiler")
+                }
+            }
         }
         "kotlin compiler plugin" {
             apply<DevKitCompilerPlugin>()
@@ -386,6 +391,12 @@ stal {
                             implementation(projects.plugins.testUtil)
                         }
                     }
+                }
+            }
+
+            pluginManager.withPlugin("org.jetbrains.kotlin.library.api-watchdog") {
+                dependencies {
+                    add("apiWatchdogExemptNonTransitive", "org.jetbrains.kotlin:kotlin-compiler")
                 }
             }
             
