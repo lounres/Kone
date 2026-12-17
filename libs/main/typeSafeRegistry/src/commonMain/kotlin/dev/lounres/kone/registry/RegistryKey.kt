@@ -5,6 +5,9 @@
 
 package dev.lounres.kone.registry
 
+import kotlinx.library.watchdog.ExemptionReason.API_DESIGN
+import kotlinx.library.watchdog.IntentionallyOpen
+
 
 /**
  * A key that is used to retrieve a value of type [T] from a [ProviderRegistry].
@@ -14,6 +17,7 @@ package dev.lounres.kone.registry
  * 
  * @param T The type of the value associated with this key.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface RegistryKey<T> {
     /**
      * Key context that describes equality between this key and other keys.

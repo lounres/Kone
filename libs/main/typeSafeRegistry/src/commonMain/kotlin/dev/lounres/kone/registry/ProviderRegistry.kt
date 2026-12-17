@@ -13,6 +13,8 @@ import dev.lounres.kone.registry.internal.EmptyIterable
 import dev.lounres.kone.registry.internal.RegistryKeyMapWrapper
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
+import kotlinx.library.watchdog.ExemptionReason.API_DESIGN
+import kotlinx.library.watchdog.IntentionallyOpen
 import kotlin.collections.set
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
@@ -27,6 +29,7 @@ import kotlin.contracts.contract
  * 
  * @param T The type of value provided by this provider.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public fun interface RegisteredValueProvider<out T> {
     /**
      * Gets the value provided by this provider.
@@ -72,10 +75,15 @@ public fun <T> RegisteredValueProvider.Companion.cached(provider: RegisteredValu
  * @param provider The [RegisteredValueProvider] that computes the value for the given [key].
  * @param T The type of the value provided by the provider.
  */
-public data class ProvidingRegistration<T>(
-    val key: RegistryKey<T>,
-    val provider: RegisteredValueProvider<T>,
-)
+@WillBecomeValue
+public class ProvidingRegistration<T>(
+    public val key: RegistryKey<T>,
+    public val provider: RegisteredValueProvider<T>,
+) {
+    override fun toString(): String = "ProvidingRegistration(key=$key, provider=$provider)"
+    override fun equals(other: Any?): Boolean = other is ProvidingRegistration<*> && other.key == key && other.provider == provider
+    override fun hashCode(): Int = key.hashCode() * 31 + provider.hashCode()
+}
 
 /**
  * Exception class for cases when [ProviderRegistry.provide] implementation cannot find the registryKey.
@@ -112,6 +120,7 @@ public class NoRegisteredProviderForSuchRegistryKeyException : IllegalArgumentEx
  * Provider registries extend [Registry] by allowing values to be computed lazily through providers.
  * This enables deferred computation, caching, and other advanced value provision strategies.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface ProviderRegistry : Registry {
     /**
      * Gets the provider associated with the specified [registryKey].
@@ -165,6 +174,7 @@ public fun <T> ProviderRegistry.provideOrNull(registryKey: RegistryKey<out T>): 
 /**
  * A mutable provider registry that allows adding, updating, and removing key-provider associations.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface MutableProviderRegistry : ProviderRegistry, MutableRegistry {
     /**
      * Associates the specified [provider] with the specified [registryKey] in this registry.

@@ -6,6 +6,8 @@
 package dev.lounres.kone.registry
 
 import dev.lounres.kone.registry.internal.RegistryKeyMapWrapper
+import kotlinx.library.watchdog.ExemptionReason.API_DESIGN
+import kotlinx.library.watchdog.IntentionallyOpen
 import kotlin.collections.set
 
 
@@ -17,6 +19,7 @@ import kotlin.collections.set
  * 
  * @param T The type of the source value from which implications are derived.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface ProviderRegistryImplication<in T> {
     /**
      * Creates a [Registry] with the implied keys, using a concrete value.

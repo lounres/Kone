@@ -8,6 +8,8 @@
 package dev.lounres.kone.registry
 
 import dev.lounres.kone.registry.internal.EmptyIterable
+import kotlinx.library.watchdog.ExemptionReason.API_DESIGN
+import kotlinx.library.watchdog.IntentionallyOpen
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 
@@ -20,6 +22,7 @@ import kotlin.contracts.contract
  * 
  * @param Owner The type representing the owner or context of this registry.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface OwnedRegistry<Owner> : Registry {
     /**
      * Companion object for [OwnedRegistry] interfaces providing interface-associated functions.
@@ -56,6 +59,7 @@ public fun <Owner> OwnedRegistry.Companion.empty(): OwnedRegistry<Owner> = Empty
  * 
  * @param Owner The type representing the owner or context of this wrapper.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface RegistryWrapper<Owner> : OwnedRegistry<Owner> {
     /**
      * The underlying [Registry] that this wrapper delegates to.
@@ -96,6 +100,7 @@ public fun <Owner> OwnedRegistry.Companion.wrapFor(registry: Registry): OwnedReg
  * 
  * @param Owner The type representing the owner or context of this mutable registry.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface MutableOwnedRegistry<Owner> : OwnedRegistry<Owner>, MutableRegistry {
     /**
      * Companion object for [MutableOwnedRegistry] interfaces providing interface-associated functions.
@@ -119,6 +124,7 @@ public fun <Owner> MutableOwnedRegistry(): MutableOwnedRegistry<Owner> = Mutable
  * 
  * @param Owner The type representing the owner or context of this mutable wrapper.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface MutableRegistryWrapper<Owner> : RegistryWrapper<Owner>, MutableOwnedRegistry<Owner> {
     /**
      * The underlying [MutableRegistry] that this wrapper delegates to.
@@ -286,6 +292,7 @@ public inline fun <Owner> OwnedRegistry.Companion.build(block: MutableOwnedRegis
  * 
  * @param Owner The type representing the owner or context of this provider registry.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface OwnedProviderRegistry<Owner> : OwnedRegistry<Owner>, ProviderRegistry {
     /**
      * Companion object for [OwnedProviderRegistry] interfaces providing interface-associated functions.
@@ -326,6 +333,7 @@ public fun <Owner> OwnedProviderRegistry.Companion.empty(): OwnedProviderRegistr
  * 
  * @param Owner The type representing the owner or context of this wrapper.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface ProviderRegistryWrapper<Owner> : RegistryWrapper<Owner>, OwnedProviderRegistry<Owner> {
     /**
      * The underlying [ProviderRegistry] that this wrapper delegates to.
@@ -365,6 +373,7 @@ public fun <Owner> OwnedProviderRegistry.Companion.wrapFor(registry: ProviderReg
  * 
  * @param Owner The type representing the owner or context of this mutable provider registry.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface MutableOwnedProviderRegistry<Owner> : OwnedProviderRegistry<Owner>, MutableOwnedRegistry<Owner>, MutableProviderRegistry {
     /**
      * Companion object for [MutableOwnedProviderRegistry] interfaces providing interface-associated functions.
@@ -388,6 +397,7 @@ public fun <Owner> MutableOwnedProviderRegistry(): MutableOwnedProviderRegistry<
  * 
  * @param Owner The type representing the owner or context of this mutable wrapper.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface MutableProviderRegistryWrapper<Owner> : ProviderRegistryWrapper<Owner>, MutableRegistryWrapper<Owner>, MutableOwnedProviderRegistry<Owner> {
     /**
      * The underlying [MutableProviderRegistry] that this wrapper delegates to.

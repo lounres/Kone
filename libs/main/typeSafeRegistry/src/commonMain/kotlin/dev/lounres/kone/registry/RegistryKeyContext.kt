@@ -5,6 +5,9 @@
 
 package dev.lounres.kone.registry
 
+import kotlinx.library.watchdog.ExemptionReason.API_DESIGN
+import kotlinx.library.watchdog.IntentionallyOpen
+
 
 /**
  * Describes how [RegistryKey] instances are equated and stored in a [ProviderRegistry].
@@ -12,6 +15,7 @@ package dev.lounres.kone.registry
  * Implementations of this interface define the equality and hashing semantics for registry keys,
  * which affects how keys are stored, indexed, and retrieved in registries.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface RegistryKeyContext {
     /**
      * Checks equality between the [left] and the [right] keys.

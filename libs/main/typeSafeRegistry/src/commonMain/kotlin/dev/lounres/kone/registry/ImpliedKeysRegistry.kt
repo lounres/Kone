@@ -7,6 +7,7 @@ package dev.lounres.kone.registry
 
 import dev.lounres.kone.registry.internal.EmptyIterator
 import dev.lounres.kone.registry.internal.RegistryKeyMapWrapper
+import kotlinx.library.watchdog.IntentionallyOpen
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 
@@ -19,10 +20,15 @@ import kotlin.contracts.contract
  * @param I The type of the source value from which implied values are derived.
  * @param T The type of the value that the implied key will produce.
  */
-public data class ImplicationRegistration<in I, T>(
-    val key: RegistryKey<T>,
-    val mapping: (I) -> T,
-)
+@WillBecomeValue
+public class ImplicationRegistration<in I, T>(
+    public val key: RegistryKey<T>,
+    public val mapping: (I) -> T,
+) {
+    override fun toString(): String = "ImplicationRegistration(key=$key, mapping=$mapping)"
+    override fun equals(other: Any?): Boolean = other is ImplicationRegistration<*, *> && other.key == key && other.mapping == mapping
+    override fun hashCode(): Int = key.hashCode() * 31 + mapping.hashCode()
+}
 
 /**
  * Exception class for cases when [ImpliedKeysRegistry.get] implementation cannot find the registryKey.
@@ -61,6 +67,7 @@ public class NoRegisteredImplicationForSuchRegistryKeyException : IllegalArgumen
  * 
  * @param I The type of the source value from which implied keys can be derived.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface ImpliedKeysRegistry<in I> : Iterable<ImplicationRegistration<I, *>> {
     /**
      * Checks if this registry contains the specified key.
@@ -161,7 +168,11 @@ public class ImpliedKeysRegistryBuilder<I> @PublishedApi internal constructor() 
         val content = content /*?: error(NO_CONTENT_MESSAGE)*/
         content[RegistryKeyMapWrapper(this)] = { it }
     }
-    
+
+    override fun toString(): String = content.entries.joinToString(prefix = "{", postfix = "}", separator = ", ") { (key, value) -> "${key.key}=$value" }
+    override fun equals(other: Any?): Boolean = this === other
+    override fun hashCode(): Int = content.hashCode()
+
     /**
      * Companion object for [ImpliedKeysRegistryBuilder] interfaces providing interface-associated functions.
      */

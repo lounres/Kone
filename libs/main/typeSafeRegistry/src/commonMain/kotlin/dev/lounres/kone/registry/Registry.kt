@@ -10,6 +10,8 @@ import dev.lounres.kone.maybe.None
 import dev.lounres.kone.maybe.Some
 import dev.lounres.kone.registry.internal.EmptyIterable
 import dev.lounres.kone.registry.internal.RegistryKeyMapWrapper
+import kotlinx.library.watchdog.ExemptionReason.API_DESIGN
+import kotlinx.library.watchdog.IntentionallyOpen
 import kotlin.collections.set
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
@@ -22,10 +24,15 @@ import kotlin.contracts.contract
  * @param value The value stored in the registry for the given [key].
  * @param T The type of the value.
  */
-public data class Registration<T>(
-    val key: RegistryKey<T>,
-    val value: T,
-)
+@WillBecomeValue
+public class Registration<T>(
+    public val key: RegistryKey<T>,
+    public val value: T,
+) {
+    override fun toString(): String = "Registration(key=$key, value=$value)"
+    override fun equals(other: Any?): Boolean = other is Registration<*> && key == other.key && value == other.value
+    override fun hashCode(): Int = key.hashCode() * 31 + value.hashCode()
+}
 
 /**
  * Exception class for cases when [Registry.get] implementation cannot find the registryKey.
@@ -62,6 +69,7 @@ public class NoRegisteredValueForSuchRegistryKeyException : IllegalArgumentExcep
  * It stores associations like `Key<T> -> T` for arbitrary types `T`, allowing type-safe
  * retrieval of values based on their associated keys.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface Registry {
     /**
      * Checks if the [registryKey] is stored in the registry and has an association with a value.
@@ -149,6 +157,7 @@ public inline fun <T> Registry.getOrElse(registryKey: RegistryKey<out T>, block:
 /**
  * A mutable registry that allows adding, updating, and removing key-value associations.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface MutableRegistry : Registry {
     /**
      * Associates the specified [value] with the specified [registryKey] in this registry.
