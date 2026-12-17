@@ -5,6 +5,8 @@
 
 package dev.lounres.kone.assertions
 
+import kotlinx.library.watchdog.IntentionallyOpen
+
 
 /**
  * The scope in which assertions are executed.
@@ -18,6 +20,7 @@ package dev.lounres.kone.assertions
  * implicit receivers in assertion lambdas, ensuring type safety and preventing
  * accidental calls to functions from other scopes.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @AssertionScope.Dsl
 public interface AssertionScope {
     /**
@@ -49,7 +52,12 @@ public interface AssertionScope {
      * @param cause The throwable that caused the assertion to fail, if any. This is included as the
      *   cause of the thrown [AssertionError].
      */
-    public data class Assertion(val message: String, val cause: Throwable? = null)
+    @WillBecomeValue
+    public class Assertion(public val message: String, public val cause: Throwable? = null) {
+        override fun toString(): String = "Assertion(message=$message, cause=$cause)"
+        override fun equals(other: Any?): Boolean = other is Assertion && this.message == other.message && cause == other.cause
+        override fun hashCode(): Int = message.hashCode() * 31 + cause.hashCode()
+    }
     
     /**
      * DSL marker annotation to prevent unwanted implicit receivers in assertion lambdas.
@@ -58,6 +66,7 @@ public interface AssertionScope {
      * within assertion blocks, preventing accidental calls to functions from other scopes.
      */
     @DslMarker
+    @Target(CLASS, ANNOTATION_CLASS, TYPE, TYPEALIAS)
     public annotation class Dsl
 }
 

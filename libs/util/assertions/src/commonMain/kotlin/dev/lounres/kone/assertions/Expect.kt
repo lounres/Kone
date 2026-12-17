@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.assertions
 
+import kotlinx.library.watchdog.IntentionallyOpen
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 
@@ -22,6 +23,7 @@ import kotlin.contracts.contract
  * @param Value The type of the value being asserted on. This is a covariant type parameter,
  *   allowing for flexible subtyping in assertion chains.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @Expect.Dsl
 public fun interface Expect<out Value> {
     /**
@@ -46,6 +48,7 @@ public fun interface Expect<out Value> {
      * the [Expect] scope are available within assertion blocks.
      */
     @DslMarker
+    @Target(CLASS, ANNOTATION_CLASS, TYPE, TYPEALIAS)
     public annotation class Dsl
 }
 

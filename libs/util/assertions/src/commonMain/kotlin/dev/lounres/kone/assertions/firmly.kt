@@ -8,7 +8,8 @@ package dev.lounres.kone.assertions
 import kotlin.jvm.JvmName
 
 
-public class FirmAssertionError(public val assertionResult: AssertionScope.Assertion) : Throwable()
+@PublishedApi
+internal class FirmAssertionError(val assertionResult: AssertionScope.Assertion) : Throwable()
 
 public inline fun AssertionScope.firmly(block: context(AssertionScope) () -> Unit) {
     val softAssertionScope = object : AssertionScope {
