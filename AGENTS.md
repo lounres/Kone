@@ -81,3 +81,18 @@ Notes:
 - Prefer small, module-local changes; inspect sibling modules for established patterns before adding new build logic.
 - Do not commit or rely on local/generated artifacts: `build/`, `.gradle/`, `local.properties`, `.kotlin/`, `site/build/`.
 - Avoid publishing/deploy tasks (`publish*ToProduction`) unless explicitly requested and credentials are configured.
+
+## Kotlin Multiplatform library selection
+
+When adding or recommending Kotlin Multiplatform dependencies,
+query the klibs.io MCP (https://api.klibs.io/mcp) before choosing a library.
+
+Use it to verify dependency metadata:
+
+- supported targets,
+- maven coordinate,
+- latest versions or latest stable versions,
+- license,
+- maintenance/activity signals,
+- comparable alternatives
+- etc.
