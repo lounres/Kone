@@ -17,6 +17,7 @@ import kotlinx.atomicfu.plugin.gradle.AtomicFUPluginExtension
 import kotlinx.benchmark.gradle.BenchmarksExtension
 import kotlinx.benchmark.gradle.KotlinJvmBenchmarkTarget
 import kotlinx.benchmark.gradle.internal.KotlinxBenchmarkPluginInternalApi
+import kotlinx.library.watchdog.WatchdogGradleExtension
 import net.schmizz.sshj.SSHClient
 import net.schmizz.sshj.transport.verification.PromiscuousVerifier
 import org.gradle.accessors.dm.LibrariesForVersions
@@ -30,6 +31,7 @@ import org.jetbrains.kotlin.gradle.dsl.HasConfigurableKotlinCompilerOptions
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSetTree
 import java.io.ByteArrayOutputStream
@@ -40,6 +42,8 @@ plugins {
 //    alias(versions.plugins.kotlin.multiplatform) apply false
     alias(versions.plugins.android.library) apply false
     pluginDevKit("compiler-plugin") apply false
+    id("org.jetbrains.kotlin.library.api-watchdog") version "0.3.1" apply false
+    id("org.jetbrains.kotlin.library.api-watchdog-report-aggregation") version "0.3.1"
     alias(versions.plugins.kotlinx.atomicfu) apply false
     alias(versions.plugins.kotlin.compose) apply false
     alias(versions.plugins.compose.multiplatform) apply false
@@ -330,8 +334,21 @@ stal {
         }
         "kotlin library settings" {
             pluginManager.withPlugins(versions.plugins.kotlin.jvm, versions.plugins.kotlin.multiplatform) {
+                apply(plugin = "org.jetbrains.kotlin.library.api-watchdog")
                 configure<KotlinProjectExtension> {
                     explicitApi = Warning
+                }
+                configure<WatchdogGradleExtension> {
+                    // TODO: Enable eventually.
+                    suggestAbiValidation = false
+                }
+            }
+            
+            val thisProject = this
+            val watchdogProject = rootProject
+            watchdogProject.afterEvaluate {
+                dependencies {
+                    apiWatchdogReports(thisProject)
                 }
             }
         }
@@ -380,6 +397,10 @@ stal {
             
             configure<KotlinJvmProjectExtension> {
                 commonSettings()
+                compilerOptions {
+                    languageVersion = KotlinVersion.KOTLIN_2_4
+                }
+                
                 sourceSets {
                     named("functionalTest") {
                         dependencies {
@@ -403,11 +424,20 @@ stal {
             the<GradlePluginDevelopmentExtension>().commonSettings()
         }
         "gradle plugin library" {
-            apply(plugin = "org.gradle.kotlin.kotlin-dsl")
-            dependencies {
-                add("compileOnly", gradleApi())
-                add("compileOnly", gradleKotlinDsl())
-                add("testImplementation", gradleApi())
+            pluginManager.withPlugins(versions.plugins.kotlin.jvm) {
+                apply(plugin = "org.gradle.kotlin.kotlin-dsl")
+                configure<KotlinJvmProjectExtension> {
+                    compilerOptions {
+                        languageVersion = KotlinVersion.KOTLIN_2_4
+                    }
+                }
+                dependencies {
+                    add("compileOnly", gradleApi())
+                    add("apiWatchdogExemptNonTransitive", gradleApi())
+                    add("compileOnly", gradleKotlinDsl())
+                    add("apiWatchdogExemptNonTransitive", gradleKotlinDsl())
+                    add("testImplementation", gradleApi())
+                }
             }
         }
         "libs main" {
