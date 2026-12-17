@@ -65,6 +65,9 @@ Run from the repository root. Use the Gradle wrapper.
   - `./gradlew <project>:test` (for Kotlin/JVM modules)
   - `./gradlew <project>:check`
   - `./gradlew check` (runs broadly; can be expensive in this multimodule repo)
+- Discover public API problems:
+  - `./gradlew <project>:generateApiWatchdogReport` (for specific project; reports will be available in `build/reports/api-watchdog` directory of the project)
+  - `./gradlew aggregateApiWatchdogReports` (for the whole repository; reports will be available in `build/reports/api-watchdog` directory of root project)
 - Docs/site:
   - `./gradlew :docs:dokkaGeneratePublicationHtml`
   - `./gradlew buildSite` (builds Docusaurus site from `site/`; requires Deno as configured)
