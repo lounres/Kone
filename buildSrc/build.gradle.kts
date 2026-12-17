@@ -10,10 +10,6 @@ plugins {
 kotlin {
     explicitApiWarning()
     
-    compilerOptions {
-        languageVersion = KotlinVersion.KOTLIN_2_4
-    }
-    
     sourceSets {
         main {
             dependencies {

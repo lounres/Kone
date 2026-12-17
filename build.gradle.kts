@@ -16,7 +16,6 @@ import dev.lounres.kone.buildSrc.koneOptIns
 import kotlinx.atomicfu.plugin.gradle.AtomicFUPluginExtension
 import kotlinx.benchmark.gradle.BenchmarksExtension
 import kotlinx.benchmark.gradle.KotlinJvmBenchmarkTarget
-import kotlinx.benchmark.gradle.internal.KotlinxBenchmarkPluginInternalApi
 import kotlinx.library.watchdog.WatchdogGradleExtension
 import net.schmizz.sshj.SSHClient
 import net.schmizz.sshj.transport.verification.PromiscuousVerifier
@@ -31,7 +30,6 @@ import org.jetbrains.kotlin.gradle.dsl.HasConfigurableKotlinCompilerOptions
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
-import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSetTree
 import java.io.ByteArrayOutputStream
@@ -397,9 +395,6 @@ stal {
             
             configure<KotlinJvmProjectExtension> {
                 commonSettings()
-                compilerOptions {
-                    languageVersion = KotlinVersion.KOTLIN_2_4
-                }
                 
                 sourceSets {
                     named("functionalTest") {
@@ -426,11 +421,6 @@ stal {
         "gradle plugin library" {
             pluginManager.withPlugins(versions.plugins.kotlin.jvm) {
                 apply(plugin = "org.gradle.kotlin.kotlin-dsl")
-                configure<KotlinJvmProjectExtension> {
-                    compilerOptions {
-                        languageVersion = KotlinVersion.KOTLIN_2_4
-                    }
-                }
                 dependencies {
                     add("compileOnly", gradleApi())
                     add("apiWatchdogExemptNonTransitive", gradleApi())
