@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.suppliedTypes
 
+import kotlinx.library.watchdog.IntentionallyExhaustive
 import kotlinx.serialization.Serializable
 import kotlin.reflect.KVariance
 
@@ -24,6 +25,7 @@ public annotation class DelicateSuppliedTypeConstructor
 /**
  * Represents a fully defined type expression. Its instances are called "type suppliers".
  */
+@IntentionallyExhaustive(reason = API_DESIGN)
 @Serializable
 public sealed interface SuppliedType {
     /**
@@ -108,6 +110,7 @@ public sealed interface SuppliedType {
 /**
  * Represents a type expression projection used as an argument for functions' and classifiers' type arguments.
  */
+@IntentionallyExhaustive(reason = API_DESIGN)
 @Serializable
 public sealed interface SuppliedProjection {
     /**
@@ -130,7 +133,8 @@ public sealed interface SuppliedProjection {
      * @param type ia a backing type supplier.
      */
     @Serializable
-    public data class Regular(val variance: KVariance, val type: SuppliedType) : SuppliedProjection {
+    @WillBecomeValue
+    public class Regular(public val variance: KVariance, public val type: SuppliedType) : SuppliedProjection {
         /**
          * Represents the supplied type projection used in arguments of [SuppliedType.Regular]
          * in usual Kotlin style of a type using FQ names instead of short names.
@@ -146,6 +150,21 @@ public sealed interface SuppliedProjection {
                     KVariance.OUT -> "out "
                 }
             }$type"
+        
+        /**
+         * Checks if other object is [SuppliedProjection] as well and returns `true` iff they describe equal type suppliers.
+         *
+         * Specifically for [SuppliedProjection.Regular][Regular], it checks if:
+         * - the [other] instance is [SuppliedProjection.Regular][Regular] as well,
+         * - checks that this and [other] regular supplier describe the same type, i.e.:
+         *     - they have equal variance (see [variance]),
+         *     - they have equal type (see [type]).
+         *
+         * It satisfies all conditions of [Any.equals].
+         */
+        override fun equals(other: Any?): Boolean = other is Regular && variance == other.variance && type == other.type
+        
+        override fun hashCode(): Int = variance.hashCode() * 31 + type.hashCode()
     }
     
     /**
