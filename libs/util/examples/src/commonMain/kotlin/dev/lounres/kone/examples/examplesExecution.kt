@@ -5,9 +5,12 @@
 
 package dev.lounres.kone.examples
 
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyUndocumented
 import kotlin.reflect.KFunction0
 
 
+@IntentionallyUndocumented(reason = ExemptionReason.TODO, description = "Examples public look is WIP.")
 public fun execute(vararg functions: KFunction0<*>) {
     for (func in functions) {
         println("### Executing \"${func.name}\"")
