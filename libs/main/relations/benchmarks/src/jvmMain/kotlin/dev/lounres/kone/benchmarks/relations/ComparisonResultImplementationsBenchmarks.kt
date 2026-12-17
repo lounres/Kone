@@ -10,9 +10,6 @@ package dev.lounres.kone.benchmarks.relations
 import dev.lounres.kone.relations.ComparisonResult
 import dev.lounres.kone.relations.asComparisonResult
 import dev.lounres.kone.relations.asKotlinComparisonResult
-import dev.lounres.kone.algorithms.relations.ComparisonResult2
-import dev.lounres.kone.algorithms.relations.asComparisonResult2
-import dev.lounres.kone.algorithms.relations.asKotlinComparisonResult2
 import kotlinx.benchmark.Benchmark
 import kotlinx.benchmark.BenchmarkTimeUnit
 import kotlinx.benchmark.Blackhole
@@ -24,6 +21,24 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.decodeFromStream
 import java.io.File
 
+
+enum class ComparisonResult2 {
+    LeftIsGreaterThanRight, LeftIsLessThanRight, Equal;
+}
+
+fun ComparisonResult2.asKotlinComparisonResult2(): Int =
+    when (this) {
+        ComparisonResult2.LeftIsGreaterThanRight -> 1
+        ComparisonResult2.LeftIsLessThanRight -> -1
+        ComparisonResult2.Equal -> 0
+    }
+
+fun Int.asComparisonResult2(): ComparisonResult2 =
+    when {
+        this > 0 -> ComparisonResult2.LeftIsGreaterThanRight
+        this < 0 -> ComparisonResult2.LeftIsLessThanRight
+        else -> ComparisonResult2.Equal
+    }
 
 @OutputTimeUnit(BenchmarkTimeUnit.NANOSECONDS)
 @State(Scope.Benchmark)
