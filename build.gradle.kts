@@ -17,6 +17,7 @@ import kotlinx.atomicfu.plugin.gradle.AtomicFUPluginExtension
 import kotlinx.benchmark.gradle.BenchmarksExtension
 import kotlinx.benchmark.gradle.KotlinJvmBenchmarkTarget
 import kotlinx.library.watchdog.WatchdogGradleExtension
+import kotlinx.library.watchdog.WatchdogSeverity
 import net.schmizz.sshj.SSHClient
 import net.schmizz.sshj.transport.verification.PromiscuousVerifier
 import org.gradle.accessors.dm.LibrariesForVersions
@@ -337,6 +338,8 @@ stal {
                     explicitApi = Warning
                 }
                 configure<WatchdogGradleExtension> {
+                    inlineFunctionWithLogic = WatchdogSeverity.NONE
+
                     // TODO: Enable eventually.
                     suggestAbiValidation = false
                 }
