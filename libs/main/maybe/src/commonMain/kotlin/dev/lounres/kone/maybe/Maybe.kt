@@ -5,6 +5,8 @@
 
 package dev.lounres.kone.maybe
 
+import kotlinx.library.watchdog.IntentionallyDataClass
+import kotlinx.library.watchdog.IntentionallyExhaustive
 import kotlinx.serialization.Serializable
 
 
@@ -17,6 +19,7 @@ import kotlinx.serialization.Serializable
  * of having either element of type `E` or a `null`, then you won't distinguish `null` as possible value and `null`
  * as absence of such value. That's why you should write `Maybe<E>` and then you'll be able to distinguish `null` from `None`.
  */
+@IntentionallyExhaustive(reason = API_DESIGN)
 @Serializable
 public sealed interface Maybe<out Element>
 
@@ -25,6 +28,7 @@ public sealed interface Maybe<out Element>
  *
  * @param value The present value. See [Maybe] for more.
  */
+@IntentionallyDataClass(reason = API_DESIGN)
 @Serializable
 public data class Some<out Element>(val value: Element): Maybe<Element>
 
