@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.suppliedTypes
 
+import kotlinx.library.watchdog.IntentionallyOpen
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 
@@ -39,6 +40,7 @@ public annotation class Suppliable
  * The supplied types compiler plugin generates storage and initialization logic for classes
  * annotated with [Suppliable] via extending this interface.
  */
+@IntentionallyOpen(reason = API_DESIGN, description = "This interface is automatically inherited by all '@Suppliable' classes. User can just use its 'afterSuppliance' method.")
 @Suppliable
 public interface SuppliableClass {
     /**
