@@ -16,7 +16,7 @@ import dev.lounres.kone.collections.iterator.getAndMoveNext
 /**
  * Returns a [KoneMutableArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -30,7 +30,7 @@ public inline fun <reified Element> KoneMutableArray.Companion.generate(indices:
 /**
  * Returns a [KoneArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -108,7 +108,7 @@ public inline fun <reified Element> KoneIterable<Element>.toKoneArray(): KoneArr
 /**
  * Returns a [KoneMutableBooleanArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -122,7 +122,7 @@ public inline fun KoneMutableBooleanArray.Companion.generate(indices: UIntRange,
 /**
  * Returns a [KoneBooleanArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -206,7 +206,7 @@ public fun KoneIterable<Boolean>.toKoneBooleanArray(): KoneBooleanArray {
 /**
  * Returns a [KoneMutableCharArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -220,7 +220,7 @@ public inline fun KoneMutableCharArray.Companion.generate(indices: UIntRange, in
 /**
  * Returns a [KoneCharArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -304,7 +304,7 @@ public fun KoneIterable<Char>.toKoneCharArray(): KoneCharArray {
 /**
  * Returns a [KoneMutableByteArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -318,7 +318,7 @@ public inline fun KoneMutableByteArray.Companion.generate(indices: UIntRange, in
 /**
  * Returns a [KoneByteArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -402,7 +402,7 @@ public fun KoneIterable<Byte>.toKoneByteArray(): KoneByteArray {
 /**
  * Returns a [KoneMutableShortArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -416,7 +416,7 @@ public inline fun KoneMutableShortArray.Companion.generate(indices: UIntRange, i
 /**
  * Returns a [KoneShortArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -500,7 +500,7 @@ public fun KoneIterable<Short>.toKoneShortArray(): KoneShortArray {
 /**
  * Returns a [KoneMutableIntArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -514,7 +514,7 @@ public inline fun KoneMutableIntArray.Companion.generate(indices: UIntRange, ini
 /**
  * Returns a [KoneIntArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -598,7 +598,7 @@ public fun KoneIterable<Int>.toKoneIntArray(): KoneIntArray {
 /**
  * Returns a [KoneMutableLongArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -612,7 +612,7 @@ public inline fun KoneMutableLongArray.Companion.generate(indices: UIntRange, in
 /**
  * Returns a [KoneLongArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -696,7 +696,7 @@ public fun KoneIterable<Long>.toKoneLongArray(): KoneLongArray {
 /**
  * Returns a [KoneMutableFloatArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -710,7 +710,7 @@ public inline fun KoneMutableFloatArray.Companion.generate(indices: UIntRange, i
 /**
  * Returns a [KoneFloatArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -794,7 +794,7 @@ public fun KoneIterable<Float>.toKoneFloatArray(): KoneFloatArray {
 /**
  * Returns a [KoneMutableDoubleArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -808,7 +808,7 @@ public inline fun KoneMutableDoubleArray.Companion.generate(indices: UIntRange, 
 /**
  * Returns a [KoneDoubleArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -892,7 +892,7 @@ public fun KoneIterable<Double>.toKoneDoubleArray(): KoneDoubleArray {
 /**
  * Returns a [KoneMutableUByteArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -906,7 +906,7 @@ public inline fun KoneMutableUByteArray.Companion.generate(indices: UIntRange, i
 /**
  * Returns a [KoneUByteArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -990,7 +990,7 @@ public fun KoneIterable<UByte>.toKoneUByteArray(): KoneUByteArray {
 /**
  * Returns a [KoneMutableUShortArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -1004,7 +1004,7 @@ public inline fun KoneMutableUShortArray.Companion.generate(indices: UIntRange, 
 /**
  * Returns a [KoneUShortArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -1088,7 +1088,7 @@ public fun KoneIterable<UShort>.toKoneUShortArray(): KoneUShortArray {
 /**
  * Returns a [KoneMutableUIntArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -1102,7 +1102,7 @@ public inline fun KoneMutableUIntArray.Companion.generate(indices: UIntRange, in
 /**
  * Returns a [KoneUIntArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -1186,7 +1186,7 @@ public fun KoneIterable<UInt>.toKoneUIntArray(): KoneUIntArray {
 /**
  * Returns a [KoneMutableULongArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
@@ -1200,7 +1200,7 @@ public inline fun KoneMutableULongArray.Companion.generate(indices: UIntRange, i
 /**
  * Returns a [KoneULongArray] of provided [size] of elements produced by the [initializer].
  *
- * The element with index `i` (from `0` to [size] exclusive) is `initializer(index)`.
+ * The element with index `i` (from `0` to [size] exclusive) is `initializer(i)`.
  * All [initializer] invocations are computed consecutively on values from `0` to [size] exclusive
  * in their order starting with `0`.
  */
