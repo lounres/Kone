@@ -8,4 +8,10 @@ package dev.lounres.kone.plugins.suppliedTypes.gradleWrapper
 import org.jetbrains.kotlin.compiler.plugin.devkit.DevKitSupportPlugin
 
 
+/**
+ * Gradle wrapper plugin for supplied types Kotlin compiler plugin.
+ *
+ * Applies the compiler plugin and its runtime to all compilations.
+ * Has no configuration.
+ */
 public class KoneCompilerPluginGradleWrapper : DevKitSupportPlugin(KonePluginInfo.PLUGIN_INFO)
