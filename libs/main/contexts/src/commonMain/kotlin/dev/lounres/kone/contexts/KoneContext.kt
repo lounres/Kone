@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.contexts
 
+import kotlinx.library.watchdog.IntentionallyOpen
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 
@@ -12,6 +13,7 @@ import kotlin.contracts.contract
 /**
  * Marker interface for Kone's contexts.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface KoneContext {
     /**
      * Companion object for [KoneContext] interface providing interface-associated functionality.

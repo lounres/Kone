@@ -9,6 +9,8 @@ import dev.lounres.kone.suppliedTypes.Suppliable
 import dev.lounres.kone.suppliedTypes.SuppliedType
 import dev.lounres.kone.suppliedTypes.Supply
 import dev.lounres.kone.suppliedTypes.of
+import kotlinx.library.watchdog.IntentionallyOpen
+import kotlinx.library.watchdog.IntentionallyWithoutToString
 
 
 /**
@@ -22,6 +24,8 @@ import dev.lounres.kone.suppliedTypes.of
  *
  * @param T The type of the value associated with this key in a registry.
  */
+@IntentionallyOpen(reason = API_DESIGN)
+@IntentionallyWithoutToString(reason = API_DESIGN, description = "'toString' implementation is delegated to inheritor.")
 @Suppliable
 public open class SuppliedTypeRegistryKey<@Supply T> : RegistryKey<T> {
     /**

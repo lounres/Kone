@@ -10,6 +10,8 @@ import dev.lounres.kone.registry.OwnedProviderRegistry
 import dev.lounres.kone.registry.ProviderRegistryWrapper
 import dev.lounres.kone.registry.RegistryKey
 import dev.lounres.kone.registry.build
+import kotlinx.library.watchdog.ExemptionReason.API_DESIGN
+import kotlinx.library.watchdog.IntentionallyOpen
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 import kotlin.jvm.JvmInline
@@ -44,6 +46,7 @@ public value class KoneContextRegistry(
      * Allows registry entries to refer to the registry currently being built before it is fully
      * constructed, which is required for mutually dependent or self-referential context values.
      */
+    @IntentionallyOpen(reason = API_DESIGN)
     public fun interface Provider {
         /**
          * Returns the [KoneContextRegistry] supplied by this provider.
@@ -130,7 +133,7 @@ public inline fun KoneContextRegistry.Companion.buildWithProvider(
  * @receiver The [KoneContextRegistry] whose registered values should be evaluated.
  */
 public fun KoneContextRegistry.tryToGetAll() {
-    @Suppress("ControlFlowWithEmptyBody", "DestructuringDeclaration")
+    @Suppress("ControlFlowWithEmptyBody")
     for (_ in this.asRegistrationIterable()) {}
 }
 
