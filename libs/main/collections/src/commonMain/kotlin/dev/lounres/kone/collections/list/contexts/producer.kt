@@ -13,6 +13,7 @@ import dev.lounres.kone.collections.list.KoneMutableNoddedList
 import dev.lounres.kone.collections.list.KoneNoddedList
 import dev.lounres.kone.collections.list.KoneSettableList
 import dev.lounres.kone.collections.list.KoneSettableNoddedList
+import kotlinx.library.watchdog.IntentionallyInconsistentParameterOrder
 
 
 /**
@@ -75,6 +76,7 @@ public interface KoneGrowableMutableListProducer : KoneSettableListProducer {
      *
      * @throws IllegalArgumentException when [number] is greater than [initialCapacity]
      */
+    @IntentionallyInconsistentParameterOrder(reason = API_DESIGN)
     public fun <Element> produceBy(initialCapacity: UInt, number: UInt, builder: (UInt) -> Element): KoneGrowableMutableList<Element>
 }
 
@@ -99,6 +101,7 @@ public interface KoneFixedCapacityMutableListProducer : KoneSettableListProducer
      *
      * @throws IllegalArgumentException when [number] is greater than [initialCapacity]
      */
+    @IntentionallyInconsistentParameterOrder(reason = API_DESIGN)
     public fun <Element> produceBy(initialCapacity: UInt, number: UInt, builder: (UInt) -> Element): KoneMutableList<Element>
 }
 
