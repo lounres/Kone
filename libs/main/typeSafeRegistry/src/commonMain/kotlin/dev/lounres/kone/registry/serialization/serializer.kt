@@ -10,6 +10,8 @@ import dev.lounres.kone.registry.MutableRegistry
 import dev.lounres.kone.registry.ProviderRegistry
 import dev.lounres.kone.registry.Registry
 import dev.lounres.kone.registry.RegistryKey
+import kotlinx.library.watchdog.IntentionallyOpen
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlinx.serialization.InternalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.serializer
@@ -32,6 +34,7 @@ import kotlinx.serialization.encoding.encodeStructure
  * 
  * @param T The type of value associated with this key.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface RegistrySerializableKey<T> : RegistryKey<T> {
     /**
      * The [KSerializer] used to serialize and deserialize values associated with this key.
@@ -48,6 +51,7 @@ public interface RegistrySerializableKey<T> : RegistryKey<T> {
  * @param serializableKeys A map from string names to [RegistrySerializableKey] instances that this serializer should handle.
  */
 @OptIn(InternalSerializationApi::class)
+@IntentionallyWithoutEqualsHashCodeOrToString(reason = API_DESIGN)
 public class RegistrySerializer(
     private val serializableKeys: Map<String, RegistrySerializableKey<*>>,
 ) : KSerializer<Registry> {
@@ -126,6 +130,7 @@ public class RegistrySerializer(
  * @param serializableKeys A map from string names to [RegistrySerializableKey] instances that this serializer should handle.
  */
 @OptIn(InternalSerializationApi::class)
+@IntentionallyWithoutEqualsHashCodeOrToString(reason = API_DESIGN)
 public class ProviderRegistrySerializer(
     private val serializableKeys: Map<String, RegistrySerializableKey<*>>,
 ) : KSerializer<ProviderRegistry> {
