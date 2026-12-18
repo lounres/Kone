@@ -13,6 +13,7 @@ import dev.lounres.kone.collections.set.KoneRemovableReifiedSet
 import dev.lounres.kone.relations.Equality
 import dev.lounres.kone.relations.Hashing
 import dev.lounres.kone.relations.Order
+import kotlinx.library.watchdog.IntentionallyOpen
 
 
 /**
@@ -20,6 +21,7 @@ import dev.lounres.kone.relations.Order
  *
  * This interface is used to represent entries for a heap when the heap is being constructed.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface HeapEntry<out Element, out Priority> {
     /**
      * Returns the corresponding element of the entry.
@@ -84,6 +86,7 @@ internal class HeapEntryImpl<out Element, out Priority>(
  * @see MinimumHeap
  * @see MaximumHeap
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface HeapNode<Element, Priority> : HeapEntry<Element, Priority> {
     /**
      * Indicates if the node is detached from the structure it was a part of.
@@ -158,6 +161,7 @@ public interface HeapNode<Element, Priority> : HeapEntry<Element, Priority> {
  *
  * @usesMathJax
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface MinimumHeap<Element, Priority> {
     /**
      * Number of elements in the collection.
@@ -236,6 +240,7 @@ public interface MinimumHeap<Element, Priority> {
  *
  * @usesMathJax
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface MaximumHeap<Element, Priority> {
     /**
      * Number of elements in the collection.
@@ -307,6 +312,7 @@ public interface MaximumHeap<Element, Priority> {
  * @see LinkedMinimumHeap
  * @see LinkedMaximumHeap
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface LinkedHeapNode<Element, Priority> : HeapNode<Element, Priority> {
     /**
      * Returns node corresponding to the next place from this node's corresponding place.
@@ -341,6 +347,7 @@ public interface LinkedHeapNode<Element, Priority> : HeapNode<Element, Priority>
  * and reconstruction of the heap will change the order).
  * See implementations' documentations to get the behaviour you need.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface LinkedMinimumHeap<Element, Priority> : MinimumHeap<Element, Priority> {
     /**
      * Linked reified set that is a view on nodes of that heap.
@@ -383,6 +390,7 @@ public interface LinkedMinimumHeap<Element, Priority> : MinimumHeap<Element, Pri
  * and reconstruction of the heap will change the order).
  * See implementations' documentations to get the behaviour you need.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface LinkedMaximumHeap<Element, Priority> : MaximumHeap<Element, Priority> {
     /**
      * Linked reified set that is a view on nodes of that heap.
