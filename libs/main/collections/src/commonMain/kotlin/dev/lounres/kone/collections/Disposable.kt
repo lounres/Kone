@@ -5,9 +5,12 @@
 
 package dev.lounres.kone.collections
 
+import kotlinx.library.watchdog.IntentionallyOpen
+
 /**
- * Represents disposable structure that is optimised for GC when is disposed.
+ * Represents disposable structure that is optimized for GC when is disposed.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface Disposable {
     /**
      * Flag of being disposed.

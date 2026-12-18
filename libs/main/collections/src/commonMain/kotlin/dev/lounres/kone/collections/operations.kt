@@ -7,6 +7,7 @@ package dev.lounres.kone.collections
 
 import dev.lounres.kone.collections.iterator.KoneExtendableIterator
 import dev.lounres.kone.collections.iterator.KoneRemovableIterator
+import kotlinx.library.watchdog.IntentionallyOpen
 
 
 /**
@@ -25,6 +26,7 @@ import dev.lounres.kone.collections.iterator.KoneRemovableIterator
  *
  * @usesMathJax
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface KoneSeveralElementsInserter<in Element> {
     /**
      * The number of elements the inserter is supposed to insert.
@@ -113,6 +115,7 @@ public fun <Element> KoneSeveralElementsInserter.Companion.basedOnIterator(
  *
  * @usesMathJax
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface KoneBulkElementsRemover<out Element> {
     /**
      * Returns `true` if there is non-visited element of the collection.
