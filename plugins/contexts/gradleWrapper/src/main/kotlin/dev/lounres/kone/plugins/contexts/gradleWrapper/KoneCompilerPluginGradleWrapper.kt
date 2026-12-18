@@ -8,5 +8,10 @@ package dev.lounres.kone.plugins.contexts.gradleWrapper
 import org.jetbrains.kotlin.compiler.plugin.devkit.DevKitSupportPlugin
 
 
-@Suppress("unused")
+/**
+ * Gradle wrapper plugin for contexts Kotlin compiler plugin.
+ *
+ * Applies the compiler plugin and its runtime to all compilations.
+ * Has no configuration.
+ */
 public class KoneCompilerPluginGradleWrapper : DevKitSupportPlugin(KonePluginInfo.PLUGIN_INFO)
