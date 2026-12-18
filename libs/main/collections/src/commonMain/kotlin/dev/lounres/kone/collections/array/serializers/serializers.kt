@@ -35,9 +35,15 @@ internal class DefaultKoneArraySerializer<ElementKlass : Any, Element : ElementK
         KoneArray(decoder.decodeSerializableValue(arraySerializer))
 }
 
-public inline fun <reified T : Any, reified E : T?> KoneArray.Companion.serializer(elementSerializer: KSerializer<E>): KSerializer<KoneArray<E>> =
+/**
+ * Returns serializer for generic [KoneArray] using [elementSerializer] to serialize elements.
+ */
+public inline fun <reified T : Any, E : T?> KoneArray.Companion.serializer(elementSerializer: KSerializer<E>): KSerializer<KoneArray<E>> =
     KoneArray.serializer<T, E>(T::class, elementSerializer)
 
+/**
+ * Returns serializer for generic [KoneArray] using [elementSerializer] to serialize elements.
+ */
 public fun <T : Any, E : T?> KoneArray.Companion.serializer(
     kClass: KClass<T>,
     elementSerializer: KSerializer<E>
@@ -59,9 +65,15 @@ internal class DefaultKoneMutableArraySerializer<ElementKlass : Any, Element : E
         KoneMutableArray(decoder.decodeSerializableValue(arraySerializer))
 }
 
-public inline fun <reified T : Any, reified E : T?> KoneMutableArray.Companion.serializer(elementSerializer: KSerializer<E>): KSerializer<KoneMutableArray<E>> =
+/**
+ * Returns serializer for generic [KoneMutableArray] using [elementSerializer] to serialize elements.
+ */
+public inline fun <reified T : Any, E : T?> KoneMutableArray.Companion.serializer(elementSerializer: KSerializer<E>): KSerializer<KoneMutableArray<E>> =
     KoneMutableArray.serializer<T, E>(T::class, elementSerializer)
 
+/**
+ * Returns serializer for generic [KoneMutableArray] using [elementSerializer] to serialize elements.
+ */
 public fun <T : Any, E : T?> KoneMutableArray.Companion.serializer(
     kClass: KClass<T>,
     elementSerializer: KSerializer<E>
