@@ -5,6 +5,8 @@
 
 package dev.lounres.kone.plugins.testUtils.runners
 
+import kotlinx.library.watchdog.ExemptionReason.EXTERNAL_CONTRACT
+import kotlinx.library.watchdog.IntentionallyOpen
 import org.jetbrains.kotlin.compiler.plugin.devkit.runners.DevKitTestInternals
 import org.jetbrains.kotlin.compiler.plugin.devkit.services.configureDefaultTestDataLibraries
 import org.jetbrains.kotlin.platform.jvm.JvmPlatforms
@@ -35,6 +37,10 @@ import org.jetbrains.kotlin.test.services.TestPhase
 import org.jetbrains.kotlin.utils.bind
 
 
+/**
+ * Base class for all Kotlin compiler plugins JVM test runners.
+ */
+@IntentionallyOpen(reason = EXTERNAL_CONTRACT, description = "Kotlin testing framework uses runners as open classes to inherit them in tests.")
 public abstract class KoneJvmTestRunner : KoneTestRunner() {
     protected abstract val runPipelineTillPhase: TestPhase
     @TestInfrastructureInternals

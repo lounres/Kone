@@ -5,6 +5,9 @@
 
 package dev.lounres.kone.plugins.testUtils.runners
 
+import kotlinx.library.watchdog.ExemptionReason.EXTERNAL_CONTRACT
+import kotlinx.library.watchdog.IntentionallyOpen
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import org.jetbrains.kotlin.test.Constructor
 import org.jetbrains.kotlin.test.backend.BlackBoxCodegenSuppressor
 import org.jetbrains.kotlin.test.backend.handlers.IrTextDumpHandler
@@ -17,6 +20,11 @@ import org.jetbrains.kotlin.test.directives.CodegenTestDirectives
 import org.jetbrains.kotlin.test.services.EnvironmentConfigurator
 
 
+/**
+ * Base class for all Kotlin compiler plugins backend JVM test runners.
+ */
+@IntentionallyOpen(reason = EXTERNAL_CONTRACT, description = "Kotlin testing framework uses runners as open classes to inherit them in tests.")
+@IntentionallyWithoutEqualsHashCodeOrToString(reason = EXTERNAL_CONTRACT, description = "Kotlin testing framework does not use 'equals', 'hashCode', or 'toString' methods. It's fine to live without them.")
 public abstract class KoneBackendJvmTestRunner(
     private val pluginConfigurator: Constructor<EnvironmentConfigurator>,
     private val runJvmBoxTest: Boolean = false,
