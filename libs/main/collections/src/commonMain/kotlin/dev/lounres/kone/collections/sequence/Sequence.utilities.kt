@@ -11,11 +11,13 @@ import dev.lounres.kone.collections.list.implementations.KoneArrayGrowableList
 import dev.lounres.kone.collections.noNextElementInIteratorException
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
+import kotlinx.library.watchdog.IntentionallyExhaustive
 
 
 /**
  * Thread-safety modes for caching a [KoneSequence].
  */
+@IntentionallyExhaustive(reason = API_DESIGN)
 public enum class KoneSequenceCacheThreadSafetyMode {
     /**No thread-safety synchronization is applied.*/
     NONE,

@@ -12,7 +12,7 @@ import dev.lounres.kone.collections.set.KoneLinkedReifiedSet
 import dev.lounres.kone.collections.set.KoneLinkedSet
 import dev.lounres.kone.collections.set.KoneReifiedSet
 import dev.lounres.kone.collections.set.KoneSet
-import kotlin.jvm.JvmInline
+import kotlinx.library.watchdog.IntentionallyExhaustive
 
 
 /**
@@ -102,6 +102,7 @@ public interface LinkedSearchTreeNode<Element, out Priority> : SearchTreeNode<El
  * 5. The priority lies strictly between priorities of two neighbour nodes.
  *   In that case the [Between] instance with the [lowerBound][Between.lowerBound] and [upperBound][Between.upperBound] nodes is returned.
  */
+@IntentionallyExhaustive(reason = API_DESIGN)
 public sealed interface SearchSegmentResult<out SearchTreeNode> {
     /**
      * Represents a case when the search tree is empty.
