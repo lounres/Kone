@@ -13,8 +13,10 @@ import dev.lounres.kone.collections.deque.KoneDeque
 import dev.lounres.kone.collections.disposedInstanceException
 import dev.lounres.kone.collections.emptyDequeAccessException
 import dev.lounres.kone.repeat
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 
 
+@IntentionallyWithoutEqualsHashCodeOrToString(reason = API_DESIGN)
 @Suppress("UNCHECKED_CAST")
 public class KoneArrayFixedCapacityCircularDeque<Element> internal constructor(
     size: UInt,

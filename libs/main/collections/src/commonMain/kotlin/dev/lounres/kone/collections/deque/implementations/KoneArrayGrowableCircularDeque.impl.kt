@@ -14,8 +14,10 @@ import dev.lounres.kone.collections.emptyDequeAccessException
 import dev.lounres.kone.collections.implementations.MAX_CAPACITY
 import dev.lounres.kone.collections.implementations.powerOf2ArraySizeGreaterOrEqualTo
 import dev.lounres.kone.repeat
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 
 
+@IntentionallyWithoutEqualsHashCodeOrToString(reason = API_DESIGN)
 @Suppress("UNCHECKED_CAST")
 public class KoneArrayGrowableCircularDeque<Element> internal constructor(
     size: UInt,

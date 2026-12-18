@@ -15,8 +15,10 @@ import dev.lounres.kone.collections.implementations.MAX_CAPACITY
 import dev.lounres.kone.collections.implementations.POWERS_OF_2
 import dev.lounres.kone.collections.implementations.powerOf2IndexGreaterOrEqualTo
 import dev.lounres.kone.repeat
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 
 
+@IntentionallyWithoutEqualsHashCodeOrToString(reason = API_DESIGN)
 @Suppress("UNCHECKED_CAST")
 public class KoneArrayResizableCircularDeque<Element> internal constructor(
     size: UInt,
