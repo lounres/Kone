@@ -6,6 +6,9 @@
 package dev.lounres.kone.collections.deque.implementations
 
 
+/**
+ * Creates [KoneArrayFixedCapacityCircularDeque] of provided [capacity].
+ */
 public fun <Element> KoneArrayFixedCapacityCircularDeque(capacity: UInt): KoneArrayFixedCapacityCircularDeque<Element> =
     KoneArrayFixedCapacityCircularDeque(
         size = 0u,

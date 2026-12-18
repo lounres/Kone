@@ -6,5 +6,8 @@
 package dev.lounres.kone.collections.deque.implementations
 
 
+/**
+ * Creates [KoneArrayResizableCircularDeque].
+ */
 public fun <Element> KoneArrayResizableCircularDeque(): KoneArrayResizableCircularDeque<Element> =
     KoneArrayResizableCircularDeque(size = 0u)

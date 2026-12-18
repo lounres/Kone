@@ -8,4 +8,7 @@ package dev.lounres.kone.collections.deque.implementations
 import dev.lounres.kone.collections.list.implementations.KoneArrayResizableLinkedList
 
 
+/**
+ * Creates [KoneListBackedDeque] backed by [KoneArrayResizableLinkedList].
+ */
 public fun <Element> KoneListBackedDeque(): KoneListBackedDeque<Element> = KoneListBackedDeque(KoneArrayResizableLinkedList())
