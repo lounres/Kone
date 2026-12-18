@@ -136,7 +136,12 @@ internal interface KoneReversedMutableLinearIterator<E> : KoneReversedMutableIte
     override val iterator: KoneMutableLinearIterator<E>
 }
 
-public data class KoneIndexedValue<out E>(public val index: UInt, public val value: E)
+@WillBecomeValue
+public class KoneIndexedValue<out E>(public val index: UInt, public val value: E) {
+    override fun toString(): String = "KoneIndexedValue(index=$index, value=$value)"
+    override fun equals(other: Any?): Boolean = other is KoneIndexedValue<*> && index == other.index && value == other.value
+    override fun hashCode(): Int = index.hashCode() * 31 + value.hashCode()
+}
 
 public fun <E> KoneIterator<E>.withIndex(): KoneIterator<KoneIndexedValue<E>> = KoneIndexingIterator(this)
 

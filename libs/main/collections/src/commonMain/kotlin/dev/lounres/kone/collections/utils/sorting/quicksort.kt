@@ -25,8 +25,8 @@ import dev.lounres.kone.relations.compareTo
 // TODO: Quicksort does not work for now. Fix it.
 
 @PublishedApi
-//@JvmInline
-internal /*value*/ data class RangeToSort(val from: UInt, val to: UInt)
+@WillBecomeValue
+internal class RangeToSort(val from: UInt, val to: UInt)
 
 public fun <E: Comparable<E>> KoneSettableList<E>.quicksort() {
     fun swap(i: UInt, j: UInt) {

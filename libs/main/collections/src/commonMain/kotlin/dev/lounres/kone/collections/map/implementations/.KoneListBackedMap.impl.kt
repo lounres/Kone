@@ -54,7 +54,7 @@ public open class KoneListBackedMap<Key, Value> @PublishedApi internal construct
     }
     
     @PublishedApi
-    internal data class Node<out K, out V>(
+    internal class Node<out K, out V>(
         override val key: K,
         override val value: V
     ) : KoneMapNode<K, V> {
