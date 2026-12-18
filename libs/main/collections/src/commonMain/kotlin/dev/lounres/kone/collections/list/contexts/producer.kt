@@ -22,7 +22,7 @@ import kotlinx.library.watchdog.IntentionallyInconsistentParameterOrder
  */
 public interface KoneListProducer {
     /**
-     * Produces this type list of provided [number] size and initialises the elements with the provided [builder].
+     * Produces this type list of provided [number] size and initializes the elements with the provided [builder].
      *
      * `i`th element of the list is set to `builder(i)`.
      * All [builder] invocations are computed consecutively on values from `0` to [number] exclusive
@@ -67,7 +67,7 @@ public interface KoneGrowableMutableListProducer : KoneSettableListProducer {
     override fun <Element> produceBy(number: UInt, builder: (UInt) -> Element): KoneGrowableMutableList<Element> = produceBy(number, number, builder)
     /**
      * Produces this type list of provided [initialCapacity] capacity and [number] size
-     * and initialises the elements with the provided [builder].
+     * and initializes the elements with the provided [builder].
      *
      * [number] must be not greater than [initialCapacity]. Otherwise [IllegalArgumentException] is thrown.
      * `i`th element of the list is set to `builder(i)`.
@@ -92,7 +92,7 @@ public interface KoneFixedCapacityMutableListProducer : KoneSettableListProducer
     override fun <Element> produceBy(number: UInt, builder: (UInt) -> Element): KoneMutableList<Element> = produceBy(number, number, builder)
     /**
      * Produces this type list of provided [initialCapacity] and [number] size
-     * and initialises the elements with the provided [builder].
+     * and initializes the elements with the provided [builder].
      *
      * [number] must be not greater than [initialCapacity]. Otherwise [IllegalArgumentException] is thrown.
      * `i`th element of the list is set to `builder(i)`.
