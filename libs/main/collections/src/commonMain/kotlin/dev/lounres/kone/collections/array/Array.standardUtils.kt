@@ -8,6 +8,9 @@ package dev.lounres.kone.collections.array
 
 // TODO: Think about what to add for Kone arrays
 
+/**
+ * Copies the content of [this] [KoneMutableArray] into a new [KoneArray].
+ */
 public fun <Element> KoneMutableArray<Element>.toKoneArray(): KoneArray<Element> = KoneArray(array.copyOf())
 public fun KoneMutableBooleanArray.toKoneBooleanArray(): KoneBooleanArray = KoneBooleanArray(array.copyOf())
 public fun KoneMutableCharArray.toKoneCharArray(): KoneCharArray = KoneCharArray(array.copyOf())
@@ -22,6 +25,10 @@ public fun KoneMutableUShortArray.toKoneUShortArray(): KoneUShortArray = KoneUSh
 public fun KoneMutableUIntArray.toKoneUIntArray(): KoneUIntArray = KoneUIntArray(array.copyOf())
 public fun KoneMutableULongArray.toKoneULongArray(): KoneULongArray = KoneULongArray(array.copyOf())
 
+/**
+ * Represents [this] [KoneMutableArray] as a [KoneArray].
+ * The backing array is preserved as-is.
+ */
 public fun <Element> KoneMutableArray<Element>.asKoneArray(): KoneArray<Element> = KoneArray(array)
 public fun KoneMutableBooleanArray.asKoneBooleanArray(): KoneBooleanArray = KoneBooleanArray(array)
 public fun KoneMutableCharArray.asKoneCharArray(): KoneCharArray = KoneCharArray(array)
@@ -37,6 +44,9 @@ public fun KoneMutableUIntArray.asKoneUIntArray(): KoneUIntArray = KoneUIntArray
 public fun KoneMutableULongArray.asKoneULongArray(): KoneULongArray = KoneULongArray(array)
 
 // TODO: Wait for actual decision with equals operator
+/**
+ * Compares contents of [this] and [other] [KoneByteArray]s.
+ */
 public infix fun KoneByteArray.contentEquals(other: KoneByteArray): Boolean = this.array.contentEquals(other.array)
 public infix fun KoneBooleanArray.contentEquals(other: KoneBooleanArray): Boolean = this.array.contentEquals(other.array)
 public infix fun KoneCharArray.contentEquals(other: KoneCharArray): Boolean = this.array.contentEquals(other.array)
@@ -50,6 +60,9 @@ public infix fun KoneUShortArray.contentEquals(other: KoneUShortArray): Boolean 
 public infix fun KoneUIntArray.contentEquals(other: KoneUIntArray): Boolean = this.array.contentEquals(other.array)
 public infix fun KoneULongArray.contentEquals(other: KoneULongArray): Boolean = this.array.contentEquals(other.array)
 
+/**
+ * Computes hash code of content of [this] [KoneByteArray].
+ */
 // TODO: Wait for actual decision with hashCode operator
 public fun KoneByteArray.contentHashCode(): Int = this.array.contentHashCode()
 public fun KoneBooleanArray.contentHashCode(): Int = this.array.contentHashCode()
@@ -64,6 +77,9 @@ public fun KoneUShortArray.contentHashCode(): Int = this.array.contentHashCode()
 public fun KoneUIntArray.contentHashCode(): Int = this.array.contentHashCode()
 public fun KoneULongArray.contentHashCode(): Int = this.array.contentHashCode()
 
+/**
+ * Checks if the [KoneArray] is not empty.
+ */
 public fun KoneArray<*>.isNotEmpty(): Boolean = !isEmpty()
 public fun KoneMutableArray<*>.isNotEmpty(): Boolean = !isEmpty()
 public fun KoneBooleanArray.isNotEmpty(): Boolean = !isEmpty()
