@@ -9,6 +9,7 @@ package dev.lounres.kone.collections.array
 
 import dev.lounres.kone.collections.iterable.KoneIterable
 import dev.lounres.kone.collections.iterator.getAndMoveNext
+import kotlinx.library.watchdog.IntentionallyBooleanParameter
 
 
 // region General arrays
@@ -133,6 +134,7 @@ public inline fun KoneBooleanArray.Companion.generate(indices: UIntRange, initia
     if (indices.first > indices.last) KoneBooleanArray(BooleanArray(0))
     else KoneBooleanArray(BooleanArray((indices.last + 1u - indices.first).toInt()) { initializer(it.toUInt() + indices.first) })
 
+@IntentionallyBooleanParameter(reason = API_DESIGN)
 public inline fun KoneMutableBooleanArray.Companion.induce(size: UInt, initialElement: Boolean, inducer: (index: UInt, previous: Boolean) -> Boolean): KoneMutableBooleanArray =
     if (size == 0u) KoneMutableBooleanArray(BooleanArray(0))
     else {
@@ -140,6 +142,7 @@ public inline fun KoneMutableBooleanArray.Companion.induce(size: UInt, initialEl
         KoneMutableBooleanArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
     }
 
+@IntentionallyBooleanParameter(reason = API_DESIGN)
 public inline fun KoneMutableBooleanArray.Companion.induce(indices: UIntRange, initialElement: Boolean, inducer: (index: UInt, previous: Boolean) -> Boolean): KoneMutableBooleanArray =
     if (indices.isEmpty()) KoneMutableBooleanArray(BooleanArray(0))
     else {
@@ -147,6 +150,7 @@ public inline fun KoneMutableBooleanArray.Companion.induce(indices: UIntRange, i
         KoneMutableBooleanArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
     }
 
+@IntentionallyBooleanParameter(reason = API_DESIGN)
 public inline fun KoneBooleanArray.Companion.induce(size: UInt, initialElement: Boolean, inducer: (index: UInt, previous: Boolean) -> Boolean): KoneBooleanArray =
     if (size == 0u) KoneBooleanArray(BooleanArray(0))
     else {
@@ -154,6 +158,7 @@ public inline fun KoneBooleanArray.Companion.induce(size: UInt, initialElement: 
         KoneBooleanArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
     }
 
+@IntentionallyBooleanParameter(reason = API_DESIGN)
 public inline fun KoneBooleanArray.Companion.induce(indices: UIntRange, initialElement: Boolean, inducer: (index: UInt, previous: Boolean) -> Boolean): KoneBooleanArray =
     if (indices.isEmpty()) KoneBooleanArray(BooleanArray(0))
     else {
@@ -164,18 +169,22 @@ public inline fun KoneBooleanArray.Companion.induce(indices: UIntRange, initialE
 /**
  * Returns a [KoneBooleanArray] of provided [size] of `false`s.
  */
+@IntentionallyBooleanParameter(reason = API_DESIGN)
 public fun KoneBooleanArray.Companion.fill(size: UInt, element: Boolean = false): KoneBooleanArray =
     KoneBooleanArray(BooleanArray(size.toInt()) { element })
 
+@IntentionallyBooleanParameter(reason = API_DESIGN)
 public fun KoneBooleanArray.Companion.fill(indices: UIntRange, element: Boolean = false): KoneBooleanArray =
     KoneBooleanArray(BooleanArray((indices.last + 1u - indices.first).toInt()) { element })
 
 /**
  * Returns a [KoneMutableBooleanArray] of provided [size] of `false`s.
  */
+@IntentionallyBooleanParameter(reason = API_DESIGN)
 public fun KoneMutableBooleanArray.Companion.fill(size: UInt, element: Boolean = false): KoneMutableBooleanArray =
     KoneMutableBooleanArray(BooleanArray(size.toInt()) { element })
 
+@IntentionallyBooleanParameter(reason = API_DESIGN)
 public fun KoneMutableBooleanArray.Companion.fill(indices: UIntRange, element: Boolean = false): KoneMutableBooleanArray =
     KoneMutableBooleanArray(BooleanArray((indices.last + 1u - indices.first).toInt()) { element })
 
@@ -183,9 +192,11 @@ public fun KoneMutableBooleanArray.Companion.empty(): KoneMutableBooleanArray = 
 
 public fun KoneBooleanArray.Companion.empty(): KoneBooleanArray = KoneBooleanArray(BooleanArray(0))
 
+@IntentionallyBooleanParameter(reason = API_DESIGN)
 public fun KoneMutableBooleanArray.Companion.of(vararg elements: Boolean): KoneMutableBooleanArray =
     KoneMutableBooleanArray(elements)
 
+@IntentionallyBooleanParameter(reason = API_DESIGN)
 public fun KoneBooleanArray.Companion.of(vararg elements: Boolean): KoneBooleanArray =
     KoneBooleanArray(elements)
 
