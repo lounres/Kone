@@ -30,9 +30,6 @@ public value class KoneArray<out Element>(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: Array<out Element>,
 ): KoneList<Element> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Element =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -97,9 +94,6 @@ public value class KoneMutableArray<Element>(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: Array<Element>,
 ): KoneSettableList<Element> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Element =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -160,9 +154,6 @@ public value class KoneBooleanArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: BooleanArray,
 ): KoneList<Boolean> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Boolean =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -228,9 +219,6 @@ public value class KoneMutableBooleanArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: BooleanArray,
 ): KoneSettableList<Boolean> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Boolean =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -290,9 +278,6 @@ public value class KoneCharArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: CharArray,
 ): KoneList<Char> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Char =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -358,9 +343,6 @@ public value class KoneMutableCharArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: CharArray,
 ): KoneSettableList<Char> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Char =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -420,9 +402,6 @@ public value class KoneByteArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: ByteArray,
 ): KoneList<Byte> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Byte =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -488,9 +467,6 @@ public value class KoneMutableByteArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: ByteArray,
 ): KoneSettableList<Byte> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Byte =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -550,9 +526,6 @@ public value class KoneShortArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: ShortArray,
 ): KoneList<Short> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Short =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -618,9 +591,6 @@ public value class KoneMutableShortArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: ShortArray,
 ): KoneSettableList<Short> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Short =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -680,9 +650,6 @@ public value class KoneIntArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: IntArray,
 ): KoneList<Int> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Int =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -748,9 +715,6 @@ public value class KoneMutableIntArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: IntArray,
 ): KoneSettableList<Int> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Int =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -810,9 +774,6 @@ public value class KoneLongArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: LongArray,
 ): KoneList<Long> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Long =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -878,9 +839,6 @@ public value class KoneMutableLongArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: LongArray,
 ): KoneSettableList<Long> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Long =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -940,9 +898,6 @@ public value class KoneFloatArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: FloatArray,
 ): KoneList<Float> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Float =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -1008,9 +963,6 @@ public value class KoneMutableFloatArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: FloatArray,
 ): KoneSettableList<Float> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Float =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -1070,9 +1022,6 @@ public value class KoneDoubleArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: DoubleArray,
 ): KoneList<Double> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Double =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -1138,9 +1087,6 @@ public value class KoneMutableDoubleArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: DoubleArray,
 ): KoneSettableList<Double> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): Double =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -1200,9 +1146,6 @@ public value class KoneUByteArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: UByteArray,
 ): KoneList<UByte> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): UByte =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -1268,9 +1211,6 @@ public value class KoneMutableUByteArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: UByteArray,
 ): KoneSettableList<UByte> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): UByte =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -1330,9 +1270,6 @@ public value class KoneUShortArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: UShortArray,
 ): KoneList<UShort> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): UShort =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -1398,9 +1335,6 @@ public value class KoneMutableUShortArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: UShortArray,
 ): KoneSettableList<UShort> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): UShort =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -1460,9 +1394,6 @@ public value class KoneUIntArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: UIntArray,
 ): KoneList<UInt> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): UInt =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -1528,9 +1459,6 @@ public value class KoneMutableUIntArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: UIntArray,
 ): KoneSettableList<UInt> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): UInt =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -1590,9 +1518,6 @@ public value class KoneULongArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: ULongArray,
 ): KoneList<ULong> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): ULong =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
@@ -1658,9 +1583,6 @@ public value class KoneMutableULongArray(
     @IntentionallyMutableCollection(reason = API_DESIGN)
     internal val array: ULongArray,
 ): KoneSettableList<ULong> {
-    // FIXME: KT-30915
-//    public constructor(size: UInt, init: (UInt) -> ULong): this(ULongArray(size.toInt()) { init(it.toUInt()) })
-    
     public override val size: UInt get() = array.size.toUInt()
     public override operator fun get(index: UInt): ULong =
         if (index in 0u ..< array.size.toUInt()) array[index.toInt()]
