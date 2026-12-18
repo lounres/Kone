@@ -419,6 +419,12 @@ stal {
                     }
                 }
             }
+
+            pluginManager.withPlugin("org.jetbrains.kotlin.library.api-watchdog") {
+                dependencies {
+                    add("apiWatchdogExemptNonTransitive", "org.jetbrains.kotlin.compiler.plugin.devkit:gradle-plugin-runtime")
+                }
+            }
             
             tasks.withType<Test> {
                 useJUnitPlatform()
