@@ -35,6 +35,10 @@ internal class KoneMutableArrayEquality<Element>(val elementEquality: Equality<E
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneMutableArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun <Element> Equality.Companion.defaultForKoneMutableArray(elementEquality: Equality<Element> = Equality.defaultFor()): Equality<KoneMutableArray<Element>> =
     KoneMutableArrayEquality(elementEquality)
 
@@ -46,6 +50,10 @@ internal class KoneBooleanArrayEquality(val elementEquality: Equality<Boolean>) 
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneBooleanArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneBooleanArray(elementEquality: Equality<Boolean> = Equality.defaultFor()): Equality<KoneBooleanArray> =
     KoneBooleanArrayEquality(elementEquality)
 
@@ -57,6 +65,10 @@ internal class KoneMutableBooleanArrayEquality(val elementEquality: Equality<Boo
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneMutableBooleanArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneMutableBooleanArray(elementEquality: Equality<Boolean> = Equality.defaultFor()): Equality<KoneMutableBooleanArray> =
     KoneMutableBooleanArrayEquality(elementEquality)
 
@@ -68,6 +80,10 @@ internal class KoneCharArrayEquality(val elementEquality: Equality<Char>) : Equa
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneCharArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneCharArray(elementEquality: Equality<Char> = Equality.defaultFor()): Equality<KoneCharArray> =
     KoneCharArrayEquality(elementEquality)
 
@@ -79,6 +95,10 @@ internal class KoneMutableCharArrayEquality(val elementEquality: Equality<Char>)
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneMutableCharArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneMutableCharArray(elementEquality: Equality<Char> = Equality.defaultFor()): Equality<KoneMutableCharArray> =
     KoneMutableCharArrayEquality(elementEquality)
 
@@ -90,6 +110,10 @@ internal class KoneByteArrayEquality(val elementEquality: Equality<Byte>) : Equa
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneByteArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneByteArray(elementEquality: Equality<Byte> = Equality.defaultFor()): Equality<KoneByteArray> =
     KoneByteArrayEquality(elementEquality)
 
@@ -101,6 +125,10 @@ internal class KoneMutableByteArrayEquality(val elementEquality: Equality<Byte>)
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneMutableByteArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneMutableByteArray(elementEquality: Equality<Byte> = Equality.defaultFor()): Equality<KoneMutableByteArray> =
     KoneMutableByteArrayEquality(elementEquality)
 
@@ -112,6 +140,10 @@ internal class KoneShortArrayEquality(val elementEquality: Equality<Short>) : Eq
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneShortArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneShortArray(elementEquality: Equality<Short> = Equality.defaultFor()): Equality<KoneShortArray> =
     KoneShortArrayEquality(elementEquality)
 
@@ -123,6 +155,10 @@ internal class KoneMutableShortArrayEquality(val elementEquality: Equality<Short
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneMutableShortArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneMutableShortArray(elementEquality: Equality<Short> = Equality.defaultFor()): Equality<KoneMutableShortArray> =
     KoneMutableShortArrayEquality(elementEquality)
 
@@ -134,6 +170,10 @@ internal class KoneIntArrayEquality(val elementEquality: Equality<Int>) : Equali
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneIntArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneIntArray(elementEquality: Equality<Int> = Equality.defaultFor()): Equality<KoneIntArray> =
     KoneIntArrayEquality(elementEquality)
 
@@ -145,6 +185,10 @@ internal class KoneMutableIntArrayEquality(val elementEquality: Equality<Int>) :
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneMutableIntArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneMutableIntArray(elementEquality: Equality<Int> = Equality.defaultFor()): Equality<KoneMutableIntArray> =
     KoneMutableIntArrayEquality(elementEquality)
 
@@ -156,6 +200,10 @@ internal class KoneLongArrayEquality(val elementEquality: Equality<Long>) : Equa
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneLongArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneLongArray(elementEquality: Equality<Long> = Equality.defaultFor()): Equality<KoneLongArray> =
     KoneLongArrayEquality(elementEquality)
 
@@ -167,6 +215,10 @@ internal class KoneMutableLongArrayEquality(val elementEquality: Equality<Long>)
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneMutableLongArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneMutableLongArray(elementEquality: Equality<Long> = Equality.defaultFor()): Equality<KoneMutableLongArray> =
     KoneMutableLongArrayEquality(elementEquality)
 
@@ -178,6 +230,10 @@ internal class KoneFloatArrayEquality(val elementEquality: Equality<Float>) : Eq
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneFloatArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneFloatArray(elementEquality: Equality<Float> = Equality.defaultFor()): Equality<KoneFloatArray> =
     KoneFloatArrayEquality(elementEquality)
 
@@ -189,6 +245,10 @@ internal class KoneMutableFloatArrayEquality(val elementEquality: Equality<Float
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneMutableFloatArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneMutableFloatArray(elementEquality: Equality<Float> = Equality.defaultFor()): Equality<KoneMutableFloatArray> =
     KoneMutableFloatArrayEquality(elementEquality)
 
@@ -200,6 +260,10 @@ internal class KoneDoubleArrayEquality(val elementEquality: Equality<Double>) : 
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneDoubleArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneDoubleArray(elementEquality: Equality<Double> = Equality.defaultFor()): Equality<KoneDoubleArray> =
     KoneDoubleArrayEquality(elementEquality)
 
@@ -211,6 +275,10 @@ internal class KoneMutableDoubleArrayEquality(val elementEquality: Equality<Doub
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneMutableDoubleArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneMutableDoubleArray(elementEquality: Equality<Double> = Equality.defaultFor()): Equality<KoneMutableDoubleArray> =
     KoneMutableDoubleArrayEquality(elementEquality)
 
@@ -222,6 +290,10 @@ internal class KoneUByteArrayEquality(val elementEquality: Equality<UByte>) : Eq
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneUByteArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneUByteArray(elementEquality: Equality<UByte> = Equality.defaultFor()): Equality<KoneUByteArray> =
     KoneUByteArrayEquality(elementEquality)
 
@@ -233,6 +305,10 @@ internal class KoneMutableUByteArrayEquality(val elementEquality: Equality<UByte
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneMutableUByteArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneMutableUByteArray(elementEquality: Equality<UByte> = Equality.defaultFor()): Equality<KoneMutableUByteArray> =
     KoneMutableUByteArrayEquality(elementEquality)
 
@@ -244,6 +320,10 @@ internal class KoneUShortArrayEquality(val elementEquality: Equality<UShort>) : 
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneUShortArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneUShortArray(elementEquality: Equality<UShort> = Equality.defaultFor()): Equality<KoneUShortArray> =
     KoneUShortArrayEquality(elementEquality)
 
@@ -255,6 +335,10 @@ internal class KoneMutableUShortArrayEquality(val elementEquality: Equality<USho
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneMutableUShortArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneMutableUShortArray(elementEquality: Equality<UShort> = Equality.defaultFor()): Equality<KoneMutableUShortArray> =
     KoneMutableUShortArrayEquality(elementEquality)
 
@@ -266,6 +350,10 @@ internal class KoneUIntArrayEquality(val elementEquality: Equality<UInt>) : Equa
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneUIntArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneUIntArray(elementEquality: Equality<UInt> = Equality.defaultFor()): Equality<KoneUIntArray> =
     KoneUIntArrayEquality(elementEquality)
 
@@ -277,6 +365,10 @@ internal class KoneMutableUIntArrayEquality(val elementEquality: Equality<UInt>)
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneMutableUIntArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneMutableUIntArray(elementEquality: Equality<UInt> = Equality.defaultFor()): Equality<KoneMutableUIntArray> =
     KoneMutableUIntArrayEquality(elementEquality)
 
@@ -288,6 +380,10 @@ internal class KoneULongArrayEquality(val elementEquality: Equality<ULong>) : Eq
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneULongArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneULongArray(elementEquality: Equality<ULong> = Equality.defaultFor()): Equality<KoneULongArray> =
     KoneULongArrayEquality(elementEquality)
 
@@ -299,5 +395,9 @@ internal class KoneMutableULongArrayEquality(val elementEquality: Equality<ULong
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneMutableULongArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun Equality.Companion.defaultForKoneMutableULongArray(elementEquality: Equality<ULong> = Equality.defaultFor()): Equality<KoneMutableULongArray> =
     KoneMutableULongArrayEquality(elementEquality)

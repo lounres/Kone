@@ -23,7 +23,7 @@ internal class KoneMutableArrayHashing<Element>(val elementHashing: Hashing<Elem
 }
 
 /**
- * Returns [Hashing] instance that computes hash code of [KoneArray] by its content
+ * Returns [Hashing] instance that computes hash code of [KoneMutableArray] by its content
  * using [elementHashing] to compute hash code of each element of the content.
  */
 public fun <Element> Hashing.Companion.defaultForKoneMutableArray(elementHashing: Hashing<Element> = Hashing.defaultFor()): Hashing<KoneMutableArray<Element>> =
@@ -39,6 +39,10 @@ internal class KoneArrayHashing<Element>(val elementHashing: Hashing<Element>) :
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun <Element> Hashing.Companion.defaultForKoneArray(elementHashing: Hashing<Element> = Hashing.defaultFor()): Hashing<KoneArray<Element>> =
     KoneArrayHashing(elementHashing)
 
@@ -52,6 +56,10 @@ internal class KoneMutableBooleanArrayHashing(val elementHashing: Hashing<Boolea
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneMutableBooleanArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneMutableBooleanArray(elementHashing: Hashing<Boolean> = Hashing.defaultFor()): Hashing<KoneMutableBooleanArray> =
     KoneMutableBooleanArrayHashing(elementHashing)
 
@@ -65,6 +73,10 @@ internal class KoneBooleanArrayHashing(val elementHashing: Hashing<Boolean>) : H
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneBooleanArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneBooleanArray(elementHashing: Hashing<Boolean> = Hashing.defaultFor()): Hashing<KoneBooleanArray> =
     KoneBooleanArrayHashing(elementHashing)
 
@@ -78,6 +90,10 @@ internal class KoneMutableCharArrayHashing(val elementHashing: Hashing<Char>) : 
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneMutableCharArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneMutableCharArray(elementHashing: Hashing<Char> = Hashing.defaultFor()): Hashing<KoneMutableCharArray> =
     KoneMutableCharArrayHashing(elementHashing)
 
@@ -91,6 +107,10 @@ internal class KoneCharArrayHashing(val elementHashing: Hashing<Char>) : Hashing
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneCharArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneCharArray(elementHashing: Hashing<Char> = Hashing.defaultFor()): Hashing<KoneCharArray> =
     KoneCharArrayHashing(elementHashing)
 
@@ -104,6 +124,10 @@ internal class KoneMutableByteArrayHashing(val elementHashing: Hashing<Byte>) : 
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneMutableByteArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneMutableByteArray(elementHashing: Hashing<Byte> = Hashing.defaultFor()): Hashing<KoneMutableByteArray> =
     KoneMutableByteArrayHashing(elementHashing)
 
@@ -117,6 +141,10 @@ internal class KoneByteArrayHashing(val elementHashing: Hashing<Byte>) : Hashing
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneByteArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneByteArray(elementHashing: Hashing<Byte> = Hashing.defaultFor()): Hashing<KoneByteArray> =
     KoneByteArrayHashing(elementHashing)
 
@@ -130,6 +158,10 @@ internal class KoneMutableIntArrayHashing(val elementHashing: Hashing<Int>) : Ha
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneMutableIntArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneMutableIntArray(elementHashing: Hashing<Int> = Hashing.defaultFor()): Hashing<KoneMutableIntArray> =
     KoneMutableIntArrayHashing(elementHashing)
 
@@ -143,6 +175,10 @@ internal class KoneIntArrayHashing(val elementHashing: Hashing<Int>) : Hashing<K
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneIntArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneIntArray(elementHashing: Hashing<Int> = Hashing.defaultFor()): Hashing<KoneIntArray> =
     KoneIntArrayHashing(elementHashing)
 
@@ -156,6 +192,10 @@ internal class KoneMutableLongArrayHashing(val elementHashing: Hashing<Long>) : 
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneMutableLongArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneMutableLongArray(elementHashing: Hashing<Long> = Hashing.defaultFor()): Hashing<KoneMutableLongArray> =
     KoneMutableLongArrayHashing(elementHashing)
 
@@ -169,6 +209,10 @@ internal class KoneLongArrayHashing(val elementHashing: Hashing<Long>) : Hashing
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneLongArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneLongArray(elementHashing: Hashing<Long> = Hashing.defaultFor()): Hashing<KoneLongArray> =
     KoneLongArrayHashing(elementHashing)
 
@@ -182,6 +226,10 @@ internal class KoneMutableFloatArrayHashing(val elementHashing: Hashing<Float>) 
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneMutableFloatArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneMutableFloatArray(elementHashing: Hashing<Float> = Hashing.defaultFor()): Hashing<KoneMutableFloatArray> =
     KoneMutableFloatArrayHashing(elementHashing)
 
@@ -195,6 +243,10 @@ internal class KoneFloatArrayHashing(val elementHashing: Hashing<Float>) : Hashi
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneFloatArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneFloatArray(elementHashing: Hashing<Float> = Hashing.defaultFor()): Hashing<KoneFloatArray> =
     KoneFloatArrayHashing(elementHashing)
 
@@ -208,6 +260,10 @@ internal class KoneMutableDoubleArrayHashing(val elementHashing: Hashing<Double>
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneMutableDoubleArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneMutableDoubleArray(elementHashing: Hashing<Double> = Hashing.defaultFor()): Hashing<KoneMutableDoubleArray> =
     KoneMutableDoubleArrayHashing(elementHashing)
 
@@ -221,6 +277,10 @@ internal class KoneDoubleArrayHashing(val elementHashing: Hashing<Double>) : Has
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneDoubleArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneDoubleArray(elementHashing: Hashing<Double> = Hashing.defaultFor()): Hashing<KoneDoubleArray> =
     KoneDoubleArrayHashing(elementHashing)
 
@@ -234,6 +294,10 @@ internal class KoneMutableUByteArrayHashing(val elementHashing: Hashing<UByte>) 
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneMutableUByteArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneMutableUByteArray(elementHashing: Hashing<UByte> = Hashing.defaultFor()): Hashing<KoneMutableUByteArray> =
     KoneMutableUByteArrayHashing(elementHashing)
 
@@ -247,6 +311,10 @@ internal class KoneUByteArrayHashing(val elementHashing: Hashing<UByte>) : Hashi
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneUByteArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneUByteArray(elementHashing: Hashing<UByte> = Hashing.defaultFor()): Hashing<KoneUByteArray> =
     KoneUByteArrayHashing(elementHashing)
 
@@ -260,6 +328,10 @@ internal class KoneMutableUShortArrayHashing(val elementHashing: Hashing<UShort>
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneMutableUShortArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneMutableUShortArray(elementHashing: Hashing<UShort> = Hashing.defaultFor()): Hashing<KoneMutableUShortArray> =
     KoneMutableUShortArrayHashing(elementHashing)
 
@@ -273,6 +345,10 @@ internal class KoneUShortArrayHashing(val elementHashing: Hashing<UShort>) : Has
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneUShortArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneUShortArray(elementHashing: Hashing<UShort> = Hashing.defaultFor()): Hashing<KoneUShortArray> =
     KoneUShortArrayHashing(elementHashing)
 
@@ -286,6 +362,10 @@ internal class KoneMutableUIntArrayHashing(val elementHashing: Hashing<UInt>) : 
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneMutableUIntArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneMutableUIntArray(elementHashing: Hashing<UInt> = Hashing.defaultFor()): Hashing<KoneMutableUIntArray> =
     KoneMutableUIntArrayHashing(elementHashing)
 
@@ -299,6 +379,10 @@ internal class KoneUIntArrayHashing(val elementHashing: Hashing<UInt>) : Hashing
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneUIntArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneUIntArray(elementHashing: Hashing<UInt> = Hashing.defaultFor()): Hashing<KoneUIntArray> =
     KoneUIntArrayHashing(elementHashing)
 
@@ -312,6 +396,10 @@ internal class KoneMutableULongArrayHashing(val elementHashing: Hashing<ULong>) 
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneMutableULongArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneMutableULongArray(elementHashing: Hashing<ULong> = Hashing.defaultFor()): Hashing<KoneMutableULongArray> =
     KoneMutableULongArrayHashing(elementHashing)
 
@@ -325,5 +413,9 @@ internal class KoneULongArrayHashing(val elementHashing: Hashing<ULong>) : Hashi
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneULongArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun Hashing.Companion.defaultForKoneULongArray(elementHashing: Hashing<ULong> = Hashing.defaultFor()): Hashing<KoneULongArray> =
     KoneULongArrayHashing(elementHashing)

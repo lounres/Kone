@@ -33,8 +33,8 @@ internal class KoneMutableArrayReification<Element>(
 }
 
 /**
- * Returns [Reification] instance that works with reification of an object as a [KoneArray]
- * by checking if the object is [KoneArray] and each its element is reifiable by [elementReification].
+ * Returns [Reification] instance that works with reification of an object as a [KoneMutableArray]
+ * by checking if the object is [KoneMutableArray] and each its element is reifiable by [elementReification].
  */
 public fun <Element> Reification.Companion.defaultForKoneMutableArray(elementReification: Reification<Element>): Reification<KoneMutableArray<Element>> =
     KoneMutableArrayReification(elementReification)
@@ -55,6 +55,10 @@ internal class KoneArrayReification<Element>(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneArray]
+ * by checking if the object is [KoneArray] and each its element is reifiable by [elementReification].
+ */
 public fun <Element> Reification.Companion.defaultForKoneArray(elementReification: Reification<Element>): Reification<KoneArray<Element>> =
     KoneArrayReification(elementReification)
 
@@ -74,6 +78,10 @@ internal class KoneMutableBooleanArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneMutableBooleanArray]
+ * by checking if the object is [KoneMutableBooleanArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneMutableBooleanArray(elementReification: Reification<Boolean>): Reification<KoneMutableBooleanArray> =
     KoneMutableBooleanArrayReification(elementReification)
 
@@ -93,6 +101,10 @@ internal class KoneBooleanArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneBooleanArray]
+ * by checking if the object is [KoneBooleanArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneBooleanArray(elementReification: Reification<Boolean>): Reification<KoneBooleanArray> =
     KoneBooleanArrayReification(elementReification)
 
@@ -112,6 +124,10 @@ internal class KoneMutableCharArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneMutableCharArray]
+ * by checking if the object is [KoneMutableCharArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneMutableCharArray(elementReification: Reification<Char>): Reification<KoneMutableCharArray> =
     KoneMutableCharArrayReification(elementReification)
 
@@ -131,6 +147,10 @@ internal class KoneCharArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneCharArray]
+ * by checking if the object is [KoneCharArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneCharArray(elementReification: Reification<Char>): Reification<KoneCharArray> =
     KoneCharArrayReification(elementReification)
 
@@ -150,6 +170,10 @@ internal class KoneMutableByteArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneMutableByteArray]
+ * by checking if the object is [KoneMutableByteArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneMutableByteArray(elementReification: Reification<Byte>): Reification<KoneMutableByteArray> =
     KoneMutableByteArrayReification(elementReification)
 
@@ -169,6 +193,10 @@ internal class KoneByteArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneByteArray]
+ * by checking if the object is [KoneByteArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneByteArray(elementReification: Reification<Byte>): Reification<KoneByteArray> =
     KoneByteArrayReification(elementReification)
 
@@ -188,6 +216,10 @@ internal class KoneMutableShortArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneMutableShortArray]
+ * by checking if the object is [KoneMutableShortArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneMutableShortArray(elementReification: Reification<Short>): Reification<KoneMutableShortArray> =
     KoneMutableShortArrayReification(elementReification)
 
@@ -207,6 +239,10 @@ internal class KoneShortArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneShortArray]
+ * by checking if the object is [KoneShortArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneShortArray(elementReification: Reification<Short>): Reification<KoneShortArray> =
     KoneShortArrayReification(elementReification)
 
@@ -226,6 +262,10 @@ internal class KoneMutableIntArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneMutableIntArray]
+ * by checking if the object is [KoneMutableIntArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneMutableIntArray(elementReification: Reification<Int>): Reification<KoneMutableIntArray> =
     KoneMutableIntArrayReification(elementReification)
 
@@ -245,6 +285,10 @@ internal class KoneIntArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneIntArray]
+ * by checking if the object is [KoneIntArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneIntArray(elementReification: Reification<Int>): Reification<KoneIntArray> =
     KoneIntArrayReification(elementReification)
 
@@ -264,6 +308,10 @@ internal class KoneMutableLongArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneMutableLongArray]
+ * by checking if the object is [KoneMutableLongArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneMutableLongArray(elementReification: Reification<Long>): Reification<KoneMutableLongArray> =
     KoneMutableLongArrayReification(elementReification)
 
@@ -283,6 +331,10 @@ internal class KoneLongArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneLongArray]
+ * by checking if the object is [KoneLongArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneLongArray(elementReification: Reification<Long>): Reification<KoneLongArray> =
     KoneLongArrayReification(elementReification)
 
@@ -302,6 +354,10 @@ internal class KoneMutableFloatArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneMutableFloatArray]
+ * by checking if the object is [KoneMutableFloatArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneMutableFloatArray(elementReification: Reification<Float>): Reification<KoneMutableFloatArray> =
     KoneMutableFloatArrayReification(elementReification)
 
@@ -321,6 +377,10 @@ internal class KoneFloatArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneFloatArray]
+ * by checking if the object is [KoneFloatArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneFloatArray(elementReification: Reification<Float>): Reification<KoneFloatArray> =
     KoneFloatArrayReification(elementReification)
 
@@ -340,6 +400,10 @@ internal class KoneMutableDoubleArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneMutableDoubleArray]
+ * by checking if the object is [KoneMutableDoubleArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneMutableDoubleArray(elementReification: Reification<Double>): Reification<KoneMutableDoubleArray> =
     KoneMutableDoubleArrayReification(elementReification)
 
@@ -359,6 +423,10 @@ internal class KoneDoubleArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneDoubleArray]
+ * by checking if the object is [KoneDoubleArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneDoubleArray(elementReification: Reification<Double>): Reification<KoneDoubleArray> =
     KoneDoubleArrayReification(elementReification)
 
@@ -378,6 +446,10 @@ internal class KoneMutableUByteArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneMutableUByteArray]
+ * by checking if the object is [KoneMutableUByteArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneMutableUByteArray(elementReification: Reification<UByte>): Reification<KoneMutableUByteArray> =
     KoneMutableUByteArrayReification(elementReification)
 
@@ -397,6 +469,10 @@ internal class KoneUByteArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneUByteArray]
+ * by checking if the object is [KoneUByteArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneUByteArray(elementReification: Reification<UByte>): Reification<KoneUByteArray> =
     KoneUByteArrayReification(elementReification)
 
@@ -416,6 +492,10 @@ internal class KoneMutableUShortArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneMutableUShortArray]
+ * by checking if the object is [KoneMutableUShortArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneMutableUShortArray(elementReification: Reification<UShort>): Reification<KoneMutableUShortArray> =
     KoneMutableUShortArrayReification(elementReification)
 
@@ -435,6 +515,10 @@ internal class KoneUShortArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneUShortArray]
+ * by checking if the object is [KoneUShortArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneUShortArray(elementReification: Reification<UShort>): Reification<KoneUShortArray> =
     KoneUShortArrayReification(elementReification)
 
@@ -454,6 +538,10 @@ internal class KoneMutableUIntArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneMutableUIntArray]
+ * by checking if the object is [KoneMutableUIntArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneMutableUIntArray(elementReification: Reification<UInt>): Reification<KoneMutableUIntArray> =
     KoneMutableUIntArrayReification(elementReification)
 
@@ -473,6 +561,10 @@ internal class KoneUIntArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneUIntArray]
+ * by checking if the object is [KoneUIntArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneUIntArray(elementReification: Reification<UInt>): Reification<KoneUIntArray> =
     KoneUIntArrayReification(elementReification)
 
@@ -492,6 +584,10 @@ internal class KoneMutableULongArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneMutableULongArray]
+ * by checking if the object is [KoneMutableULongArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneMutableULongArray(elementReification: Reification<ULong>): Reification<KoneMutableULongArray> =
     KoneMutableULongArrayReification(elementReification)
 
@@ -511,5 +607,9 @@ internal class KoneULongArrayReification(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneULongArray]
+ * by checking if the object is [KoneULongArray] and each its element is reifiable by [elementReification].
+ */
 public fun Reification.Companion.defaultForKoneULongArray(elementReification: Reification<ULong>): Reification<KoneULongArray> =
     KoneULongArrayReification(elementReification)
