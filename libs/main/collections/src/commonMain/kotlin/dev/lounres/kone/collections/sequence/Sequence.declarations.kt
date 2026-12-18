@@ -6,6 +6,7 @@
 package dev.lounres.kone.collections.sequence
 
 import dev.lounres.kone.collections.iterator.KoneIterator
+import kotlinx.library.watchdog.IntentionallyOpen
 
 
 /**
@@ -22,6 +23,7 @@ import dev.lounres.kone.collections.iterator.KoneIterator
  *
  * @param Element The type of elements in the sequence.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public fun interface KoneSequence<out Element> {
     /**
      * Returns an iterator over the elements of this sequence.

@@ -34,17 +34,17 @@ public inline fun <reified Element> KoneHashResizableReifiedSet(
 ): KoneHashResizableReifiedSet<Element> =
     KoneHashResizableReifiedSet(size = 0u, elementReification = Reification.defaultFor(), elementEquality = elementEquality,  elementHashing = elementHashing)
 
-public open class KoneHashResizableSetSerializer<Element>(
-    final override val elementSerializer: KSerializer<Element>,
-    protected val elementEquality: Equality<Element>,
-    protected val elementHashing: Hashing<Element>,
+private class KoneHashResizableSetSerializer<Element>(
+    override val elementSerializer: KSerializer<Element>,
+    private val elementEquality: Equality<Element>,
+    private val elementHashing: Hashing<Element>,
 ): KoneIterableSerializerTemplate<Element, KoneHashResizableSet<Element>>() {
-    final override val descriptor: SerialDescriptor =
+    override val descriptor: SerialDescriptor =
         KoneSetImplementationDescriptor(
             "KoneHashResizableSet",
             elementSerializer.descriptor,
         )
-    final override fun buildCollection(size: UInt, initializer: (UInt) -> Element): KoneHashResizableSet<Element> =
+    override fun buildCollection(size: UInt, initializer: (UInt) -> Element): KoneHashResizableSet<Element> =
         KoneHashResizableSet(
             elementEquality,
             elementHashing,
@@ -64,18 +64,18 @@ public fun <Element> KoneHashResizableSet.Companion.serializer(
         elementHashing = elementHashing,
     )
 
-public open class KoneHashResizableReifiedSetSerializer<Element>(
-    final override val elementSerializer: KSerializer<Element>,
-    protected val elementReification: Reification<Element>,
-    protected val elementEquality: Equality<Element>,
-    protected val elementHashing: Hashing<Element>,
+private class KoneHashResizableReifiedSetSerializer<Element>(
+    override val elementSerializer: KSerializer<Element>,
+    private val elementReification: Reification<Element>,
+    private val elementEquality: Equality<Element>,
+    private val elementHashing: Hashing<Element>,
 ): KoneIterableSerializerTemplate<Element, KoneHashResizableReifiedSet<Element>>() {
-    final override val descriptor: SerialDescriptor =
+    override val descriptor: SerialDescriptor =
         KoneSetImplementationDescriptor(
             "KoneHashResizableReifiedSet",
             elementSerializer.descriptor,
         )
-    final override fun buildCollection(size: UInt, initializer: (UInt) -> Element): KoneHashResizableReifiedSet<Element> =
+    override fun buildCollection(size: UInt, initializer: (UInt) -> Element): KoneHashResizableReifiedSet<Element> =
         KoneHashResizableReifiedSet(
             elementReification,
             elementEquality,

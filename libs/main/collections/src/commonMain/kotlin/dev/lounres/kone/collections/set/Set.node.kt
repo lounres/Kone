@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.set
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.DetachedNodeException
 
 
@@ -18,6 +19,7 @@ import dev.lounres.kone.collections.DetachedNodeException
  * @see KoneNoddedSet
  * @see KoneSet
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneSetNode<out Element> {
     /**
      * Indicates if the node is detached from the structure it was a part of.
@@ -43,6 +45,7 @@ public interface KoneSetNode<out Element> {
  * @see KoneMutableNoddedSet
  * @see KoneSetNode
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneRemovableSetNode<out Element> : KoneSetNode<Element> {
     public fun remove()
 }
@@ -57,6 +60,7 @@ public interface KoneRemovableSetNode<out Element> : KoneSetNode<Element> {
  * @see KoneLinkedNoddedSet
  * @see KoneSetNode
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneLinkedSetNode<out Element> : KoneSetNode<Element> {
     /**
      * Returns node corresponding to the next place from this node's corresponding place.
@@ -107,6 +111,7 @@ public interface KoneLinkedSetNode<out Element> : KoneSetNode<Element> {
  * @see KoneMutableLinkedNoddedSet
  * @see KoneSetNode
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneRemovableLinkedSetNode<out Element> : KoneRemovableSetNode<Element>, KoneLinkedSetNode<Element> {
     override val nextNode: KoneRemovableLinkedSetNode<Element>?
     override val previousNode: KoneRemovableLinkedSetNode<Element>?

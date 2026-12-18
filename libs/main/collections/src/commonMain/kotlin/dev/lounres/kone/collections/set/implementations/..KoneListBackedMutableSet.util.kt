@@ -105,16 +105,16 @@ public fun <Element> KoneListBackedMutableReifiedSet(
 
 // TODO: Think about adding custom list producer argument to the serializers classes
 
-public open class KoneListBackedMutableSetSerializer<Element>(
-    final override val elementSerializer: KSerializer<Element>,
-    protected val elementEquality: Equality<Element>,
+private class KoneListBackedMutableSetSerializer<Element>(
+    override val elementSerializer: KSerializer<Element>,
+    private val elementEquality: Equality<Element>,
 ): KoneIterableSerializerTemplate<Element, KoneListBackedMutableSet<Element>>() {
-    final override val descriptor: SerialDescriptor =
+    override val descriptor: SerialDescriptor =
         KoneSetImplementationDescriptor(
             "KoneListBackedMutableSet",
             elementSerializer.descriptor,
         )
-    final override fun buildCollection(size: UInt, initializer: (UInt) -> Element): KoneListBackedMutableSet<Element> =
+    override fun buildCollection(size: UInt, initializer: (UInt) -> Element): KoneListBackedMutableSet<Element> =
         KoneListBackedMutableSet(
             elementEquality,
             KoneArrayFixedCapacityList<Element>(size)
@@ -137,17 +137,17 @@ public fun <Element> KoneListBackedMutableSet.Companion.serializer(
         elementEquality = elementEquality,
     )
 
-public open class KoneListBackedMutableReifiedSetSerializer<Element>(
-    final override val elementSerializer: KSerializer<Element>,
-    protected val elementReification: Reification<Element>,
-    protected val elementEquality: Equality<Element>,
+private class KoneListBackedMutableReifiedSetSerializer<Element>(
+    override val elementSerializer: KSerializer<Element>,
+    private val elementReification: Reification<Element>,
+    private val elementEquality: Equality<Element>,
 ): KoneIterableSerializerTemplate<Element, KoneListBackedMutableReifiedSet<Element>>() {
-    final override val descriptor: SerialDescriptor =
+    override val descriptor: SerialDescriptor =
         KoneSetImplementationDescriptor(
             "KoneListBackedMutableReifiedSet",
             elementSerializer.descriptor,
         )
-    final override fun buildCollection(size: UInt, initializer: (UInt) -> Element): KoneListBackedMutableReifiedSet<Element> =
+    override fun buildCollection(size: UInt, initializer: (UInt) -> Element): KoneListBackedMutableReifiedSet<Element> =
         KoneListBackedMutableReifiedSet(
             elementReification,
             elementEquality,

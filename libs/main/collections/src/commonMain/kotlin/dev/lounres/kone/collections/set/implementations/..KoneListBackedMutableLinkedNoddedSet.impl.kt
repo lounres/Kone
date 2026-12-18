@@ -11,7 +11,6 @@ import dev.lounres.kone.collections.iterator.next
 import dev.lounres.kone.collections.list.KoneMutableListNode
 import dev.lounres.kone.collections.list.KoneMutableNoddedList
 import dev.lounres.kone.collections.list.KoneMutableNoddedListIterator
-import dev.lounres.kone.collections.list.removeAllThat
 import dev.lounres.kone.collections.noCorrespondingSetNodeException
 import dev.lounres.kone.collections.noNextElementInIteratorException
 import dev.lounres.kone.collections.noPreviousElementInIteratorException
@@ -22,7 +21,6 @@ import dev.lounres.kone.relations.Equality
 import dev.lounres.kone.relations.Reification
 import dev.lounres.kone.relations.eq
 import dev.lounres.kone.relations.neq
-import dev.lounres.kone.repeat
 
 
 //@Serializable(with = KoneListBackedMutableSetWithContextSerializer::class)
@@ -93,6 +91,13 @@ public open class KoneListBackedMutableLinkedNoddedSet<Element> @PublishedApi in
     override val nodesView: KoneRemovableReifiedSet<KoneRemovableLinkedSetNode<Element>> = NodesView(backingList)
 
     // TODO: Override equals and `hashCode`
+    override fun equals(other: Any?): Boolean {
+        return super.equals(other)
+    }
+
+    override fun hashCode(): Int {
+        return super.hashCode()
+    }
 
     override fun toString(): String = buildString {
         append('[')

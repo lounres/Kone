@@ -5,21 +5,15 @@
 
 package dev.lounres.kone.collections.list.contexts
 
-import dev.lounres.kone.collections.list.KoneGrowableMutableList
-import dev.lounres.kone.collections.list.KoneGrowableMutableNoddedList
-import dev.lounres.kone.collections.list.KoneList
-import dev.lounres.kone.collections.list.KoneMutableList
-import dev.lounres.kone.collections.list.KoneMutableNoddedList
-import dev.lounres.kone.collections.list.KoneNoddedList
-import dev.lounres.kone.collections.list.KoneSettableList
-import dev.lounres.kone.collections.list.KoneSettableNoddedList
-import kotlinx.library.watchdog.IntentionallyInconsistentParameterOrder
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
+import dev.lounres.kone.collections.list.*
 
 
 /**
  * Represents a companion object (not in the Kotlin meaning but in common one) of [KoneList] inheritor type
  * that abstract API of this type of lists creation.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneListProducer {
     /**
      * Produces this type list of provided [number] size and initializes the elements with the provided [builder].
@@ -35,6 +29,7 @@ public interface KoneListProducer {
  * Represents a companion object (not in the Kotlin meaning but in common one) of [KoneSettableList] inheritor type
  * that abstract API of this type of lists creation.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneSettableListProducer : KoneListProducer {
     override fun <Element> produceBy(number: UInt, builder: (UInt) -> Element): KoneSettableList<Element>
 }
@@ -43,6 +38,7 @@ public interface KoneSettableListProducer : KoneListProducer {
  * Represents a companion object (not in the Kotlin meaning but in common one) of resizable [KoneMutableList] inheritor type
  * that abstract API of this type of lists creation.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneResizableMutableListProducer : KoneSettableListProducer {
     /**
      * Produces empty list.
@@ -55,6 +51,7 @@ public interface KoneResizableMutableListProducer : KoneSettableListProducer {
  * Represents a companion object (not in the Kotlin meaning but in common one) of growable [KoneMutableList] inheritor type
  * that abstract API of this type of lists creation.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneGrowableMutableListProducer : KoneSettableListProducer {
     /**
      * Produces empty list.
@@ -83,6 +80,7 @@ public interface KoneGrowableMutableListProducer : KoneSettableListProducer {
  * Represents a companion object (not in the Kotlin meaning but in common one) of fixed capacity [KoneMutableList] inheritor type
  * that abstract API of this type of lists creation.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneFixedCapacityMutableListProducer : KoneSettableListProducer {
     /**
      * Produces empty list of the fixed provided [capacity].
@@ -107,6 +105,7 @@ public interface KoneFixedCapacityMutableListProducer : KoneSettableListProducer
  * Represents a companion object (not in the Kotlin meaning but in common one) of [KoneNoddedList] inheritor type
  * that abstract API of this type of lists creation.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneNoddedListProducer : KoneListProducer {
     override fun <Element> produceBy(number: UInt, builder: (UInt) -> Element): KoneNoddedList<Element>
 }
@@ -115,6 +114,7 @@ public interface KoneNoddedListProducer : KoneListProducer {
  * Represents a companion object (not in the Kotlin meaning but in common one) of [KoneSettableNoddedList] inheritor type
  * that abstract API of this type of lists creation.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneSettableNoddedListProducer : KoneNoddedListProducer, KoneSettableListProducer {
     override fun <Element> produceBy(number: UInt, builder: (UInt) -> Element): KoneSettableNoddedList<Element>
 }
@@ -123,6 +123,7 @@ public interface KoneSettableNoddedListProducer : KoneNoddedListProducer, KoneSe
  * Represents a companion object (not in the Kotlin meaning but in common one) of resizable [KoneMutableNoddedList] inheritor type
  * that abstract API of this type of lists creation.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneResizableMutableNoddedListProducer : KoneSettableNoddedListProducer, KoneResizableMutableListProducer {
     override fun <Element> produce(): KoneMutableNoddedList<Element>
     override fun <Element> produceBy(number: UInt, builder: (UInt) -> Element): KoneMutableNoddedList<Element>
@@ -132,6 +133,7 @@ public interface KoneResizableMutableNoddedListProducer : KoneSettableNoddedList
  * Represents a companion object (not in the Kotlin meaning but in common one) of growable [KoneMutableNoddedList] inheritor type
  * that abstract API of this type of lists creation.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneGrowableMutableNoddedListProducer : KoneSettableListProducer, KoneGrowableMutableListProducer {
     override fun <Element> produce(): KoneGrowableMutableNoddedList<Element> = produce(0u)
     override fun <Element> produce(initialCapacity: UInt): KoneGrowableMutableNoddedList<Element>
@@ -143,6 +145,7 @@ public interface KoneGrowableMutableNoddedListProducer : KoneSettableListProduce
  * Represents a companion object (not in the Kotlin meaning but in common one) of fixed capacity [KoneMutableNoddedList] inheritor type
  * that abstract API of this type of lists creation.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneFixedCapacityMutableNoddedListProducer : KoneSettableListProducer, KoneFixedCapacityMutableListProducer {
     override fun <Element> produce(capacity: UInt): KoneMutableNoddedList<Element>
     override fun <Element> produceBy(number: UInt, builder: (UInt) -> Element): KoneMutableNoddedList<Element> = produceBy(number, number, builder)

@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.set
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.NoFollowingElementInIteratorException
 import dev.lounres.kone.collections.iterator.KoneIterator
 import dev.lounres.kone.collections.iterator.KoneRemovableIterator
@@ -27,6 +28,7 @@ public typealias KoneRemovableSetIterator<Element> = KoneRemovableIterator<Eleme
 /**
  * Represents iterator over [KoneNoddedSet].
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneNoddedSetIterator<out Element> : KoneSetIterator<Element> {
     /**
      * Returns a node corresponding to the next element
@@ -38,6 +40,7 @@ public interface KoneNoddedSetIterator<out Element> : KoneSetIterator<Element> {
 /**
  * Represents iterator over [KoneMutableNoddedSet].
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneRemovableNoddedSetIterator<out Element> : KoneNoddedSetIterator<Element>, KoneRemovableSetIterator<Element> {
     override fun getNextNode(): KoneRemovableSetNode<Element>
 }
@@ -57,6 +60,7 @@ public typealias KoneRemovableLinkedSetIterator<Element> = KoneReversibleRemovab
 /**
  * Represents iterator over [KoneLinkedNoddedSet].
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneLinkedNoddedSetIterator<out Element> : KoneLinkedSetIterator<Element>, KoneNoddedSetIterator<Element> {
     override fun getNextNode(): KoneLinkedSetNode<Element>
     /**
@@ -69,6 +73,7 @@ public interface KoneLinkedNoddedSetIterator<out Element> : KoneLinkedSetIterato
 /**
  * Represents iterator over [KoneMutableLinkedNoddedSet].
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneRemovableLinkedNoddedSetIterator<out Element> : KoneLinkedNoddedSetIterator<Element>, KoneRemovableLinkedSetIterator<Element>, KoneRemovableNoddedSetIterator<Element> {
     override fun getNextNode(): KoneRemovableLinkedSetNode<Element>
     override fun getPreviousNode(): KoneRemovableLinkedSetNode<Element>

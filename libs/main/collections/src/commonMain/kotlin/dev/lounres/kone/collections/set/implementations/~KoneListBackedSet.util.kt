@@ -18,16 +18,16 @@ import kotlinx.serialization.KSerializer
 import kotlinx.serialization.descriptors.SerialDescriptor
 
 
-public open class KoneListBackedSetSerializer<Element>(
-    final override val elementSerializer: KSerializer<Element>,
-    protected val elementEquality: Equality<Element>,
+private class KoneListBackedSetSerializer<Element>(
+    override val elementSerializer: KSerializer<Element>,
+    private val elementEquality: Equality<Element>,
 ): KoneIterableSerializerTemplate<Element, KoneListBackedSet<Element>>() {
-    final override val descriptor: SerialDescriptor =
+    override val descriptor: SerialDescriptor =
         KoneSetImplementationDescriptor(
             "KoneListBackedSet",
             elementSerializer.descriptor,
         )
-    final override fun buildCollection(size: UInt, initializer: (UInt) -> Element): KoneListBackedSet<Element> =
+    override fun buildCollection(size: UInt, initializer: (UInt) -> Element): KoneListBackedSet<Element> =
         KoneListBackedSet(
             elementEquality,
             KoneArrayFixedCapacityList<Element>(size)
@@ -49,17 +49,17 @@ public fun <Element> KoneListBackedSet.Companion.serializer(
         elementEquality = elementEquality,
     )
 
-public open class KoneListBackedReifiedSetSerializer<Element>(
-    final override val elementSerializer: KSerializer<Element>,
-    protected val elementReification: Reification<Element>,
-    protected val elementEquality: Equality<Element>,
+private class KoneListBackedReifiedSetSerializer<Element>(
+    override val elementSerializer: KSerializer<Element>,
+    private val elementReification: Reification<Element>,
+    private val elementEquality: Equality<Element>,
 ): KoneIterableSerializerTemplate<Element, KoneListBackedReifiedSet<Element>>() {
-    final override val descriptor: SerialDescriptor =
+    override val descriptor: SerialDescriptor =
         KoneSetImplementationDescriptor(
             "KoneListBackedReifiedSet",
             elementSerializer.descriptor,
         )
-    final override fun buildCollection(size: UInt, initializer: (UInt) -> Element): KoneListBackedReifiedSet<Element> =
+    override fun buildCollection(size: UInt, initializer: (UInt) -> Element): KoneListBackedReifiedSet<Element> =
         KoneListBackedReifiedSet(
             elementReification,
             elementEquality,

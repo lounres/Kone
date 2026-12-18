@@ -39,18 +39,18 @@ internal fun KoneSetDeclarationDescriptor(
 
 // region Default serializers for common interfaces
 
-public open class DefaultKoneSetSerializer<E>(
-    final override val elementSerializer: KSerializer<E>,
+private class DefaultKoneSetSerializer<E>(
+    override val elementSerializer: KSerializer<E>,
     elementEquality: Equality<E>,
     elementHashing: Hashing<E>? = null,
     elementOrder: Order<E>? = null,
 ) : KoneIterableSerializationStrategyTemplate<E, KoneSet<E>>(), KSerializer<KoneSet<E>> {
     private val actualDeserializationStrategy: DeserializationStrategy<KoneSet<E>> =
-        if (elementHashing != null) KoneHashResizableSetSerializer(elementSerializer, elementEquality, elementHashing)
-        else KoneListBackedSetSerializer(elementSerializer, elementEquality)
+        if (elementHashing != null) KoneHashResizableSet.serializer(elementSerializer, elementEquality, elementHashing)
+        else KoneListBackedSet.serializer(elementSerializer, elementEquality)
     
-    final override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneSet", elementSerializer.descriptor)
-    final override fun deserialize(decoder: Decoder): KoneSet<E> = actualDeserializationStrategy.deserialize(decoder)
+    override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneSet", elementSerializer.descriptor)
+    override fun deserialize(decoder: Decoder): KoneSet<E> = actualDeserializationStrategy.deserialize(decoder)
 }
 
 public fun <E> KoneSet.Companion.serializer(
@@ -65,18 +65,18 @@ public fun <E> KoneSet.Companion.serializer(
     elementOrder = elementOrder,
 )
 
-public open class DefaultKoneMutableSetSerializer<E>(
-    final override val elementSerializer: KSerializer<E>,
+private class DefaultKoneMutableSetSerializer<E>(
+    override val elementSerializer: KSerializer<E>,
     elementEquality: Equality<E>,
     elementHashing: Hashing<E>? = null,
     elementOrder: Order<E>? = null,
 ) : KoneIterableSerializationStrategyTemplate<E, KoneMutableSet<E>>(), KSerializer<KoneMutableSet<E>> {
     private val actualDeserializationStrategy: DeserializationStrategy<KoneMutableSet<E>> =
-        if (elementHashing != null) KoneHashResizableSetSerializer(elementSerializer, elementEquality, elementHashing)
-        else KoneListBackedMutableSetSerializer(elementSerializer, elementEquality)
+        if (elementHashing != null) KoneHashResizableSet.serializer(elementSerializer, elementEquality, elementHashing)
+        else KoneListBackedMutableSet.serializer(elementSerializer, elementEquality)
     
-    final override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneMutableSet", elementSerializer.descriptor)
-    final override fun deserialize(decoder: Decoder): KoneMutableSet<E> = actualDeserializationStrategy.deserialize(decoder)
+    override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneMutableSet", elementSerializer.descriptor)
+    override fun deserialize(decoder: Decoder): KoneMutableSet<E> = actualDeserializationStrategy.deserialize(decoder)
 }
 
 public fun <E> KoneMutableSet.Companion.serializer(
@@ -91,17 +91,17 @@ public fun <E> KoneMutableSet.Companion.serializer(
     elementOrder = elementOrder,
 )
 
-public open class DefaultKoneNoddedSetSerializer<E>(
-    final override val elementSerializer: KSerializer<E>,
+private class DefaultKoneNoddedSetSerializer<E>(
+    override val elementSerializer: KSerializer<E>,
     elementEquality: Equality<E>,
     elementHashing: Hashing<E>? = null,
     elementOrder: Order<E>? = null,
 ) : KoneIterableSerializationStrategyTemplate<E, KoneNoddedSet<E>>(), KSerializer<KoneNoddedSet<E>> {
     private val actualDeserializationStrategy: DeserializationStrategy<KoneNoddedSet<E>> =
-        KoneListBackedMutableLinkedNoddedSetSerializer(elementSerializer, elementEquality)
+        KoneListBackedMutableLinkedNoddedSet.serializer(elementSerializer, elementEquality)
     
-    final override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneNoddedSet", elementSerializer.descriptor)
-    final override fun deserialize(decoder: Decoder): KoneNoddedSet<E> = actualDeserializationStrategy.deserialize(decoder)
+    override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneNoddedSet", elementSerializer.descriptor)
+    override fun deserialize(decoder: Decoder): KoneNoddedSet<E> = actualDeserializationStrategy.deserialize(decoder)
 }
 
 public fun <E> KoneNoddedSet.Companion.serializer(
@@ -116,17 +116,17 @@ public fun <E> KoneNoddedSet.Companion.serializer(
     elementOrder = elementOrder,
 )
 
-public open class DefaultKoneMutableNoddedSetSerializer<E>(
-    final override val elementSerializer: KSerializer<E>,
+private class DefaultKoneMutableNoddedSetSerializer<E>(
+    override val elementSerializer: KSerializer<E>,
     elementEquality: Equality<E>,
     elementHashing: Hashing<E>? = null,
     elementOrder: Order<E>? = null,
 ) : KoneIterableSerializationStrategyTemplate<E, KoneMutableNoddedSet<E>>(), KSerializer<KoneMutableNoddedSet<E>> {
     private val actualDeserializationStrategy: DeserializationStrategy<KoneMutableNoddedSet<E>> =
-        KoneListBackedMutableLinkedNoddedSetSerializer(elementSerializer, elementEquality)
+        KoneListBackedMutableLinkedNoddedSet.serializer(elementSerializer, elementEquality)
     
-    final override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneMutableNoddedSet", elementSerializer.descriptor)
-    final override fun deserialize(decoder: Decoder): KoneMutableNoddedSet<E> = actualDeserializationStrategy.deserialize(decoder)
+    override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneMutableNoddedSet", elementSerializer.descriptor)
+    override fun deserialize(decoder: Decoder): KoneMutableNoddedSet<E> = actualDeserializationStrategy.deserialize(decoder)
 }
 
 public fun <E> KoneMutableNoddedSet.Companion.serializer(
@@ -141,17 +141,17 @@ public fun <E> KoneMutableNoddedSet.Companion.serializer(
     elementOrder = elementOrder,
 )
 
-public open class DefaultKoneLinkedSetSerializer<E>(
-    final override val elementSerializer: KSerializer<E>,
+private class DefaultKoneLinkedSetSerializer<E>(
+    override val elementSerializer: KSerializer<E>,
     elementEquality: Equality<E>,
     elementHashing: Hashing<E>? = null,
     elementOrder: Order<E>? = null,
 ) : KoneIterableSerializationStrategyTemplate<E, KoneLinkedSet<E>>(), KSerializer<KoneLinkedSet<E>> {
     private val actualDeserializationStrategy: DeserializationStrategy<KoneLinkedSet<E>> =
-        KoneListBackedMutableLinkedNoddedSetSerializer(elementSerializer, elementEquality)
+        KoneListBackedMutableLinkedNoddedSet.serializer(elementSerializer, elementEquality)
     
-    final override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneLinkedSet", elementSerializer.descriptor)
-    final override fun deserialize(decoder: Decoder): KoneLinkedSet<E> = actualDeserializationStrategy.deserialize(decoder)
+    override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneLinkedSet", elementSerializer.descriptor)
+    override fun deserialize(decoder: Decoder): KoneLinkedSet<E> = actualDeserializationStrategy.deserialize(decoder)
 }
 
 public fun <E> KoneLinkedSet.Companion.serializer(
@@ -166,17 +166,17 @@ public fun <E> KoneLinkedSet.Companion.serializer(
     elementOrder = elementOrder,
 )
 
-public open class DefaultKoneMutableLinkedSetSerializer<E>(
-    final override val elementSerializer: KSerializer<E>,
+private class DefaultKoneMutableLinkedSetSerializer<E>(
+    override val elementSerializer: KSerializer<E>,
     elementEquality: Equality<E>,
     elementHashing: Hashing<E>? = null,
     elementOrder: Order<E>? = null,
 ) : KoneIterableSerializationStrategyTemplate<E, KoneMutableLinkedSet<E>>(), KSerializer<KoneMutableLinkedSet<E>> {
     private val actualDeserializationStrategy: DeserializationStrategy<KoneMutableLinkedSet<E>> =
-        KoneListBackedMutableLinkedNoddedSetSerializer(elementSerializer, elementEquality)
+        KoneListBackedMutableLinkedNoddedSet.serializer(elementSerializer, elementEquality)
     
-    final override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneMutableLinkedSet", elementSerializer.descriptor)
-    final override fun deserialize(decoder: Decoder): KoneMutableLinkedSet<E> = actualDeserializationStrategy.deserialize(decoder)
+    override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneMutableLinkedSet", elementSerializer.descriptor)
+    override fun deserialize(decoder: Decoder): KoneMutableLinkedSet<E> = actualDeserializationStrategy.deserialize(decoder)
 }
 
 public fun <E> KoneMutableLinkedSet.Companion.serializer(
@@ -191,17 +191,17 @@ public fun <E> KoneMutableLinkedSet.Companion.serializer(
     elementOrder = elementOrder,
 )
 
-public open class DefaultKoneLinkedNoddedSetSerializer<E>(
-    final override val elementSerializer: KSerializer<E>,
+private class DefaultKoneLinkedNoddedSetSerializer<E>(
+    override val elementSerializer: KSerializer<E>,
     elementEquality: Equality<E>,
     elementHashing: Hashing<E>? = null,
     elementOrder: Order<E>? = null,
 ) : KoneIterableSerializationStrategyTemplate<E, KoneLinkedNoddedSet<E>>(), KSerializer<KoneLinkedNoddedSet<E>> {
     private val actualDeserializationStrategy: DeserializationStrategy<KoneLinkedNoddedSet<E>> =
-        KoneListBackedMutableLinkedNoddedSetSerializer(elementSerializer, elementEquality)
+        KoneListBackedMutableLinkedNoddedSet.serializer(elementSerializer, elementEquality)
     
-    final override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneLinkedNoddedSet", elementSerializer.descriptor)
-    final override fun deserialize(decoder: Decoder): KoneLinkedNoddedSet<E> = actualDeserializationStrategy.deserialize(decoder)
+    override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneLinkedNoddedSet", elementSerializer.descriptor)
+    override fun deserialize(decoder: Decoder): KoneLinkedNoddedSet<E> = actualDeserializationStrategy.deserialize(decoder)
 }
 
 public fun <E> KoneLinkedNoddedSet.Companion.serializer(
@@ -216,17 +216,17 @@ public fun <E> KoneLinkedNoddedSet.Companion.serializer(
     elementOrder = elementOrder,
 )
 
-public open class DefaultKoneMutableLinkedNoddedSetSerializer<E>(
-    final override val elementSerializer: KSerializer<E>,
+private class DefaultKoneMutableLinkedNoddedSetSerializer<E>(
+    override val elementSerializer: KSerializer<E>,
     elementEquality: Equality<E>,
     elementHashing: Hashing<E>? = null,
     elementOrder: Order<E>? = null,
 ) : KoneIterableSerializationStrategyTemplate<E, KoneMutableLinkedNoddedSet<E>>(), KSerializer<KoneMutableLinkedNoddedSet<E>> {
     private val actualDeserializationStrategy: DeserializationStrategy<KoneMutableLinkedNoddedSet<E>> =
-        KoneListBackedMutableLinkedNoddedSetSerializer(elementSerializer, elementEquality)
+        KoneListBackedMutableLinkedNoddedSet.serializer(elementSerializer, elementEquality)
     
-    final override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneMutableLinkedNoddedSet", elementSerializer.descriptor)
-    final override fun deserialize(decoder: Decoder): KoneMutableLinkedNoddedSet<E> = actualDeserializationStrategy.deserialize(decoder)
+    override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneMutableLinkedNoddedSet", elementSerializer.descriptor)
+    override fun deserialize(decoder: Decoder): KoneMutableLinkedNoddedSet<E> = actualDeserializationStrategy.deserialize(decoder)
 }
 
 public fun <E> KoneMutableLinkedNoddedSet.Companion.serializer(
@@ -241,19 +241,19 @@ public fun <E> KoneMutableLinkedNoddedSet.Companion.serializer(
     elementOrder = elementOrder,
 )
 
-public open class DefaultKoneReifiedSetSerializer<E>(
-    final override val elementSerializer: KSerializer<E>,
+private class DefaultKoneReifiedSetSerializer<E>(
+    override val elementSerializer: KSerializer<E>,
     elementReification: Reification<E>,
     elementEquality: Equality<E>,
     elementHashing: Hashing<E>? = null,
     elementOrder: Order<E>? = null,
 ) : KoneIterableSerializationStrategyTemplate<E, KoneReifiedSet<E>>(), KSerializer<KoneReifiedSet<E>> {
     private val actualDeserializationStrategy: DeserializationStrategy<KoneReifiedSet<E>> =
-        if (elementHashing != null) KoneHashResizableReifiedSetSerializer(elementSerializer, elementReification, elementEquality, elementHashing)
-        else KoneListBackedReifiedSetSerializer(elementSerializer, elementReification, elementEquality)
+        if (elementHashing != null) KoneHashResizableReifiedSet.serializer(elementSerializer, elementReification, elementEquality, elementHashing)
+        else KoneListBackedReifiedSet.serializer(elementSerializer, elementReification, elementEquality)
     
-    final override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneReifiedSet", elementSerializer.descriptor)
-    final override fun deserialize(decoder: Decoder): KoneReifiedSet<E> = actualDeserializationStrategy.deserialize(decoder)
+    override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneReifiedSet", elementSerializer.descriptor)
+    override fun deserialize(decoder: Decoder): KoneReifiedSet<E> = actualDeserializationStrategy.deserialize(decoder)
 }
 
 public fun <E> KoneReifiedSet.Companion.serializer(
@@ -270,19 +270,19 @@ public fun <E> KoneReifiedSet.Companion.serializer(
     elementOrder = elementOrder,
 )
 
-public open class DefaultKoneMutableReifiedSetSerializer<E>(
-    final override val elementSerializer: KSerializer<E>,
+private class DefaultKoneMutableReifiedSetSerializer<E>(
+    override val elementSerializer: KSerializer<E>,
     elementReification: Reification<E>,
     elementEquality: Equality<E>,
     elementHashing: Hashing<E>? = null,
     elementOrder: Order<E>? = null,
 ) : KoneIterableSerializationStrategyTemplate<E, KoneMutableReifiedSet<E>>(), KSerializer<KoneMutableReifiedSet<E>> {
     private val actualDeserializationStrategy: DeserializationStrategy<KoneMutableReifiedSet<E>> =
-        if (elementHashing != null) KoneHashResizableReifiedSetSerializer(elementSerializer, elementReification, elementEquality, elementHashing)
-        else KoneListBackedMutableReifiedSetSerializer(elementSerializer, elementReification, elementEquality)
+        if (elementHashing != null) KoneHashResizableReifiedSet.serializer(elementSerializer, elementReification, elementEquality, elementHashing)
+        else KoneListBackedMutableReifiedSet.serializer(elementSerializer, elementReification, elementEquality)
     
-    final override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneMutableReifiedSet", elementSerializer.descriptor)
-    final override fun deserialize(decoder: Decoder): KoneMutableReifiedSet<E> = actualDeserializationStrategy.deserialize(decoder)
+    override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneMutableReifiedSet", elementSerializer.descriptor)
+    override fun deserialize(decoder: Decoder): KoneMutableReifiedSet<E> = actualDeserializationStrategy.deserialize(decoder)
 }
 
 public fun <E> KoneMutableReifiedSet.Companion.serializer(
@@ -299,18 +299,18 @@ public fun <E> KoneMutableReifiedSet.Companion.serializer(
     elementOrder = elementOrder,
 )
 
-public open class DefaultKoneNoddedReifiedSetSerializer<E>(
-    final override val elementSerializer: KSerializer<E>,
+private class DefaultKoneNoddedReifiedSetSerializer<E>(
+    override val elementSerializer: KSerializer<E>,
     elementReification: Reification<E>,
     elementEquality: Equality<E>,
     elementHashing: Hashing<E>? = null,
     elementOrder: Order<E>? = null,
 ) : KoneIterableSerializationStrategyTemplate<E, KoneNoddedReifiedSet<E>>(), KSerializer<KoneNoddedReifiedSet<E>> {
     private val actualDeserializationStrategy: DeserializationStrategy<KoneNoddedReifiedSet<E>> =
-        KoneListBackedMutableLinkedNoddedReifiedSetSerializer(elementSerializer, elementReification, elementEquality)
+        KoneListBackedMutableLinkedNoddedReifiedSet.serializer(elementSerializer, elementReification, elementEquality)
     
-    final override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneNoddedReifiedSet", elementSerializer.descriptor)
-    final override fun deserialize(decoder: Decoder): KoneNoddedReifiedSet<E> = actualDeserializationStrategy.deserialize(decoder)
+    override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneNoddedReifiedSet", elementSerializer.descriptor)
+    override fun deserialize(decoder: Decoder): KoneNoddedReifiedSet<E> = actualDeserializationStrategy.deserialize(decoder)
 }
 
 public fun <E> KoneNoddedReifiedSet.Companion.serializer(
@@ -327,18 +327,18 @@ public fun <E> KoneNoddedReifiedSet.Companion.serializer(
     elementOrder = elementOrder,
 )
 
-public open class DefaultKoneMutableNoddedReifiedSetSerializer<E>(
-    final override val elementSerializer: KSerializer<E>,
+private class DefaultKoneMutableNoddedReifiedSetSerializer<E>(
+    override val elementSerializer: KSerializer<E>,
     elementReification: Reification<E>,
     elementEquality: Equality<E>,
     elementHashing: Hashing<E>? = null,
     elementOrder: Order<E>? = null,
 ) : KoneIterableSerializationStrategyTemplate<E, KoneMutableNoddedReifiedSet<E>>(), KSerializer<KoneMutableNoddedReifiedSet<E>> {
     private val actualDeserializationStrategy: DeserializationStrategy<KoneMutableNoddedReifiedSet<E>> =
-        KoneListBackedMutableLinkedNoddedReifiedSetSerializer(elementSerializer, elementReification, elementEquality)
+        KoneListBackedMutableLinkedNoddedReifiedSet.serializer(elementSerializer, elementReification, elementEquality)
     
-    final override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneMutableNoddedReifiedSet", elementSerializer.descriptor)
-    final override fun deserialize(decoder: Decoder): KoneMutableNoddedReifiedSet<E> = actualDeserializationStrategy.deserialize(decoder)
+    override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneMutableNoddedReifiedSet", elementSerializer.descriptor)
+    override fun deserialize(decoder: Decoder): KoneMutableNoddedReifiedSet<E> = actualDeserializationStrategy.deserialize(decoder)
 }
 
 public fun <E> KoneMutableNoddedReifiedSet.Companion.serializer(
@@ -355,18 +355,18 @@ public fun <E> KoneMutableNoddedReifiedSet.Companion.serializer(
     elementOrder = elementOrder,
 )
 
-public open class DefaultKoneLinkedReifiedSetSerializer<E>(
-    final override val elementSerializer: KSerializer<E>,
+private class DefaultKoneLinkedReifiedSetSerializer<E>(
+    override val elementSerializer: KSerializer<E>,
     elementReification: Reification<E>,
     elementEquality: Equality<E>,
     elementHashing: Hashing<E>? = null,
     elementOrder: Order<E>? = null,
 ) : KoneIterableSerializationStrategyTemplate<E, KoneLinkedReifiedSet<E>>(), KSerializer<KoneLinkedReifiedSet<E>> {
     private val actualDeserializationStrategy: DeserializationStrategy<KoneLinkedReifiedSet<E>> =
-        KoneListBackedMutableLinkedNoddedReifiedSetSerializer(elementSerializer, elementReification, elementEquality)
+        KoneListBackedMutableLinkedNoddedReifiedSet.serializer(elementSerializer, elementReification, elementEquality)
     
-    final override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneLinkedReifiedSet", elementSerializer.descriptor)
-    final override fun deserialize(decoder: Decoder): KoneLinkedReifiedSet<E> = actualDeserializationStrategy.deserialize(decoder)
+    override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneLinkedReifiedSet", elementSerializer.descriptor)
+    override fun deserialize(decoder: Decoder): KoneLinkedReifiedSet<E> = actualDeserializationStrategy.deserialize(decoder)
 }
 
 public fun <E> KoneLinkedReifiedSet.Companion.serializer(
@@ -383,18 +383,18 @@ public fun <E> KoneLinkedReifiedSet.Companion.serializer(
     elementOrder = elementOrder,
 )
 
-public open class DefaultKoneMutableLinkedReifiedSetSerializer<E>(
-    final override val elementSerializer: KSerializer<E>,
+private class DefaultKoneMutableLinkedReifiedSetSerializer<E>(
+    override val elementSerializer: KSerializer<E>,
     elementReification: Reification<E>,
     elementEquality: Equality<E>,
     elementHashing: Hashing<E>? = null,
     elementOrder: Order<E>? = null,
 ) : KoneIterableSerializationStrategyTemplate<E, KoneMutableLinkedReifiedSet<E>>(), KSerializer<KoneMutableLinkedReifiedSet<E>> {
     private val actualDeserializationStrategy: DeserializationStrategy<KoneMutableLinkedReifiedSet<E>> =
-        KoneListBackedMutableLinkedNoddedReifiedSetSerializer(elementSerializer, elementReification, elementEquality)
+        KoneListBackedMutableLinkedNoddedReifiedSet.serializer(elementSerializer, elementReification, elementEquality)
     
-    final override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneMutableLinkedReifiedSet", elementSerializer.descriptor)
-    final override fun deserialize(decoder: Decoder): KoneMutableLinkedReifiedSet<E> = actualDeserializationStrategy.deserialize(decoder)
+    override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneMutableLinkedReifiedSet", elementSerializer.descriptor)
+    override fun deserialize(decoder: Decoder): KoneMutableLinkedReifiedSet<E> = actualDeserializationStrategy.deserialize(decoder)
 }
 
 public fun <E> KoneMutableLinkedReifiedSet.Companion.serializer(
@@ -411,18 +411,18 @@ public fun <E> KoneMutableLinkedReifiedSet.Companion.serializer(
     elementOrder = elementOrder,
 )
 
-public open class DefaultKoneLinkedNoddedReifiedSetSerializer<E>(
-    final override val elementSerializer: KSerializer<E>,
+private class DefaultKoneLinkedNoddedReifiedSetSerializer<E>(
+    override val elementSerializer: KSerializer<E>,
     elementReification: Reification<E>,
     elementEquality: Equality<E>,
     elementHashing: Hashing<E>? = null,
     elementOrder: Order<E>? = null,
 ) : KoneIterableSerializationStrategyTemplate<E, KoneLinkedNoddedReifiedSet<E>>(), KSerializer<KoneLinkedNoddedReifiedSet<E>> {
     private val actualDeserializationStrategy: DeserializationStrategy<KoneLinkedNoddedReifiedSet<E>> =
-        KoneListBackedMutableLinkedNoddedReifiedSetSerializer(elementSerializer, elementReification, elementEquality)
+        KoneListBackedMutableLinkedNoddedReifiedSet.serializer(elementSerializer, elementReification, elementEquality)
     
-    final override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneLinkedNoddedReifiedSet", elementSerializer.descriptor)
-    final override fun deserialize(decoder: Decoder): KoneLinkedNoddedReifiedSet<E> = actualDeserializationStrategy.deserialize(decoder)
+    override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneLinkedNoddedReifiedSet", elementSerializer.descriptor)
+    override fun deserialize(decoder: Decoder): KoneLinkedNoddedReifiedSet<E> = actualDeserializationStrategy.deserialize(decoder)
 }
 
 public fun <E> KoneLinkedNoddedReifiedSet.Companion.serializer(
@@ -439,18 +439,18 @@ public fun <E> KoneLinkedNoddedReifiedSet.Companion.serializer(
     elementOrder = elementOrder,
 )
 
-public open class DefaultKoneMutableLinkedNoddedReifiedSetSerializer<E>(
-    final override val elementSerializer: KSerializer<E>,
+private class DefaultKoneMutableLinkedNoddedReifiedSetSerializer<E>(
+    override val elementSerializer: KSerializer<E>,
     elementReification: Reification<E>,
     elementEquality: Equality<E>,
     elementHashing: Hashing<E>? = null,
     elementOrder: Order<E>? = null,
 ) : KoneIterableSerializationStrategyTemplate<E, KoneMutableLinkedNoddedReifiedSet<E>>(), KSerializer<KoneMutableLinkedNoddedReifiedSet<E>> {
     private val actualDeserializationStrategy: DeserializationStrategy<KoneMutableLinkedNoddedReifiedSet<E>> =
-        KoneListBackedMutableLinkedNoddedReifiedSetSerializer(elementSerializer, elementReification, elementEquality)
+        KoneListBackedMutableLinkedNoddedReifiedSet.serializer(elementSerializer, elementReification, elementEquality)
     
-    final override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneMutableLinkedNoddedReifiedSet", elementSerializer.descriptor)
-    final override fun deserialize(decoder: Decoder): KoneMutableLinkedNoddedReifiedSet<E> = actualDeserializationStrategy.deserialize(decoder)
+    override val descriptor: SerialDescriptor = KoneSetDeclarationDescriptor("KoneMutableLinkedNoddedReifiedSet", elementSerializer.descriptor)
+    override fun deserialize(decoder: Decoder): KoneMutableLinkedNoddedReifiedSet<E> = actualDeserializationStrategy.deserialize(decoder)
 }
 
 public fun <E> KoneMutableLinkedNoddedReifiedSet.Companion.serializer(

@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.map
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.DetachedNodeException
 
 
@@ -14,6 +15,7 @@ import dev.lounres.kone.collections.DetachedNodeException
  *
  * This interface is used to represent entries for a map when the map is being constructed.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneMapEntry<out Key, out Value> {
     /**
      * Returns the corresponding key of the entry.
@@ -30,6 +32,7 @@ public interface KoneMapEntry<out Key, out Value> {
     public companion object
 }
 
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 internal data class KoneMapEntryImpl<out Key, out Value>(
     override val key: Key,
     override val value: Value
@@ -55,6 +58,7 @@ public infix fun <Key, Value> Key.mapsTo(value: Value): KoneMapEntry<Key, Value>
  *
  * @see KoneMap
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneMapNode<out Key, out Value> : KoneMapEntry<Key, Value> {
     /**
      * Indicates if the node is detached from the structure it was a part of.
@@ -85,6 +89,7 @@ public interface KoneMapNode<out Key, out Value> : KoneMapEntry<Key, Value> {
  * @see KoneMapNode
  * @see KoneMutableMap
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneMutableMapNode<out Key, Value> : KoneMapNode<Key, Value> {
     /**
      * Returns value corresponding to that node.

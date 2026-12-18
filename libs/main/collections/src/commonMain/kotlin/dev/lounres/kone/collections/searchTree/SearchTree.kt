@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.searchTree
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.DetachedNodeException
 import dev.lounres.kone.collections.iterable.KoneIterable
 import dev.lounres.kone.collections.iterable.KoneReversibleIterable
@@ -24,6 +25,7 @@ import kotlinx.library.watchdog.IntentionallyExhaustive
  *
  * @see SearchTree
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface SearchTreeNode<Element, out Priority> {
     /**
      * Indicates if the node is detached from the structure it was a part of.
@@ -67,6 +69,7 @@ public interface SearchTreeNode<Element, out Priority> {
  * @see SearchTreeNode
  * @see LinkedSearchTree
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface LinkedSearchTreeNode<Element, out Priority> : SearchTreeNode<Element, Priority> {
     /**
      * Returns node corresponding to the next place from this node's corresponding place.
@@ -172,6 +175,7 @@ public sealed interface SearchSegmentResult<out SearchTreeNode> {
  *
  * @usesMathJax
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface SearchTree<Element, Priority> {
     /**
      * Number of elements in the collection.
@@ -223,6 +227,7 @@ public interface SearchTree<Element, Priority> {
  * (i.e. the first element is the node with minimal priority, then the node with next minimal priority, and so on).
  * See implementations' documentations to get the behaviour you need.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface LinkedSearchTree<Element, Priority> : SearchTree<Element, Priority> {
     /**
      * Linked reified set that is a view on nodes of that search tree.

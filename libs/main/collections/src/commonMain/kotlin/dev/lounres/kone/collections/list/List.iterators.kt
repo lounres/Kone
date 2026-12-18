@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.list
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.NoFollowingElementInIteratorException
 import dev.lounres.kone.collections.iterator.KoneLinearIterator
 import dev.lounres.kone.collections.iterator.KoneMutableLinearIterator
@@ -32,6 +33,7 @@ public typealias KoneMutableListIterator<Element> = KoneMutableLinearIterator<El
 /**
  * Represents iterator over [KoneNoddedList].
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneNoddedListIterator<out Element> : KoneListIterator<Element> {
     /**
      * Returns a node corresponding to the next element
@@ -48,6 +50,7 @@ public interface KoneNoddedListIterator<out Element> : KoneListIterator<Element>
 /**
  * Represents iterator over [KoneSettableNoddedList].
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneSettableNoddedListIterator<Element> : KoneNoddedListIterator<Element>, KoneSettableListIterator<Element> {
     override fun getNextNode(): KoneSettableListNode<Element>
     override fun getPreviousNode(): KoneSettableListNode<Element>
@@ -56,6 +59,7 @@ public interface KoneSettableNoddedListIterator<Element> : KoneNoddedListIterato
 /**
  * Represents iterator over [KoneMutableNoddedList].
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneMutableNoddedListIterator<Element> : KoneSettableNoddedListIterator<Element>, KoneMutableListIterator<Element> {
     override fun getNextNode(): KoneMutableListNode<Element>
     override fun getPreviousNode(): KoneMutableListNode<Element>
