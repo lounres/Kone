@@ -24,6 +24,7 @@ import dev.lounres.kone.collections.set.KoneRemovableReifiedSet
 import dev.lounres.kone.collections.set.KoneRemovableSet
 import dev.lounres.kone.collections.set.KoneSet
 import dev.lounres.kone.relations.*
+import kotlinx.library.watchdog.IntentionallyRequiredParameterAfterOptional
 import kotlin.contracts.InvocationKind
 
 
@@ -174,6 +175,7 @@ public inline fun <reified Key, Value> KoneReifiedMap.Companion.of(
         keyOrder = keyOrder,
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public fun <Key, Value> KoneReifiedMap.Companion.of(
     vararg entries: KoneMapEntry<Key, Value>,
     keyReification: Reification<Key>,
@@ -267,6 +269,7 @@ public inline fun <reified Key, Value> KoneMutableReifiedMap.Companion.of(
         keyOrder = keyOrder,
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public fun <Key, Value> KoneMutableReifiedMap.Companion.of(
     vararg entries: KoneMapEntry<Key, Value>,
     keyReification: Reification<Key>,

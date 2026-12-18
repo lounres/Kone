@@ -12,6 +12,7 @@ import dev.lounres.kone.maybe.Maybe
 import dev.lounres.kone.maybe.None
 import dev.lounres.kone.maybe.Some
 import dev.lounres.kone.relations.*
+import kotlinx.library.watchdog.IntentionallyRequiredParameterAfterOptional
 import kotlin.contracts.InvocationKind.AT_MOST_ONCE
 import kotlin.contracts.InvocationKind.EXACTLY_ONCE
 
@@ -106,6 +107,7 @@ public inline fun <reified K, V> KoneMap<K, V>.withChangedReified(
 //        change(key, transform)
 //    }
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <K, V> KoneMap<out K, V>.withSetOrChanged(
     key: K,
     keyEquality: Equality<K> = Equality.defaultFor(),
@@ -119,6 +121,7 @@ public inline fun <K, V> KoneMap<out K, V>.withSetOrChanged(
         setOrChange(key, valueOnSet, transformOnChange)
     }
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <K, V> KoneMap<out K, V>.withSetOrChangedReified(
     key: K,
     keyReification: Reification<K>,
@@ -133,6 +136,7 @@ public inline fun <K, V> KoneMap<out K, V>.withSetOrChangedReified(
         setOrChange(key, valueOnSet, transformOnChange)
     }
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <reified K, V> KoneMap<out K, V>.withSetOrChangedReified(
     key: K,
     keyEquality: Equality<K> = Equality.defaultFor(),
@@ -326,6 +330,7 @@ public inline fun <T, K, D : KoneMutableMap<K, T>> KoneIterable<T>.associateByTo
     return destination
 }
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <T, K, V> KoneIterable<T>.associate(
     keyEquality: Equality<K> = Equality.defaultFor(),
     keyHashing: Hashing<K>? = null,
@@ -335,6 +340,7 @@ public inline fun <T, K, V> KoneIterable<T>.associate(
 ): KoneMap<K, V> =
     associateTo(KoneMutableMap.of(keyEquality = keyEquality, keyHashing = keyHashing, keyOrder = keyOrder), transform, resolve)
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <T, K, V> KoneIterable<T>.associateReified(
     keyReification: Reification<K>,
     keyEquality: Equality<K> = Equality.defaultFor(),
@@ -345,6 +351,7 @@ public inline fun <T, K, V> KoneIterable<T>.associateReified(
 ): KoneReifiedMap<K, V> =
     associateTo(KoneMutableReifiedMap.of(keyReification = keyReification, keyEquality = keyEquality, keyHashing = keyHashing, keyOrder = keyOrder), transform, resolve)
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <T, reified K, V> KoneIterable<T>.associateReified(
     keyEquality: Equality<K> = Equality.defaultFor(),
     keyHashing: Hashing<K>? = null,
@@ -361,6 +368,7 @@ public inline fun <T, reified K, V> KoneIterable<T>.associateReified(
         resolve = resolve,
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <T, K, V> KoneIterable<T>.associateBy(
     keyEquality: Equality<K> = Equality.defaultFor(),
     keyHashing: Hashing<K>? = null,
@@ -380,6 +388,7 @@ public inline fun <T, K, V> KoneIterable<T>.associateBy(
         resolve
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <T, K, V> KoneIterable<T>.associateByReified(
     keyReification: Reification<K>,
     keyEquality: Equality<K> = Equality.defaultFor(),
@@ -401,6 +410,7 @@ public inline fun <T, K, V> KoneIterable<T>.associateByReified(
         resolve,
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <T, reified K, V> KoneIterable<T>.associateByReified(
     keyEquality: Equality<K> = Equality.defaultFor(),
     keyHashing: Hashing<K>? = null,
@@ -419,6 +429,7 @@ public inline fun <T, reified K, V> KoneIterable<T>.associateByReified(
         resolve,
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <T, K> KoneIterable<T>.associateBy(
     keyEquality: Equality<K> = Equality.defaultFor(),
     keyHashing: Hashing<K>? = null,
@@ -436,6 +447,7 @@ public inline fun <T, K> KoneIterable<T>.associateBy(
         resolve
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <T, K> KoneIterable<T>.associateByReified(
     keyReification: Reification<K>,
     keyEquality: Equality<K> = Equality.defaultFor(),
@@ -455,6 +467,7 @@ public inline fun <T, K> KoneIterable<T>.associateByReified(
         resolve
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <T, reified K> KoneIterable<T>.associateByReified(
     keyEquality: Equality<K> = Equality.defaultFor(),
     keyHashing: Hashing<K>? = null,
@@ -479,6 +492,7 @@ public inline fun <K, V, W, D : KoneMutableMap<in K, W>> KoneMap<out K, V>.mapVa
 public inline fun <K, V, L, D : KoneMutableMap<in L, V>> KoneMap<out K, V>.mapKeysTo(destination: D, transform: (KoneMapEntry<K, V>) -> L, resolve: (key: L, currentValue: V, newValue: V) -> V): D =
     nodesView.associateByTo(destination, transform, { it.value }, resolve)
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <K, V, L> KoneMap<out K, V>.mapKeys(
     keyEquality: Equality<L> = Equality.defaultFor(),
     keyHashing: Hashing<L>? = null,
@@ -488,6 +502,7 @@ public inline fun <K, V, L> KoneMap<out K, V>.mapKeys(
 ): KoneMap<L, V> =
     mapKeysTo(KoneMutableMap.of(keyEquality = keyEquality, keyHashing = keyHashing, keyOrder = keyOrder), transform, resolve)
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <K, V, L> KoneMap<out K, V>.mapKeysReified(
     keyReification: Reification<L>,
     keyEquality: Equality<L> = Equality.defaultFor(),
@@ -507,6 +522,7 @@ public inline fun <K, V, L> KoneMap<out K, V>.mapKeysReified(
         resolve
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <K, V, reified L> KoneMap<out K, V>.mapKeysReified(
     keyEquality: Equality<L> = Equality.defaultFor(),
     keyHashing: Hashing<L>? = null,

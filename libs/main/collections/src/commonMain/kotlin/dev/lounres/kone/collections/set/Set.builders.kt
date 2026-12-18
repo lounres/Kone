@@ -18,6 +18,8 @@ import dev.lounres.kone.collections.set.singleton.KoneSingletonNoddedReifiedSet
 import dev.lounres.kone.collections.set.singleton.KoneSingletonNoddedSet
 import dev.lounres.kone.contexts.invoke
 import dev.lounres.kone.relations.*
+import kotlinx.library.watchdog.ExemptionReason.API_DESIGN
+import kotlinx.library.watchdog.IntentionallyRequiredParameterAfterOptional
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 
@@ -167,6 +169,7 @@ public inline fun <reified Element> KoneReifiedSet.Companion.of(
     elementOrder = elementOrder,
 )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public fun <Element> KoneReifiedSet.Companion.of(
     vararg elements: Element,
     elementReification: Reification<Element>,
@@ -291,6 +294,7 @@ public inline fun <reified Element> KoneMutableReifiedSet.Companion.of(
         elementOrder = elementOrder,
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public fun <Element> KoneMutableReifiedSet.Companion.of(
     vararg elements: Element,
     elementReification: Reification<Element>,

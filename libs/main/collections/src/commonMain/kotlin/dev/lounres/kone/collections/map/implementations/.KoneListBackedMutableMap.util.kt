@@ -12,6 +12,7 @@ import dev.lounres.kone.collections.list.implementations.KoneArrayResizableLinke
 import dev.lounres.kone.relations.Equality
 import dev.lounres.kone.relations.Reification
 import dev.lounres.kone.relations.defaultFor
+import kotlinx.library.watchdog.IntentionallyRequiredParameterAfterOptional
 
 
 public fun <Key, Value> KoneListBackedMutableMap(
@@ -22,6 +23,7 @@ public fun <Key, Value> KoneListBackedMutableMap(
         backingList = KoneArrayResizableLinkedNoddedList(),
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public fun <Key, Value> KoneListBackedMutableMap(
     keyEquality: Equality<Key> = Equality.defaultFor(),
     backingListProducer: KoneResizableMutableNoddedListProducer,
@@ -31,6 +33,7 @@ public fun <Key, Value> KoneListBackedMutableMap(
         backingList = backingListProducer.produce(),
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public fun <Key, Value> KoneListBackedMutableMap(
     keyEquality: Equality<Key> = Equality.defaultFor(),
     backingListProducer: KoneGrowableMutableNoddedListProducer,
@@ -40,6 +43,7 @@ public fun <Key, Value> KoneListBackedMutableMap(
         backingList = backingListProducer.produce(),
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public fun <Key, Value> KoneListBackedMutableMap(
     initialCapacity: UInt,
     keyEquality: Equality<Key> = Equality.defaultFor(),
@@ -50,6 +54,7 @@ public fun <Key, Value> KoneListBackedMutableMap(
         backingList = backingListProducer.produce(initialCapacity = initialCapacity),
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public fun <Key, Value> KoneListBackedMutableMap(
     capacity: UInt,
     keyEquality: Equality<Key> = Equality.defaultFor(),
@@ -70,6 +75,7 @@ public fun <Key, Value> KoneListBackedMutableReifiedMap(
         backingList = KoneArrayResizableLinkedNoddedList(),
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public fun <Key, Value> KoneListBackedMutableReifiedMap(
     keyReification: Reification<Key>,
     keyEquality: Equality<Key> = Equality.defaultFor(),
@@ -81,6 +87,7 @@ public fun <Key, Value> KoneListBackedMutableReifiedMap(
         backingList = backingListProducer.produce(),
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public fun <Key, Value> KoneListBackedMutableReifiedMap(
     keyReification: Reification<Key>,
     keyEquality: Equality<Key> = Equality.defaultFor(),
@@ -92,6 +99,7 @@ public fun <Key, Value> KoneListBackedMutableReifiedMap(
         backingList = backingListProducer.produce(),
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public fun <Key, Value> KoneListBackedMutableReifiedMap(
     initialCapacity: UInt,
     keyReification: Reification<Key>,
@@ -104,6 +112,7 @@ public fun <Key, Value> KoneListBackedMutableReifiedMap(
         backingList = backingListProducer.produce(initialCapacity = initialCapacity),
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public fun <Key, Value> KoneListBackedMutableReifiedMap(
     capacity: UInt,
     keyReification: Reification<Key>,

@@ -34,6 +34,8 @@ import dev.lounres.kone.collections.utils.sorting.*
 import dev.lounres.kone.maybe.*
 import dev.lounres.kone.relations.*
 import dev.lounres.kone.repeat
+import kotlinx.library.watchdog.ExemptionReason.API_DESIGN
+import kotlinx.library.watchdog.IntentionallyRequiredParameterAfterOptional
 import kotlin.random.Random
 import kotlin.random.nextUInt
 
@@ -1745,6 +1747,7 @@ public inline fun <E, K> KoneIterable<E>.groupBy(
 //        keySelector = keySelector
 //    )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <E, K, V> KoneIterable<E>.groupBy(
     keyEquality: Equality<K> = Equality.defaultFor(),
     keyHashing: Hashing<K>? = null,
