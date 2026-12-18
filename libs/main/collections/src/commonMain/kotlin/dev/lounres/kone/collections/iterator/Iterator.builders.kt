@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.iterator
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.iterable.KoneIterable
 import dev.lounres.kone.collections.iterable.isNotEmpty
 import dev.lounres.kone.collections.iterator.empty.KoneEmptySettableLinearIterator
@@ -30,6 +31,7 @@ public fun <Element> KoneIterator.Companion.empty(): KoneIterator<Element> = Kon
  *
  * @param Element The type of elements produced by the iterator builder.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 @RestrictsSuspension
 public interface KoneIteratorBuilder<in Element> {
     /**
@@ -66,6 +68,7 @@ public suspend fun <Element> KoneIteratorBuilder<Element>.yieldAll(sequence: Kon
     yieldAll(sequence.iterator())
 }
 
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 private class KoneIteratorBuilderImpl<Element>(builder: suspend KoneIteratorBuilder<Element>.() -> Unit) : KoneIteratorBuilder<Element>, KoneIterator<Element>, Continuation<Unit> {
     @JvmInline
     private value class State private constructor(val id: Byte) {

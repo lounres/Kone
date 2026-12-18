@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.iterable
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.iterable.serializers.*
 import dev.lounres.kone.collections.iterator.*
 import kotlinx.serialization.Serializable
@@ -15,6 +16,7 @@ import kotlinx.serialization.Serializable
  *
  * @param Element The type of elements in the iterable.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 @Serializable(with = DefaultKoneIterableSerializer::class)
 public interface KoneIterable<out Element> {
     /**
@@ -44,6 +46,7 @@ public interface KoneIterable<out Element> {
  *
  * @param Element The type of elements in the iterable.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 @Serializable(with = DefaultKoneReversibleIterableSerializer::class)
 public interface KoneReversibleIterable<out Element>: KoneIterable<Element> {
     public override operator fun iterator(): KoneReversibleIterator<Element>
@@ -54,6 +57,7 @@ public interface KoneReversibleIterable<out Element>: KoneIterable<Element> {
  *
  * @param Element The type of elements in the iterable.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 @Serializable(with = DefaultKoneSettableIterableSerializer::class)
 public interface KoneSettableIterable<Element> : KoneIterable<Element> {
     public override operator fun iterator(): KoneSettableIterator<Element>
@@ -64,6 +68,7 @@ public interface KoneSettableIterable<Element> : KoneIterable<Element> {
  *
  * @param Element The type of elements in the iterable.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 @Serializable(with = DefaultKoneReversibleSettableIterableSerializer::class)
 public interface KoneReversibleSettableIterable<Element> : KoneReversibleIterable<Element>, KoneSettableIterable<Element> {
     public override operator fun iterator(): KoneReversibleSettableIterator<Element>
@@ -74,6 +79,7 @@ public interface KoneReversibleSettableIterable<Element> : KoneReversibleIterabl
  *
  * @param Element The type of elements in the iterable.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 @Serializable(with = DefaultKoneExtendableIterableSerializer::class)
 public interface KoneExtendableIterable<Element> : KoneIterable<Element> {
     public override operator fun iterator(): KoneExtendableIterator<Element>
@@ -84,6 +90,7 @@ public interface KoneExtendableIterable<Element> : KoneIterable<Element> {
  *
  * @param Element The type of elements in the iterable.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 @Serializable(with = DefaultKoneReversibleExtendableIterableSerializer::class)
 public interface KoneReversibleExtendableIterable<Element> : KoneReversibleIterable<Element>, KoneExtendableIterable<Element> {
     public override operator fun iterator(): KoneReversibleExtendableIterator<Element>
@@ -94,6 +101,7 @@ public interface KoneReversibleExtendableIterable<Element> : KoneReversibleItera
  *
  * @param Element The type of elements in the iterable.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 @Serializable(with = DefaultKoneRemovableIterableSerializer::class)
 public interface KoneRemovableIterable<out Element> : KoneIterable<Element> {
     public override operator fun iterator(): KoneRemovableIterator<Element>
@@ -104,6 +112,7 @@ public interface KoneRemovableIterable<out Element> : KoneIterable<Element> {
  *
  * @param Element The type of elements in the iterable.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 @Serializable(with = DefaultKoneReversibleRemovableIterableSerializer::class)
 public interface KoneReversibleRemovableIterable<out Element> : KoneReversibleIterable<Element>, KoneRemovableIterable<Element> {
     public override operator fun iterator(): KoneReversibleRemovableIterator<Element>
@@ -114,6 +123,7 @@ public interface KoneReversibleRemovableIterable<out Element> : KoneReversibleIt
  *
  * @param Element The type of elements in the iterable.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 @Serializable(with = DefaultKoneMutableIterableSerializer::class)
 public interface KoneMutableIterable<Element> : KoneSettableIterable<Element>, KoneExtendableIterable<Element>, KoneRemovableIterable<Element> {
     public override operator fun iterator(): KoneMutableIterator<Element>
@@ -124,6 +134,7 @@ public interface KoneMutableIterable<Element> : KoneSettableIterable<Element>, K
  *
  * @param Element The type of elements in the iterable.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 @Serializable(with = DefaultKoneReversibleMutableIterableSerializer::class)
 public interface KoneReversibleMutableIterable<Element> : KoneMutableIterable<Element>, KoneReversibleSettableIterable<Element>, KoneReversibleExtendableIterable<Element>, KoneReversibleRemovableIterable<Element> {
     public override operator fun iterator(): KoneReversibleMutableIterator<Element>
@@ -134,6 +145,7 @@ public interface KoneReversibleMutableIterable<Element> : KoneMutableIterable<El
  *
  * @param Element The type of elements in the iterable.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 @Serializable(with = DefaultKoneLinearIterableSerializer::class)
 public interface KoneLinearIterable<out Element> : KoneReversibleIterable<Element> {
     public override operator fun iterator(): KoneLinearIterator<Element>
@@ -144,6 +156,7 @@ public interface KoneLinearIterable<out Element> : KoneReversibleIterable<Elemen
  *
  * @param Element The type of elements in the iterable.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 @Serializable(with = DefaultKoneSettableLinearMutableIterableSerializer::class)
 public interface KoneSettableLinearIterable<Element> : KoneLinearIterable<Element>, KoneReversibleSettableIterable<Element> {
     public override operator fun iterator(): KoneSettableLinearIterator<Element>
@@ -154,6 +167,7 @@ public interface KoneSettableLinearIterable<Element> : KoneLinearIterable<Elemen
  *
  * @param Element The type of elements in the iterable.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 @Serializable(with = DefaultKoneExtendableLinearIterableSerializer::class)
 public interface KoneExtendableLinearIterable<Element> : KoneLinearIterable<Element>, KoneReversibleExtendableIterable<Element> {
     public override operator fun iterator(): KoneExtendableLinearIterator<Element>
@@ -164,6 +178,7 @@ public interface KoneExtendableLinearIterable<Element> : KoneLinearIterable<Elem
  *
  * @param Element The type of elements in the iterable.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 @Serializable(with = DefaultKoneRemovableLinearIterableSerializer::class)
 public interface KoneRemovableLinearIterable<out Element> : KoneLinearIterable<Element>, KoneReversibleRemovableIterable<Element> {
     public override operator fun iterator(): KoneRemovableLinearIterator<Element>
@@ -174,6 +189,7 @@ public interface KoneRemovableLinearIterable<out Element> : KoneLinearIterable<E
  *
  * @param Element The type of elements in the iterable.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 @Serializable(with = DefaultKoneMutableLinearIterableSerializer::class)
 public interface KoneMutableLinearIterable<Element> : KoneSettableLinearIterable<Element>, KoneExtendableLinearIterable<Element>, KoneRemovableLinearIterable<Element>, KoneReversibleMutableIterable<Element> {
     public override operator fun iterator(): KoneMutableLinearIterator<Element>

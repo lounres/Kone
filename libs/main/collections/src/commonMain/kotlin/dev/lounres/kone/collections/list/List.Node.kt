@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.list
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.DetachedNodeException
 import dev.lounres.kone.relations.Equality
 import dev.lounres.kone.relations.Hashing
@@ -20,6 +21,7 @@ import dev.lounres.kone.relations.Hashing
  * @see KoneNoddedList
  * @see KoneList
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneListNode<out Element> {
     /**
      * Indicates if the node is detached from the structure it was a part of.
@@ -130,6 +132,7 @@ public interface KoneListNode<out Element> {
  * @see KoneSettableNoddedList
  * @see KoneSettableList
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneSettableListNode<Element> : KoneListNode<Element> {
     /**
      * Its getter returns element corresponding to that node
@@ -157,6 +160,7 @@ public interface KoneSettableListNode<Element> : KoneListNode<Element> {
  * @see KoneMutableNoddedList
  * @see KoneMutableList
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneMutableListNode<Element> : KoneSettableListNode<Element> {
     /**
      * Removes the corresponding place from the list and detaches the node.

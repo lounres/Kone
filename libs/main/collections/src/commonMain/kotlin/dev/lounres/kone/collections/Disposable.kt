@@ -7,8 +7,12 @@ package dev.lounres.kone.collections
 
 import kotlinx.library.watchdog.IntentionallyOpen
 
+
+// TODO: Maybe move to separate 'disposables' module?
 /**
  * Represents disposable structure that is optimized for GC when is disposed.
+ *
+ * It's not thread-safe unless otherwise stated.
  */
 @IntentionallyOpen(reason = API_DESIGN)
 public interface Disposable {
@@ -17,7 +21,10 @@ public interface Disposable {
      */
     public val isDisposed: Boolean
     /**
-     * Disposes the structure and its dependent ones.
+     * Disposes the structure and its internal ones.
+     *
+     * Must be idempotent: subsequent calls to the method must be effectless.
+     * It's not thread-safe unless otherwise stated.
      */
     public fun dispose()
 }

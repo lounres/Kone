@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.iterator
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.NoFollowingElementInIteratorException
 import dev.lounres.kone.relations.Equality
 import dev.lounres.kone.relations.Hashing
@@ -19,6 +20,7 @@ import dev.lounres.kone.relations.Hashing
  *
  * @param Element The type of elements returned by the iterator.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneIterator<out Element> {
     /**
      * Returns `true` iff there is next element in the order.
@@ -80,6 +82,7 @@ public interface KoneIterator<out Element> {
  *
  * @param Element The type of elements returned by the iterator.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneReversibleIterator<out Element> : KoneIterator<Element> {
     /**
      * Returns `true` iff there is previous element in the order.
@@ -110,6 +113,7 @@ public interface KoneReversibleIterator<out Element> : KoneIterator<Element> {
  *
  * @param Element The type of elements returned by the iterator.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneSettableIterator<Element> : KoneIterator<Element> {
     /**
      * Changes the next element if it is present or throws [NoFollowingElementInIteratorException] if there is no next element.
@@ -123,6 +127,7 @@ public interface KoneSettableIterator<Element> : KoneIterator<Element> {
 /**
  * Represents a [KoneReversibleIterator] that can change value of the next element and the previous element if they're present.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneReversibleSettableIterator<Element> : KoneReversibleIterator<Element>, KoneSettableIterator<Element> {
     /**
      * Changes the previous element if it is present or throws [NoFollowingElementInIteratorException] if there is no previous element.
@@ -138,6 +143,7 @@ public interface KoneReversibleSettableIterator<Element> : KoneReversibleIterato
  *
  * @param Element The type of elements returned by the iterator.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneExtendableIterator<Element> : KoneIterator<Element> {
     /**
      * Adds element right after the iterator's pointer.
@@ -155,6 +161,7 @@ public interface KoneExtendableIterator<Element> : KoneIterator<Element> {
  *
  * @param Element The type of elements returned by the iterator.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneReversibleExtendableIterator<Element> : KoneReversibleIterator<Element>, KoneExtendableIterator<Element> {
     /**
      * Adds element right before the iterator's pointer.
@@ -172,6 +179,7 @@ public interface KoneReversibleExtendableIterator<Element> : KoneReversibleItera
  *
  * @param Element The type of elements returned by the iterator.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneRemovableIterator<out Element> : KoneIterator<Element> {
     /**
      * Removes the next element if it's present or throws [NoFollowingElementInIteratorException] if there is no next element.
@@ -186,6 +194,7 @@ public interface KoneRemovableIterator<out Element> : KoneIterator<Element> {
  *
  * @param Element The type of elements returned by the iterator.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneReversibleRemovableIterator<out Element> : KoneReversibleIterator<Element>, KoneRemovableIterator<Element> {
     /**
      * Removes the previous element if it's present or throws [NoFollowingElementInIteratorException] if there is no previous element.
@@ -200,6 +209,7 @@ public interface KoneReversibleRemovableIterator<out Element> : KoneReversibleIt
  *
  * @param Element The type of elements returned by the iterator.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneMutableIterator<Element>: KoneSettableIterator<Element>, KoneExtendableIterator<Element>, KoneRemovableIterator<Element>
 
 /**
@@ -207,6 +217,7 @@ public interface KoneMutableIterator<Element>: KoneSettableIterator<Element>, Ko
  *
  * @param Element The type of elements returned by the iterator.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneReversibleMutableIterator<Element>: KoneMutableIterator<Element>, KoneReversibleSettableIterator<Element>, KoneReversibleExtendableIterator<Element>, KoneReversibleRemovableIterator<Element>
 
 /**
@@ -216,6 +227,7 @@ public interface KoneReversibleMutableIterator<Element>: KoneMutableIterator<Ele
  *
  * @param Element The type of elements returned by the iterator.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneLinearIterator<out Element> : KoneReversibleIterator<Element> {
     /**
      * Returns index of the next element if it's present or throws [NoFollowingElementInIteratorException] if there is no next element.
@@ -236,6 +248,7 @@ public interface KoneLinearIterator<out Element> : KoneReversibleIterator<Elemen
  *
  * @param Element The type of elements returned by the iterator.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneSettableLinearIterator<Element>: KoneLinearIterator<Element>, KoneReversibleSettableIterator<Element>
 
 /**
@@ -243,6 +256,7 @@ public interface KoneSettableLinearIterator<Element>: KoneLinearIterator<Element
  *
  * @param Element The type of elements returned by the iterator.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneExtendableLinearIterator<Element>: KoneLinearIterator<Element>, KoneReversibleExtendableIterator<Element>
 
 /**
@@ -250,6 +264,7 @@ public interface KoneExtendableLinearIterator<Element>: KoneLinearIterator<Eleme
  *
  * @param Element The type of elements returned by the iterator.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneRemovableLinearIterator<out Element>: KoneLinearIterator<Element>, KoneReversibleRemovableIterator<Element>
 
 /**
@@ -257,4 +272,5 @@ public interface KoneRemovableLinearIterator<out Element>: KoneLinearIterator<El
  *
  * @param Element The type of elements returned by the iterator.
  */
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneMutableLinearIterator<Element>: KoneReversibleMutableIterator<Element>, KoneSettableLinearIterator<Element>, KoneExtendableLinearIterator<Element>, KoneRemovableLinearIterator<Element>

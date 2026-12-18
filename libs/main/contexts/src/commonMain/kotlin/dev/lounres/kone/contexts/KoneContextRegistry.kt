@@ -46,6 +46,7 @@ public value class KoneContextRegistry(
      * Allows registry entries to refer to the registry currently being built before it is fully
      * constructed, which is required for mutually dependent or self-referential context values.
      */
+    // TODO: Пересмотреть IntentionallyOpen.
     @IntentionallyOpen(reason = API_DESIGN)
     public fun interface Provider {
         /**

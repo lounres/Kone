@@ -11,6 +11,7 @@ import dev.lounres.kone.collections.list.implementations.KoneArrayGrowableList
 import dev.lounres.kone.collections.list.implementations.KoneArrayResizableListSerializer
 import dev.lounres.kone.collections.list.implementations.KoneArraySettableListSerializer
 import dev.lounres.kone.collections.utils.withIndex
+import kotlinx.library.watchdog.IntentionallyOpen
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerializationStrategy
 import kotlinx.serialization.descriptors.SerialDescriptor
@@ -25,6 +26,7 @@ import kotlinx.serialization.encoding.*
  * @param E The type of elements in the iterable.
  * @param C The concrete iterable type to serialize.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public abstract class KoneIterableSerializationStrategyTemplate<E, in C: KoneIterable<E>>: SerializationStrategy<C> {
     protected abstract val elementSerializer: SerializationStrategy<E>
 
@@ -42,8 +44,13 @@ public abstract class KoneIterableSerializationStrategyTemplate<E, in C: KoneIte
  * @param E The type of elements in the iterable.
  * @param C The concrete iterable type to serialize and deserialize.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public abstract class KoneIterableSerializerTemplate<E, C: KoneIterable<E>>: KoneIterableSerializationStrategyTemplate<E, C>(), KSerializer<C> {
     abstract override val elementSerializer: KSerializer<E>
+
+    /**
+     * Protected member used in [deserialize] to build collection in `produce`-style.
+     */
     protected abstract fun buildCollection(size: UInt, initializer: (UInt) -> E): C
 
     final override fun deserialize(decoder: Decoder): C =

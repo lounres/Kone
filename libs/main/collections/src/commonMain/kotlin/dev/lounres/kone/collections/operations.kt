@@ -26,7 +26,7 @@ import kotlinx.library.watchdog.IntentionallyOpen
  *
  * @usesMathJax
  */
-@IntentionallyOpen(reason = API_DESIGN)
+@SubclassOptInRequired(DelicateSeveralElementsInserterAPI::class)
 public interface KoneSeveralElementsInserter<in Element> {
     /**
      * The number of elements the inserter is supposed to insert.
@@ -62,6 +62,7 @@ public interface KoneSeveralElementsInserter<in Element> {
  *
  * @param iterator The iterator that backs the inserter implementation.
  */
+@OptIn(DelicateSeveralElementsInserterAPI::class)
 private class KoneSeveralElementsInserterBackedByIterator<in Element>(
     override val newElementsNumber: UInt,
     private val iterator: KoneExtendableIterator<Element>,
@@ -115,7 +116,7 @@ public fun <Element> KoneSeveralElementsInserter.Companion.basedOnIterator(
  *
  * @usesMathJax
  */
-@IntentionallyOpen(reason = API_DESIGN)
+@SubclassOptInRequired(DelicateBulkElementsRemoverAPI::class)
 public interface KoneBulkElementsRemover<out Element> {
     /**
      * Returns `true` if there is non-visited element of the collection.
@@ -158,6 +159,7 @@ public interface KoneBulkElementsRemover<out Element> {
  *
  * @param iterator The iterator that backs the remover implementation.
  */
+@OptIn(DelicateBulkElementsRemoverAPI::class)
 private class KoneBulkElementsRemoverBackedByIterator<out Element>(
     private val iterator: KoneRemovableIterator<Element>,
 ) : KoneBulkElementsRemover<Element> {

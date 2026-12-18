@@ -5,8 +5,8 @@
 
 package dev.lounres.kone.collections.deque
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.EmptyDequeAccessException
-import kotlinx.library.watchdog.IntentionallyOpen
 
 
 // TODO: Add contract on `toString`, `equals`, and `hashCode`.
@@ -16,7 +16,7 @@ import kotlinx.library.watchdog.IntentionallyOpen
  * This interface's inheritors must have some specific structure that provides optimized elements access and mutability.
  * Without it (or with bad time complexity like \(O(n)\)) the interface should not be used.
  */
-@IntentionallyOpen(reason = API_DESIGN)
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface KoneDeque<Element> {
     /**
      * Number of elements in the collection.
