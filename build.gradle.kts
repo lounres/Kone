@@ -339,6 +339,7 @@ stal {
                 }
                 configure<WatchdogGradleExtension> {
                     inlineFunctionWithLogic = WatchdogSeverity.NONE
+                    inconsistentParameterOrderInOverloads = WatchdogSeverity.NONE
 
                     // TODO: Enable eventually.
                     suggestAbiValidation = false

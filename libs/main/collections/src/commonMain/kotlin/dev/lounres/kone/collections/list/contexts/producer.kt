@@ -76,7 +76,6 @@ public interface KoneGrowableMutableListProducer : KoneSettableListProducer {
      *
      * @throws IllegalArgumentException when [number] is greater than [initialCapacity]
      */
-    @IntentionallyInconsistentParameterOrder(reason = API_DESIGN)
     public fun <Element> produceBy(initialCapacity: UInt, number: UInt, builder: (UInt) -> Element): KoneGrowableMutableList<Element>
 }
 
@@ -101,7 +100,6 @@ public interface KoneFixedCapacityMutableListProducer : KoneSettableListProducer
      *
      * @throws IllegalArgumentException when [number] is greater than [initialCapacity]
      */
-    @IntentionallyInconsistentParameterOrder(reason = API_DESIGN)
     public fun <Element> produceBy(initialCapacity: UInt, number: UInt, builder: (UInt) -> Element): KoneMutableList<Element>
 }
 

@@ -46,7 +46,6 @@ public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     return result
 }
 
-@IntentionallyInconsistentParameterOrder(reason = API_DESIGN)
 public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     priorityOrder: Order<Priority>,
     size: UInt,
@@ -81,7 +80,6 @@ public fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
         data = listProducer.produce(),
     )
 
-@IntentionallyInconsistentParameterOrder(reason = API_DESIGN)
 public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     priorityOrder: Order<Priority>,
     listProducer: KoneResizableMutableListProducer,
@@ -106,7 +104,6 @@ public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     return result
 }
 
-@IntentionallyInconsistentParameterOrder(reason = API_DESIGN)
 public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     priorityOrder: Order<Priority>,
     listProducer: KoneResizableMutableListProducer,
@@ -142,7 +139,6 @@ public fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
         data = listProducer.produce(),
     )
 
-@IntentionallyInconsistentParameterOrder(reason = API_DESIGN)
 public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     priorityOrder: Order<Priority>,
     listProducer: KoneGrowableMutableListProducer,
@@ -167,7 +163,6 @@ public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     return result
 }
 
-@IntentionallyInconsistentParameterOrder(reason = API_DESIGN)
 public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     priorityOrder: Order<Priority>,
     listProducer: KoneGrowableMutableListProducer,
@@ -204,7 +199,6 @@ public fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
         data = listProducer.produce(initialCapacity = initialCapacity),
     )
 
-@IntentionallyInconsistentParameterOrder(reason = API_DESIGN)
 public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     priorityOrder: Order<Priority>,
     listProducer: KoneGrowableMutableListProducer,
@@ -230,7 +224,6 @@ public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     return result
 }
 
-@IntentionallyInconsistentParameterOrder(reason = API_DESIGN)
 public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     priorityOrder: Order<Priority>,
     listProducer: KoneGrowableMutableListProducer,
@@ -268,7 +261,6 @@ public fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
         data = listProducer.produce(capacity = capacity),
     )
 
-@IntentionallyInconsistentParameterOrder(reason = API_DESIGN)
 public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     priorityOrder: Order<Priority>,
     listProducer: KoneFixedCapacityMutableListProducer,
@@ -293,7 +285,6 @@ public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     return result
 }
 
-@IntentionallyInconsistentParameterOrder(reason = API_DESIGN)
 public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     priorityOrder: Order<Priority>,
     listProducer: KoneFixedCapacityMutableListProducer,
@@ -320,7 +311,6 @@ public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     return result
 }
 
-@IntentionallyInconsistentParameterOrder(reason = API_DESIGN)
 public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     priorityOrder: Order<Priority>,
     listProducer: KoneFixedCapacityMutableListProducer,
@@ -346,7 +336,6 @@ public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     return result
 }
 
-@IntentionallyInconsistentParameterOrder(reason = API_DESIGN)
 public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     priorityOrder: Order<Priority>,
     listProducer: KoneFixedCapacityMutableListProducer,
