@@ -502,6 +502,21 @@ public class KoneSetBuilder<Element> @PublishedApi internal constructor(result: 
         val result = result ?: error("This KoneSet builder is already used")
         result.remove(this)
     }
+
+    override fun toString(): String {
+        val result = result ?: error("This KoneSet builder is already used")
+        return result.toString()
+    }
+
+    override fun equals(other: Any?): Boolean {
+        val result = result ?: error("This KoneSet builder is already used")
+        return result == other
+    }
+
+    override fun hashCode(): Int {
+        val result = result ?: error("This KoneSet builder is already used")
+        return result.hashCode()
+    }
     
     @PublishedApi
     internal fun build(): KoneSet<Element> {
@@ -552,6 +567,21 @@ public class KoneReifiedSetBuilder<Element> @PublishedApi internal constructor(r
     public operator fun Element.unaryMinus() {
         val result = result ?: error("This KoneReifiedSet builder is already used")
         result.remove(this)
+    }
+
+    override fun toString(): String {
+        val result = result ?: error("This KoneSet builder is already used")
+        return result.toString()
+    }
+
+    override fun equals(other: Any?): Boolean {
+        val result = result ?: error("This KoneSet builder is already used")
+        return result == other
+    }
+
+    override fun hashCode(): Int {
+        val result = result ?: error("This KoneSet builder is already used")
+        return result.hashCode()
     }
     
     @PublishedApi

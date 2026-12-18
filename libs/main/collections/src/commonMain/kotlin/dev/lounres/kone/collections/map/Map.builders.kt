@@ -352,6 +352,21 @@ public class KoneMapBuilder<Key, Value> @PublishedApi internal constructor(resul
         val result = result ?: error("This KoneMap builder is already used")
         result.set(this)
     }
+
+    override fun toString(): String {
+        val result = result ?: error("This KoneMap builder is already used")
+        return result.toString()
+    }
+
+    override fun equals(other: Any?): Boolean {
+        val result = result ?: error("This KoneMap builder is already used")
+        return result == other
+    }
+
+    override fun hashCode(): Int {
+        val result = result ?: error("This KoneMap builder is already used")
+        return result.hashCode()
+    }
     
     @PublishedApi
     internal fun build(): KoneMap<Key, Value> {
@@ -418,6 +433,21 @@ public class KoneReifiedMapBuilder<Key, Value> @PublishedApi internal constructo
     public operator fun KoneMapEntry<Key, Value>.unaryPlus() {
         val result = result ?: error("This KoneReifiedMap builder is already used")
         result.set(this)
+    }
+
+    override fun toString(): String {
+        val result = result ?: error("This KoneMap builder is already used")
+        return result.toString()
+    }
+
+    override fun equals(other: Any?): Boolean {
+        val result = result ?: error("This KoneMap builder is already used")
+        return result == other
+    }
+
+    override fun hashCode(): Int {
+        val result = result ?: error("This KoneMap builder is already used")
+        return result.hashCode()
     }
     
     @PublishedApi
@@ -680,6 +710,7 @@ public inline fun <Element, Key> KoneIterable<Element>.associateByReified(
         keySelector = keySelector,
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <Element, Key, Value> KoneIterable<Element>.associateBy(
     keyEquality: Equality<Key> = Equality.defaultFor(),
     keyHashing: Hashing<Key>? = null,
@@ -697,6 +728,7 @@ public inline fun <Element, Key, Value> KoneIterable<Element>.associateBy(
         valueTransform = valueTransform,
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <Element, reified Key, Value> KoneIterable<Element>.associateByReified(
     keyEquality: Equality<Key> = Equality.defaultFor(),
     keyHashing: Hashing<Key>? = null,
@@ -713,6 +745,7 @@ public inline fun <Element, reified Key, Value> KoneIterable<Element>.associateB
         valueTransform = valueTransform
     )
 
+@IntentionallyRequiredParameterAfterOptional(reason = API_DESIGN)
 public inline fun <Element, Key, Value> KoneIterable<Element>.associateByReified(
     keyReification: Reification<Key>,
     keyEquality: Equality<Key> = Equality.defaultFor(),

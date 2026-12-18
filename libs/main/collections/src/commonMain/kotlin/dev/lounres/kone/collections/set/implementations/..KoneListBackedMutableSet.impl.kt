@@ -11,7 +11,6 @@ import dev.lounres.kone.collections.iterator.KoneRemovableIterator
 import dev.lounres.kone.collections.iterator.getAndMoveNext
 import dev.lounres.kone.collections.iterator.next
 import dev.lounres.kone.collections.list.KoneMutableList
-import dev.lounres.kone.collections.list.removeAllThat
 import dev.lounres.kone.collections.set.KoneMutableReifiedSet
 import dev.lounres.kone.collections.set.KoneMutableSet
 import dev.lounres.kone.collections.utils.firstIndexOf
@@ -19,7 +18,8 @@ import dev.lounres.kone.collections.utils.iterator
 import dev.lounres.kone.contexts.invoke
 import dev.lounres.kone.relations.Equality
 import dev.lounres.kone.relations.Reification
-import dev.lounres.kone.repeat
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 
 
 //@Serializable(with = KoneListBackedMutableSetWithContextSerializer::class)
@@ -70,6 +70,12 @@ public open class KoneListBackedMutableSet<Element> @PublishedApi internal const
     override fun iterator(): KoneRemovableIterator<Element> = backingList.iterator()
 
     // TODO: Override equals and `hashCode`
+    override fun equals(other: Any?): Boolean {
+        return super.equals(other)
+    }
+    override fun hashCode(): Int {
+        return super.hashCode()
+    }
 
     override fun toString(): String = buildString {
         append('[')

@@ -19,6 +19,8 @@ import dev.lounres.kone.collections.set.KoneLinkedSet
 import dev.lounres.kone.contexts.invoke
 import dev.lounres.kone.relations.Order
 import dev.lounres.kone.relations.compareWith
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 
 
 // TODO: Add implementation description.
@@ -41,6 +43,7 @@ import dev.lounres.kone.relations.compareWith
  *
  * @usesMathJax
  */
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 public class KoneTwoThreeSearchTree<Element, Priority>(
     public val priorityOrder: Order<Priority>,
 ) : LinkedSearchTree<Element, Priority> {
@@ -850,6 +853,17 @@ public class KoneTwoThreeSearchTree<Element, Priority>(
                 SearchSegmentResult.GreaterThanMaximum(maximum = maximum)
             }
         )
+
+    // TODO: Override 'toString', 'equals', and 'hashCode'
+    override fun toString(): String {
+        return super.toString()
+    }
+    override fun equals(other: Any?): Boolean {
+        return super.equals(other)
+    }
+    override fun hashCode(): Int {
+        return super.hashCode()
+    }
 
     internal sealed interface NodeHolder<Element, Priority> : Disposable {
         var parent: NodeHolder<Element, Priority>?

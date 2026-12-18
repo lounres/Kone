@@ -175,6 +175,7 @@ public sealed interface SearchSegmentResult<out SearchTreeNode> {
  *
  * @usesMathJax
  */
+// TODO: Add contracts on 'toString', 'equals', and 'hashCode'
 @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
 public interface SearchTree<Element, Priority> {
     /**

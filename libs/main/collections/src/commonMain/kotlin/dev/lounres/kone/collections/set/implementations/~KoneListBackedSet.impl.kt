@@ -53,6 +53,13 @@ public open class KoneListBackedSet<Element> @PublishedApi internal constructor(
     override fun iterator(): KoneIterator<Element> = backingList.iterator()
 
     // TODO: Override equals and `hashCode`
+    override fun equals(other: Any?): Boolean {
+        return super.equals(other)
+    }
+
+    override fun hashCode(): Int {
+        return super.hashCode()
+    }
 
     override fun toString(): String = buildString {
         append('[')

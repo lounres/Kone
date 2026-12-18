@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.map.implementations
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.iterable.KoneIterable
 import dev.lounres.kone.collections.iterator.getAndMoveNext
 import dev.lounres.kone.collections.iterator.next
@@ -47,6 +48,7 @@ import dev.lounres.kone.relations.eq
  *
  * @usesMathJax
  */
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 public open class KoneListBackedMap<Key, Value> @PublishedApi internal constructor(
     public val keyEquality: Equality<Key>,
     internal val backingList: KoneList<Node<Key, Value>>,
@@ -59,8 +61,14 @@ public open class KoneListBackedMap<Key, Value> @PublishedApi internal construct
     override val valuesView: KoneIterable<Value> = backingList.map { it.value }
     
     override fun getNodeOrNull(key: Key): KoneMapNode<Key, Value>? = backingList.firstThatOrNull { keyEquality { it.key eq key } }
-    
+
     // TODO: Override equals and `hashCode`
+    override fun equals(other: Any?): Boolean {
+        return super.equals(other)
+    }
+    override fun hashCode(): Int {
+        return super.hashCode()
+    }
 
     override fun toString(): String = buildString {
         append('{')
@@ -105,6 +113,7 @@ public open class KoneListBackedMap<Key, Value> @PublishedApi internal construct
  *
  * @usesMathJax
  */
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 public class KoneListBackedReifiedMap<Key, Value> @PublishedApi internal constructor(
     public val keyReification: Reification<Key>,
     keyEquality: Equality<Key>,

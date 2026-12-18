@@ -51,6 +51,7 @@ import dev.lounres.kone.relations.*
  *
  * @usesMathJax
  */
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 public open class KoneListBackedMutableMap<Key, Value> @PublishedApi internal constructor(
     public val keyEquality: Equality<Key>,
     internal val backingList: KoneMutableNoddedList<Node<Key, Value>>,
@@ -95,6 +96,13 @@ public open class KoneListBackedMutableMap<Key, Value> @PublishedApi internal co
     }
 
     // TODO: Override equals and `hashCode`
+    override fun equals(other: Any?): Boolean {
+        return super.equals(other)
+    }
+
+    override fun hashCode(): Int {
+        return super.hashCode()
+    }
 
     override fun toString(): String = buildString {
         append('{')
@@ -210,6 +218,7 @@ public open class KoneListBackedMutableMap<Key, Value> @PublishedApi internal co
  *
  * @usesMathJax
  */
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 public class KoneListBackedMutableReifiedMap<Key, Value> @PublishedApi internal constructor(
     public val keyReification: Reification<Key>,
     keyEquality: Equality<Key>,
