@@ -46,28 +46,28 @@ public inline fun <reified Element> KoneMutableArray.Companion.induce(size: UInt
     if (size == 0u) KoneMutableArray(emptyArray())
     else {
         var current = initialElement
-        KoneMutableArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneMutableArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun <reified Element> KoneMutableArray.Companion.induce(indices: UIntRange, initialElement: Element, inducer: (index: UInt, previous: Element) -> Element): KoneMutableArray<Element> =
     if (indices.first > indices.last) KoneMutableArray(emptyArray())
     else {
         var current = initialElement
-        KoneMutableArray.generate(indices.last - indices.first + 1u) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneMutableArray.generate(indices.last - indices.first + 1u) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 public inline fun <reified Element> KoneArray.Companion.induce(size: UInt, initialElement: Element, inducer: (index: UInt, previous: Element) -> Element): KoneArray<Element> =
     if (size == 0u) KoneArray(emptyArray())
     else {
         var current = initialElement
-        KoneArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun <reified Element> KoneArray.Companion.induce(indices: UIntRange, initialElement: Element, inducer: (index: UInt, previous: Element) -> Element): KoneArray<Element> =
     if (indices.first > indices.last) KoneArray(emptyArray())
     else {
         var current = initialElement
-        KoneArray.generate(indices.last - indices.first + 1u) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneArray.generate(indices.last - indices.first + 1u) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 public inline fun <reified Element> KoneMutableArray.Companion.fill(size: UInt, element: Element): KoneMutableArray<Element> =
@@ -139,7 +139,7 @@ public inline fun KoneMutableBooleanArray.Companion.induce(size: UInt, initialEl
     if (size == 0u) KoneMutableBooleanArray(BooleanArray(0))
     else {
         var current = initialElement
-        KoneMutableBooleanArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneMutableBooleanArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 @IntentionallyBooleanParameter(reason = API_DESIGN)
@@ -147,7 +147,7 @@ public inline fun KoneMutableBooleanArray.Companion.induce(indices: UIntRange, i
     if (indices.isEmpty()) KoneMutableBooleanArray(BooleanArray(0))
     else {
         var current = initialElement
-        KoneMutableBooleanArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneMutableBooleanArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 @IntentionallyBooleanParameter(reason = API_DESIGN)
@@ -155,7 +155,7 @@ public inline fun KoneBooleanArray.Companion.induce(size: UInt, initialElement: 
     if (size == 0u) KoneBooleanArray(BooleanArray(0))
     else {
         var current = initialElement
-        KoneBooleanArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneBooleanArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 @IntentionallyBooleanParameter(reason = API_DESIGN)
@@ -163,7 +163,7 @@ public inline fun KoneBooleanArray.Companion.induce(indices: UIntRange, initialE
     if (indices.isEmpty()) KoneBooleanArray(BooleanArray(0))
     else {
         var current = initialElement
-        KoneBooleanArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneBooleanArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 /**
@@ -246,28 +246,28 @@ public inline fun KoneMutableCharArray.Companion.induce(size: UInt, initialEleme
     if (size == 0u) KoneMutableCharArray(CharArray(0))
     else {
         var current = initialElement
-        KoneMutableCharArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneMutableCharArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneMutableCharArray.Companion.induce(indices: UIntRange, initialElement: Char, inducer: (index: UInt, previous: Char) -> Char): KoneMutableCharArray =
     if (indices.isEmpty()) KoneMutableCharArray(CharArray(0))
     else {
         var current = initialElement
-        KoneMutableCharArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneMutableCharArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 public inline fun KoneCharArray.Companion.induce(size: UInt, initialElement: Char, inducer: (index: UInt, previous: Char) -> Char): KoneCharArray =
     if (size == 0u) KoneCharArray(CharArray(0))
     else {
         var current = initialElement
-        KoneCharArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneCharArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneCharArray.Companion.induce(indices: UIntRange, initialElement: Char, inducer: (index: UInt, previous: Char) -> Char): KoneCharArray =
     if (indices.isEmpty()) KoneCharArray(CharArray(0))
     else {
         var current = initialElement
-        KoneCharArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneCharArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 /**
@@ -344,28 +344,28 @@ public inline fun KoneMutableByteArray.Companion.induce(size: UInt, initialEleme
     if (size == 0u) KoneMutableByteArray(ByteArray(0))
     else {
         var current = initialElement
-        KoneMutableByteArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneMutableByteArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneMutableByteArray.Companion.induce(indices: UIntRange, initialElement: Byte, inducer: (index: UInt, previous: Byte) -> Byte): KoneMutableByteArray =
     if (indices.isEmpty()) KoneMutableByteArray(ByteArray(0))
     else {
         var current = initialElement
-        KoneMutableByteArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneMutableByteArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 public inline fun KoneByteArray.Companion.induce(size: UInt, initialElement: Byte, inducer: (index: UInt, previous: Byte) -> Byte): KoneByteArray =
     if (size == 0u) KoneByteArray(ByteArray(0))
     else {
         var current = initialElement
-        KoneByteArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneByteArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneByteArray.Companion.induce(indices: UIntRange, initialElement: Byte, inducer: (index: UInt, previous: Byte) -> Byte): KoneByteArray =
     if (indices.isEmpty()) KoneByteArray(ByteArray(0))
     else {
         var current = initialElement
-        KoneByteArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneByteArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 /**
@@ -442,28 +442,28 @@ public inline fun KoneMutableShortArray.Companion.induce(size: UInt, initialElem
     if (size == 0u) KoneMutableShortArray(ShortArray(0))
     else {
         var current = initialElement
-        KoneMutableShortArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneMutableShortArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneMutableShortArray.Companion.induce(indices: UIntRange, initialElement: Short, inducer: (index: UInt, previous: Short) -> Short): KoneMutableShortArray =
     if (indices.isEmpty()) KoneMutableShortArray(ShortArray(0))
     else {
         var current = initialElement
-        KoneMutableShortArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneMutableShortArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 public inline fun KoneShortArray.Companion.induce(size: UInt, initialElement: Short, inducer: (index: UInt, previous: Short) -> Short): KoneShortArray =
     if (size == 0u) KoneShortArray(ShortArray(0))
     else {
         var current = initialElement
-        KoneShortArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneShortArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneShortArray.Companion.induce(indices: UIntRange, initialElement: Short, inducer: (index: UInt, previous: Short) -> Short): KoneShortArray =
     if (indices.isEmpty()) KoneShortArray(ShortArray(0))
     else {
         var current = initialElement
-        KoneShortArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneShortArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 /**
@@ -540,28 +540,28 @@ public inline fun KoneMutableIntArray.Companion.induce(size: UInt, initialElemen
     if (size == 0u) KoneMutableIntArray(IntArray(0))
     else {
         var current = initialElement
-        KoneMutableIntArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneMutableIntArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneMutableIntArray.Companion.induce(indices: UIntRange, initialElement: Int, inducer: (index: UInt, previous: Int) -> Int): KoneMutableIntArray =
     if (indices.isEmpty()) KoneMutableIntArray(IntArray(0))
     else {
         var current = initialElement
-        KoneMutableIntArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneMutableIntArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 public inline fun KoneIntArray.Companion.induce(size: UInt, initialElement: Int, inducer: (index: UInt, previous: Int) -> Int): KoneIntArray =
     if (size == 0u) KoneIntArray(IntArray(0))
     else {
         var current = initialElement
-        KoneIntArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneIntArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneIntArray.Companion.induce(indices: UIntRange, initialElement: Int, inducer: (index: UInt, previous: Int) -> Int): KoneIntArray =
     if (indices.isEmpty()) KoneIntArray(IntArray(0))
     else {
         var current = initialElement
-        KoneIntArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneIntArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 /**
@@ -638,28 +638,28 @@ public inline fun KoneMutableLongArray.Companion.induce(size: UInt, initialEleme
     if (size == 0u) KoneMutableLongArray(LongArray(0))
     else {
         var current = initialElement
-        KoneMutableLongArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneMutableLongArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneMutableLongArray.Companion.induce(indices: UIntRange, initialElement: Long, inducer: (index: UInt, previous: Long) -> Long): KoneMutableLongArray =
     if (indices.isEmpty()) KoneMutableLongArray(LongArray(0))
     else {
         var current = initialElement
-        KoneMutableLongArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneMutableLongArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 public inline fun KoneLongArray.Companion.induce(size: UInt, initialElement: Long, inducer: (index: UInt, previous: Long) -> Long): KoneLongArray =
     if (size == 0u) KoneLongArray(LongArray(0))
     else {
         var current = initialElement
-        KoneLongArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneLongArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneLongArray.Companion.induce(indices: UIntRange, initialElement: Long, inducer: (index: UInt, previous: Long) -> Long): KoneLongArray =
     if (indices.isEmpty()) KoneLongArray(LongArray(0))
     else {
         var current = initialElement
-        KoneLongArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneLongArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 /**
@@ -736,28 +736,28 @@ public inline fun KoneMutableFloatArray.Companion.induce(size: UInt, initialElem
     if (size == 0u) KoneMutableFloatArray(FloatArray(0))
     else {
         var current = initialElement
-        KoneMutableFloatArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneMutableFloatArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneMutableFloatArray.Companion.induce(indices: UIntRange, initialElement: Float, inducer: (index: UInt, previous: Float) -> Float): KoneMutableFloatArray =
     if (indices.isEmpty()) KoneMutableFloatArray(FloatArray(0))
     else {
         var current = initialElement
-        KoneMutableFloatArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneMutableFloatArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 public inline fun KoneFloatArray.Companion.induce(size: UInt, initialElement: Float, inducer: (index: UInt, previous: Float) -> Float): KoneFloatArray =
     if (size == 0u) KoneFloatArray(FloatArray(0))
     else {
         var current = initialElement
-        KoneFloatArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneFloatArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneFloatArray.Companion.induce(indices: UIntRange, initialElement: Float, inducer: (index: UInt, previous: Float) -> Float): KoneFloatArray =
     if (indices.isEmpty()) KoneFloatArray(FloatArray(0))
     else {
         var current = initialElement
-        KoneFloatArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneFloatArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 /**
@@ -834,28 +834,28 @@ public inline fun KoneMutableDoubleArray.Companion.induce(size: UInt, initialEle
     if (size == 0u) KoneMutableDoubleArray(DoubleArray(0))
     else {
         var current = initialElement
-        KoneMutableDoubleArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneMutableDoubleArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneMutableDoubleArray.Companion.induce(indices: UIntRange, initialElement: Double, inducer: (index: UInt, previous: Double) -> Double): KoneMutableDoubleArray =
     if (indices.isEmpty()) KoneMutableDoubleArray(DoubleArray(0))
     else {
         var current = initialElement
-        KoneMutableDoubleArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneMutableDoubleArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 public inline fun KoneDoubleArray.Companion.induce(size: UInt, initialElement: Double, inducer: (index: UInt, previous: Double) -> Double): KoneDoubleArray =
     if (size == 0u) KoneDoubleArray(DoubleArray(0))
     else {
         var current = initialElement
-        KoneDoubleArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneDoubleArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneDoubleArray.Companion.induce(indices: UIntRange, initialElement: Double, inducer: (index: UInt, previous: Double) -> Double): KoneDoubleArray =
     if (indices.isEmpty()) KoneDoubleArray(DoubleArray(0))
     else {
         var current = initialElement
-        KoneDoubleArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneDoubleArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 /**
@@ -932,28 +932,28 @@ public inline fun KoneMutableUByteArray.Companion.induce(size: UInt, initialElem
     if (size == 0u) KoneMutableUByteArray(UByteArray(0))
     else {
         var current = initialElement
-        KoneMutableUByteArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneMutableUByteArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneMutableUByteArray.Companion.induce(indices: UIntRange, initialElement: UByte, inducer: (index: UInt, previous: UByte) -> UByte): KoneMutableUByteArray =
     if (indices.isEmpty()) KoneMutableUByteArray(UByteArray(0))
     else {
         var current = initialElement
-        KoneMutableUByteArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneMutableUByteArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 public inline fun KoneUByteArray.Companion.induce(size: UInt, initialElement: UByte, inducer: (index: UInt, previous: UByte) -> UByte): KoneUByteArray =
     if (size == 0u) KoneUByteArray(UByteArray(0))
     else {
         var current = initialElement
-        KoneUByteArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneUByteArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneUByteArray.Companion.induce(indices: UIntRange, initialElement: UByte, inducer: (index: UInt, previous: UByte) -> UByte): KoneUByteArray =
     if (indices.isEmpty()) KoneUByteArray(UByteArray(0))
     else {
         var current = initialElement
-        KoneUByteArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneUByteArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 /**
@@ -1030,28 +1030,28 @@ public inline fun KoneMutableUShortArray.Companion.induce(size: UInt, initialEle
     if (size == 0u) KoneMutableUShortArray(UShortArray(0))
     else {
         var current = initialElement
-        KoneMutableUShortArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneMutableUShortArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneMutableUShortArray.Companion.induce(indices: UIntRange, initialElement: UShort, inducer: (index: UInt, previous: UShort) -> UShort): KoneMutableUShortArray =
     if (indices.isEmpty()) KoneMutableUShortArray(UShortArray(0))
     else {
         var current = initialElement
-        KoneMutableUShortArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneMutableUShortArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 public inline fun KoneUShortArray.Companion.induce(size: UInt, initialElement: UShort, inducer: (index: UInt, previous: UShort) -> UShort): KoneUShortArray =
     if (size == 0u) KoneUShortArray(UShortArray(0))
     else {
         var current = initialElement
-        KoneUShortArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneUShortArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneUShortArray.Companion.induce(indices: UIntRange, initialElement: UShort, inducer: (index: UInt, previous: UShort) -> UShort): KoneUShortArray =
     if (indices.isEmpty()) KoneUShortArray(UShortArray(0))
     else {
         var current = initialElement
-        KoneUShortArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneUShortArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 /**
@@ -1128,28 +1128,28 @@ public inline fun KoneMutableUIntArray.Companion.induce(size: UInt, initialEleme
     if (size == 0u) KoneMutableUIntArray(UIntArray(0))
     else {
         var current = initialElement
-        KoneMutableUIntArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneMutableUIntArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneMutableUIntArray.Companion.induce(indices: UIntRange, initialElement: UInt, inducer: (index: UInt, previous: UInt) -> UInt): KoneMutableUIntArray =
     if (indices.isEmpty()) KoneMutableUIntArray(UIntArray(0))
     else {
         var current = initialElement
-        KoneMutableUIntArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneMutableUIntArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 public inline fun KoneUIntArray.Companion.induce(size: UInt, initialElement: UInt, inducer: (index: UInt, previous: UInt) -> UInt): KoneUIntArray =
     if (size == 0u) KoneUIntArray(UIntArray(0))
     else {
         var current = initialElement
-        KoneUIntArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneUIntArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneUIntArray.Companion.induce(indices: UIntRange, initialElement: UInt, inducer: (index: UInt, previous: UInt) -> UInt): KoneUIntArray =
     if (indices.isEmpty()) KoneUIntArray(UIntArray(0))
     else {
         var current = initialElement
-        KoneUIntArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneUIntArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 /**
@@ -1226,28 +1226,28 @@ public inline fun KoneMutableULongArray.Companion.induce(size: UInt, initialElem
     if (size == 0u) KoneMutableULongArray(ULongArray(0))
     else {
         var current = initialElement
-        KoneMutableULongArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneMutableULongArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneMutableULongArray.Companion.induce(indices: UIntRange, initialElement: ULong, inducer: (index: UInt, previous: ULong) -> ULong): KoneMutableULongArray =
     if (indices.isEmpty()) KoneMutableULongArray(ULongArray(0))
     else {
         var current = initialElement
-        KoneMutableULongArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneMutableULongArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 public inline fun KoneULongArray.Companion.induce(size: UInt, initialElement: ULong, inducer: (index: UInt, previous: ULong) -> ULong): KoneULongArray =
     if (size == 0u) KoneULongArray(ULongArray(0))
     else {
         var current = initialElement
-        KoneULongArray.generate(size) { if (it == 0u) current else inducer(it, current).also { current = it } }
+        KoneULongArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
 public inline fun KoneULongArray.Companion.induce(indices: UIntRange, initialElement: ULong, inducer: (index: UInt, previous: ULong) -> ULong): KoneULongArray =
     if (indices.isEmpty()) KoneULongArray(ULongArray(0))
     else {
         var current = initialElement
-        KoneULongArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { current = it } }
+        KoneULongArray.generate(indices.last + 1u - indices.first) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
 /**
