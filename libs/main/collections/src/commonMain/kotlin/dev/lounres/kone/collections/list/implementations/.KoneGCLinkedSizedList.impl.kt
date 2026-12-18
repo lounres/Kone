@@ -16,6 +16,26 @@ import kotlinx.serialization.Serializable
 import kotlin.js.JsName
 
 
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 @Serializable(with = KoneGCLinkedSizedListSerializer::class)
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 public class KoneGCLinkedSizedList<Element> @PublishedApi internal constructor(

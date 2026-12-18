@@ -18,6 +18,26 @@ import dev.lounres.kone.repeat
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 
 
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 @IntentionallyWithoutEqualsHashCodeOrToString(reason = API_DESIGN)
 @Suppress("UNCHECKED_CAST")
 public class KoneArrayResizableCircularDeque<Element> internal constructor(

@@ -21,6 +21,26 @@ import dev.lounres.kone.relations.Order
 import dev.lounres.kone.relations.compareWith
 
 
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 public class KoneTwoThreeSearchTree<Element, Priority>(
     public val priorityOrder: Order<Priority>,
 ) : LinkedSearchTree<Element, Priority> {

@@ -27,6 +27,26 @@ import dev.lounres.kone.relations.absoluteFor
 import dev.lounres.kone.relations.eq
 
 
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 public open class KoneListBackedMap<Key, Value> @PublishedApi internal constructor(
     public val keyEquality: Equality<Key>,
     internal val backingList: KoneList<Node<Key, Value>>,
@@ -65,6 +85,26 @@ public open class KoneListBackedMap<Key, Value> @PublishedApi internal construct
     }
 }
 
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 public class KoneListBackedReifiedMap<Key, Value> @PublishedApi internal constructor(
     public val keyReification: Reification<Key>,
     keyEquality: Equality<Key>,

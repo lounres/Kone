@@ -21,6 +21,26 @@ import dev.lounres.kone.relations.lt
 import dev.lounres.kone.scope
 
 
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 public class KoneFibonacciGCMinimumHeap<Element, Priority> @PublishedApi internal constructor(
     internal val priorityOrder: Order<Priority>,
     numberOfChildren: UInt,

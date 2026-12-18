@@ -34,6 +34,27 @@ import dev.lounres.kone.scope
 
 
 //@Serializable(with = KoneResizableHashSetWithContextSerializer::class)
+
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 public open class KoneHashResizableSet<Element> @PublishedApi internal constructor(
     size: UInt = 0u,
@@ -255,6 +276,26 @@ public open class KoneHashResizableSet<Element> @PublishedApi internal construct
     public companion object
 }
 
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 public class KoneHashResizableReifiedSet<Element> @PublishedApi internal constructor(
     size: UInt = 0u,

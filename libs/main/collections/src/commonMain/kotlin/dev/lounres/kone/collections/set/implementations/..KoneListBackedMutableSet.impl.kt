@@ -23,6 +23,27 @@ import dev.lounres.kone.repeat
 
 
 //@Serializable(with = KoneListBackedMutableSetWithContextSerializer::class)
+
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 public open class KoneListBackedMutableSet<Element> @PublishedApi internal constructor(
     public val elementEquality: Equality<Element>,
@@ -67,6 +88,26 @@ public open class KoneListBackedMutableSet<Element> @PublishedApi internal const
     public companion object
 }
 
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 public class KoneListBackedMutableReifiedSet<Element> @PublishedApi internal constructor(
     public val elementReification: Reification<Element>,

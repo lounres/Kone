@@ -31,6 +31,26 @@ import dev.lounres.kone.contexts.invoke
 import dev.lounres.kone.relations.*
 
 
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 public open class KoneListBackedMutableMap<Key, Value> @PublishedApi internal constructor(
     public val keyEquality: Equality<Key>,
     internal val backingList: KoneMutableNoddedList<Node<Key, Value>>,
@@ -170,6 +190,26 @@ public open class KoneListBackedMutableMap<Key, Value> @PublishedApi internal co
     }
 }
 
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 public class KoneListBackedMutableReifiedMap<Key, Value> @PublishedApi internal constructor(
     public val keyReification: Reification<Key>,
     keyEquality: Equality<Key>,

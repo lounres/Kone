@@ -14,6 +14,26 @@ import dev.lounres.kone.collections.utils.last
 import kotlin.jvm.JvmInline
 
 
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 @JvmInline
 public value class KoneListBackedDeque<Element>(internal val data: KoneMutableList<Element>) : KoneDeque<Element> {
     override val size: UInt get() = data.size

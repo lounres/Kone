@@ -43,6 +43,27 @@ import dev.lounres.kone.scope
 
 
 // TODO: Add customizable list producer.
+
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 public open class KoneHashResizableMap<Key, Value> internal constructor(
     size: UInt = 0u,
     private val loadFactor: Float = 0.75f,
@@ -477,6 +498,26 @@ public open class KoneHashResizableMap<Key, Value> internal constructor(
     }
 }
 
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 public class KoneHashResizableReifiedMap<Key, Value> @PublishedApi internal constructor(
     size: UInt = 0u,
     loadFactor: Float = 0.75f,

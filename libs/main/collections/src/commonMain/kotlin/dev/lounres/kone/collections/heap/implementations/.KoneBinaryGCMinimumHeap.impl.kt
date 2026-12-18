@@ -20,6 +20,27 @@ import dev.lounres.kone.relations.lt
 
 
 // TODO: Make the implementation disposable
+
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 public class KoneBinaryGCMinimumHeap<Element, Priority> @PublishedApi internal constructor(
     internal val priorityOrder: Order<Priority>,
     @PublishedApi

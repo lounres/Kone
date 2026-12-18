@@ -17,6 +17,27 @@ import kotlin.js.JsName
 
 
 // TODO: Replace size checks, because size computation is expensive
+
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 @Serializable(with = KoneGCLinkedMeldableListSerializer::class)
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 public class KoneGCLinkedMeldableList<Element> @PublishedApi internal constructor(

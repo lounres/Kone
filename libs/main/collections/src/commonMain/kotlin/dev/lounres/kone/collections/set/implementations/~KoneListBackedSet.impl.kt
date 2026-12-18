@@ -20,6 +20,27 @@ import dev.lounres.kone.relations.Reification
 
 
 //@Serializable(with = KoneListBackedSetWithContextSerializer::class)
+
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 public open class KoneListBackedSet<Element> @PublishedApi internal constructor(
     public val elementEquality: Equality<Element>,
@@ -50,6 +71,26 @@ public open class KoneListBackedSet<Element> @PublishedApi internal constructor(
     public companion object
 }
 
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 public class KoneListBackedReifiedSet<Element> @PublishedApi internal constructor(
     public val elementReification: Reification<Element>,

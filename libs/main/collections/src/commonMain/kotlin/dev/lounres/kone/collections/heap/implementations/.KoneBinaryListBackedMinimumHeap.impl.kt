@@ -22,6 +22,26 @@ import dev.lounres.kone.relations.gt
 import dev.lounres.kone.relations.lt
 
 
+// TODO: Add implementation description.
+// TODO: Add implementation details.
+// TODO: Add operations complexity table.
+/**
+ * ???
+ *
+ * # Implementation details
+ *
+ * ???
+ *
+ * ## Time complexity of operations
+ *
+ * ???
+ *
+ * | Operation | Worst case | Average |
+ * |-----------|------------|---------|
+ * |    ???    |    ???     |   ???   |
+ *
+ * @usesMathJax
+ */
 public class KoneBinaryListBackedMinimumHeap<Element, Priority> @PublishedApi internal constructor(
     public val priorityOrder: Order<Priority>,
     data: KoneMutableList<Node<Element, Priority>>?,
