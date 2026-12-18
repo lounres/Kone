@@ -20,6 +20,10 @@ internal class KoneArrayEquality<Element>(val elementEquality: Equality<Element>
     }
 }
 
+/**
+ * Returns [Equality] instance that compares [KoneArray]s by their contents
+ * using [elementEquality] to compare corresponding elements of the contents.
+ */
 public fun <Element> Equality.Companion.defaultForKoneArray(elementEquality: Equality<Element> = Equality.defaultFor()): Equality<KoneArray<Element>> =
     KoneArrayEquality(elementEquality)
 

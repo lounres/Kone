@@ -32,6 +32,10 @@ internal class KoneMutableArrayReification<Element>(
         else reificationException()
 }
 
+/**
+ * Returns [Reification] instance that works with reification of an object as a [KoneArray]
+ * by checking if the object is [KoneArray] and each its element is reifiable by [elementReification].
+ */
 public fun <Element> Reification.Companion.defaultForKoneMutableArray(elementReification: Reification<Element>): Reification<KoneMutableArray<Element>> =
     KoneMutableArrayReification(elementReification)
 

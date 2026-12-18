@@ -22,6 +22,10 @@ internal class KoneMutableArrayHashing<Element>(val elementHashing: Hashing<Elem
     }
 }
 
+/**
+ * Returns [Hashing] instance that computes hash code of [KoneArray] by its content
+ * using [elementHashing] to compute hash code of each element of the content.
+ */
 public fun <Element> Hashing.Companion.defaultForKoneMutableArray(elementHashing: Hashing<Element> = Hashing.defaultFor()): Hashing<KoneMutableArray<Element>> =
     KoneMutableArrayHashing(elementHashing)
 
