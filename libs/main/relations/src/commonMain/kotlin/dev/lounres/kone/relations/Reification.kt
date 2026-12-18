@@ -16,6 +16,7 @@ import dev.lounres.kone.maybe.Some
 import dev.lounres.kone.registry.*
 import dev.lounres.kone.suppliedTypes.Suppliable
 import dev.lounres.kone.suppliedTypes.Supply
+import kotlinx.library.watchdog.IntentionallyOpen
 
 /**
  * Describes a context that checks if the element lays in specific domain.
@@ -25,6 +26,7 @@ import dev.lounres.kone.suppliedTypes.Supply
  * For example, it is needed for covariant sets/maps.
  * Without it, methods like `KoneSet.contains` cannot be covariant.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface Reification<out Element> : KoneContext {
     /**

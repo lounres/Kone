@@ -13,22 +13,13 @@ import dev.jamesyox.svg4kt.util.TransformBuilder
 import dev.lounres.kone.collections.set.KoneSet
 import dev.lounres.kone.collections.set.of
 import dev.lounres.kone.collections.utils.forEach
-import dev.lounres.kone.misc.canvas.KoneCanvasContextRegistry
-import dev.lounres.kone.misc.canvas.KoneCanvasController
-import dev.lounres.kone.misc.canvas.KoneCanvasControllerChildrenKey
-import dev.lounres.kone.misc.canvas.KoneCanvasData
-import dev.lounres.kone.misc.canvas.buildWithProvider
+import dev.lounres.kone.misc.canvas.*
 import dev.lounres.kone.misc.canvas.common.KoneCanvasCommonDrawer
 import dev.lounres.kone.misc.canvas.common.KoneCanvasTargetKey
 import dev.lounres.kone.misc.canvas.common.common
-import dev.lounres.kone.registry.MutableOwnedProviderRegistry
-import dev.lounres.kone.registry.RegisteredValueProvider
-import dev.lounres.kone.registry.RegistryKey
-import dev.lounres.kone.registry.cached
-import dev.lounres.kone.registry.correspondsTo
-import dev.lounres.kone.registry.equality
-import dev.lounres.kone.registry.getOrNull
-import dev.lounres.kone.registry.hashing
+import dev.lounres.kone.registry.*
+import dev.lounres.kone.relations.Equality
+import dev.lounres.kone.relations.Hashing
 
 
 public fun interface KoneCanvasSvg4ktDrawer {
@@ -144,8 +135,8 @@ public fun KoneCanvasSvg4ktDrawer.Companion.setViaCommon() {
                 KoneCanvasSvg4ktTagConsumerKey correspondsTo contextOf<TagConsumer<*>>()
                 KoneCanvasTargetKey.SetKey correspondsTo KoneSet.of(
                     KoneCanvasTargetKey<KoneCanvasSvg4ktContext>(),
-                    elementEquality = RegistryKey.equality(),
-                    elementHashing = RegistryKey.hashing(),
+                    elementEquality = Equality.defaultForRegistryKey(),
+                    elementHashing = Hashing.defaultForRegistryKey(),
                 )
                 KoneCanvasData.Key correspondsTo data
             }

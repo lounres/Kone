@@ -16,6 +16,8 @@ import dev.lounres.kone.maybe.Some
 import dev.lounres.kone.registry.*
 import dev.lounres.kone.suppliedTypes.Suppliable
 import dev.lounres.kone.suppliedTypes.Supply
+import kotlinx.library.watchdog.IntentionallyExhaustive
+import kotlinx.library.watchdog.IntentionallyOpen
 import kotlin.jvm.JvmField
 import kotlin.Comparator as KotlinStdlibComparator
 import kotlin.ranges.ClosedRange as KotlinClosedRange
@@ -30,6 +32,7 @@ import kotlin.ranges.OpenEndRange as KotlinOpenEndRange
  * @param kotlinComparisonResult The corresponding integer value for use with Kotlin's standard comparison.
  *        `1` for [LeftIsGreaterThanRight], `-1` for [LeftIsLessThanRight], `0` for [Equal].
  */
+@IntentionallyExhaustive(reason = API_DESIGN)
 public enum class ComparisonResult(@JvmField internal val kotlinComparisonResult: Int) {
     /** Indicates that the left element is greater than the right element. */
     LeftIsGreaterThanRight(1),
@@ -52,6 +55,7 @@ public enum class ComparisonResult(@JvmField internal val kotlinComparisonResult
  *
  * @param Element The type of elements for which this order context is defined.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface Order<in Element> : KoneContext {
     /**
@@ -75,6 +79,7 @@ public interface Order<in Element> : KoneContext {
  *
  * @param Element The type of elements this comparator can compare.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public fun interface Comparator<in Element> {
     /**
      * Compares [left] and [right] elements.
@@ -634,13 +639,12 @@ public fun <Element: Comparable<Element>> Comparator.Companion.defaultFor(): Com
  */
 public fun <Element> Order<Element>.asComparator(): Comparator<Element> = Comparator { left, right -> left.compareWith(right) }
 
-// FIXME: Fix this KDoc (' // @param order') when DOKKA-4566 will be fixed
 /**
  * Converts provided [Order] context receiver into [Comparator] that delegates its [Comparator.compare] operator to
  * [Order.compareTo] operator.
  *
  * @param Element The type of elements being compared.
- * // @param order The order context in which to create the comparator.
+ * @param order The order context in which to create the comparator.
  * @return A [Comparator] that uses the provided order context for comparisons.
  */
 context(order: Order<Element>)
@@ -679,8 +683,12 @@ public fun <Target, Element> Comparator.Companion.byOrdered(vararg selectors: (T
  * @param startInclusive The start of the interval (inclusive).
  * @param endInclusive The end of the interval (inclusive).
  */
-//@JvmInline
-public /*value*/ data class ClosedRange<out Element>(public val startInclusive: Element, public val endInclusive: Element)
+@WillBecomeValue
+public class ClosedRange<out Element>(public val startInclusive: Element, public val endInclusive: Element) {
+    override fun toString(): String = "[$startInclusive; $endInclusive]"
+    override fun equals(other: Any?): Boolean = other is ClosedRange<*> && other.startInclusive == startInclusive && other.endInclusive == endInclusive
+    override fun hashCode(): Int = startInclusive.hashCode() * 31 + endInclusive.hashCode()
+}
 
 /**
  * A wrapper data class that contains values [startInclusive] and [endExclusive] to be used by [OpenEndRange.contains] operator that checks
@@ -690,8 +698,12 @@ public /*value*/ data class ClosedRange<out Element>(public val startInclusive: 
  * @param startInclusive The start of the interval (inclusive).
  * @param endExclusive The end of the interval (exclusive).
  */
-//@JvmInline
-public /*value*/ data class OpenEndRange<out Element>(public val startInclusive: Element, public val endExclusive: Element)
+@WillBecomeValue
+public class OpenEndRange<out Element>(public val startInclusive: Element, public val endExclusive: Element) {
+    override fun toString(): String = "[$startInclusive; $endExclusive)"
+    override fun equals(other: Any?): Boolean = other is OpenEndRange<*> && other.startInclusive == startInclusive && other.endExclusive == endExclusive
+    override fun hashCode(): Int = startInclusive.hashCode() * 31 + endExclusive.hashCode()
+}
 
 /**
  * Creates [ClosedRange] instance to be used by [ClosedRange.contains] operator that checks if the provided value

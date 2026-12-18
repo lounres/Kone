@@ -25,7 +25,7 @@ private object RegistryKeyEquality : Equality<RegistryKey<*>> {
 /**
  * Returns [Equality] implementation that compares [RegistryKey]s the way they are compared in [Registry].
  */
-public fun RegistryKey.Companion.equality(): Equality<RegistryKey<*>> = RegistryKeyEquality
+public fun Equality.Companion.defaultForRegistryKey(): Equality<RegistryKey<*>> = RegistryKeyEquality
 
 /**
  * [Hashing] implementation that computes hashes of [RegistryKey]s the way it is done in [Registry].
@@ -37,4 +37,4 @@ private object RegistryKeyHashing : Hashing<RegistryKey<*>> {
 /**
  * Returns [Hashing] implementation that computes hashes of [RegistryKey]s the way it is done in [Registry].
  */
-public fun RegistryKey.Companion.hashing(): Hashing<RegistryKey<*>> = RegistryKeyHashing
+public fun Hashing.Companion.defaultForRegistryKey(): Hashing<RegistryKey<*>> = RegistryKeyHashing

@@ -15,6 +15,7 @@ import dev.lounres.kone.registry.MutableOwnedProviderRegistry
 import dev.lounres.kone.registry.correspondsTo
 import dev.lounres.kone.suppliedTypes.Suppliable
 import dev.lounres.kone.suppliedTypes.Supply
+import kotlinx.library.watchdog.IntentionallyOpen
 
 
 /**
@@ -30,6 +31,7 @@ import dev.lounres.kone.suppliedTypes.Supply
  *
  * @param Element The type of elements for which this equality context is defined.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface Equality<in Element> : KoneContext {
     /**
