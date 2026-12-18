@@ -10,6 +10,7 @@ import dev.lounres.kone.algebraic.util.squaringPower
 import dev.lounres.kone.contexts.KoneContextInclude
 import dev.lounres.kone.contexts.invoke
 import dev.lounres.kone.contextsKeys.GenerateKoneContextKey
+import kotlinx.library.watchdog.IntentionallyOpen
 
 
 /**
@@ -17,6 +18,7 @@ import dev.lounres.kone.contextsKeys.GenerateKoneContextKey
  *
  * @param Number The type of elements of the group.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface Semiring<Number> : CommutativeMonoid<Number> {
     // region Constants
@@ -183,6 +185,7 @@ public interface Semiring<Number> : CommutativeMonoid<Number> {
  *
  * @param Number The type of elements of the group.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface CommutativeSemiring<Number> : Semiring<Number> {
     /**
@@ -205,6 +208,7 @@ public interface CommutativeSemiring<Number> : Semiring<Number> {
  *
  * @param Number The type of elements of the extended semiring.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 public interface ExtendedSemiring<Number> : Semiring<Number> {
     // region Number-UInt operations
     /**

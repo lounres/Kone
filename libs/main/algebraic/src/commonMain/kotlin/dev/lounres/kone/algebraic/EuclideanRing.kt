@@ -8,6 +8,7 @@ package dev.lounres.kone.algebraic
 import dev.lounres.kone.contexts.KoneContextInclude
 import dev.lounres.kone.contexts.invoke
 import dev.lounres.kone.contextsKeys.GenerateKoneContextKey
+import kotlinx.library.watchdog.IntentionallyOpen
 import kotlinx.serialization.Serializable
 
 
@@ -20,10 +21,11 @@ import kotlinx.serialization.Serializable
  * @param remainder The remainder of the division.
  */
 @Serializable
-//@JvmInline // There might be a problem with the MFVC and context parameters. See KT-72538 for more.
-public /*value*/ data class EuclideanDivisionResult<Number>(public val quotient: Number, public val remainder: Number) {
-//    public operator fun component1(): Number = quotient
-//    public operator fun component2(): Number = remainder
+@WillBecomeValue
+public class EuclideanDivisionResult<Number>(public val quotient: Number, public val remainder: Number) {
+    override fun toString(): String = "EuclideanDivisionResult(quotient=$quotient, remainder=$remainder)"
+    override fun equals(other: Any?): Boolean = other is EuclideanDivisionResult<*> && quotient == other.quotient && remainder == other.remainder
+    override fun hashCode(): Int = quotient.hashCode() * 31 + remainder.hashCode()
 }
 
 /**
@@ -38,6 +40,7 @@ public /*value*/ data class EuclideanDivisionResult<Number>(public val quotient:
  *
  * @param Number The type of elements of the Euclidean semiring.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface EuclideanSemiring<Number> : CommutativeSemiring<Number> {
     /**
@@ -83,6 +86,7 @@ public interface EuclideanSemiring<Number> : CommutativeSemiring<Number> {
  *
  * @param Number The type of elements of the Euclidean semiring.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface EuclideanRing<Number> : CommutativeRing<Number>, EuclideanSemiring<Number> {
     /**

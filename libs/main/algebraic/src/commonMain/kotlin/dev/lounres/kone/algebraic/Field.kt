@@ -9,6 +9,7 @@ import dev.lounres.kone.contexts.KoneContextInclude
 import dev.lounres.kone.contexts.invoke
 import dev.lounres.kone.contexts.localContexts
 import dev.lounres.kone.contextsKeys.GenerateKoneContextKey
+import kotlinx.library.watchdog.IntentionallyOpen
 
 
 /**
@@ -16,6 +17,7 @@ import dev.lounres.kone.contextsKeys.GenerateKoneContextKey
  *
  * @param Number The type of elements of the Euclidean semiring.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface Field<Number> : CommutativeRing<Number> {
     /**

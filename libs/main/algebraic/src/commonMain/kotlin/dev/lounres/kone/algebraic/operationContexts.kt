@@ -7,6 +7,7 @@ package dev.lounres.kone.algebraic
 
 import dev.lounres.kone.contexts.KoneContext
 import dev.lounres.kone.contextsKeys.GenerateKoneContextKey
+import kotlinx.library.watchdog.IntentionallyOpen
 
 
 /**
@@ -15,6 +16,7 @@ import dev.lounres.kone.contextsKeys.GenerateKoneContextKey
  * @param Input The type of the operand.
  * @param Result The type of the result.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface UnaryPlus<in Input, out Result> : KoneContext {
     /**
@@ -56,6 +58,7 @@ public operator fun <Input, Result> Input.unaryPlus(): Result = with(unaryPlus) 
  * @param Input The type of the operand.
  * @param Result The type of the result.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface UnaryMinus<in Input, out Result> : KoneContext {
     /**
@@ -98,6 +101,7 @@ public operator fun <Input, Result> Input.unaryMinus(): Result = with(unaryMinus
  * @param Right The type of the right operand.
  * @param Result The type of the result.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface Plus<in Left, in Right, out Result> : KoneContext {
     /**
@@ -144,6 +148,7 @@ public operator fun <Left, Right, Result> Left.plus(other: Right): Result = with
  * @param Right The type of the right operand.
  * @param Result The type of the result.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface Minus<in Left, in Right, out Result> : KoneContext {
     /**
@@ -190,6 +195,7 @@ public operator fun <Left, Right, Result> Left.minus(other: Right): Result = wit
  * @param Right The type of the right operand.
  * @param Result The type of the result.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface Times<in Left, in Right, out Result> : KoneContext {
     /**
@@ -236,6 +242,7 @@ public operator fun <Left, Right, Result> Left.times(other: Right): Result = wit
  * @param Right The type of the right operand (divisor).
  * @param Result The type of the result (quotient).
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface Divide<in Left, in Right, out Result> : KoneContext {
     /**
@@ -281,6 +288,7 @@ public operator fun <Left, Right, Result> Left.div(other: Right): Result = with(
  * @param Input The type of the operand.
  * @param Result The type of the result.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface Reciprocal<in Input, out Result> : KoneContext {
     /**
@@ -323,6 +331,7 @@ public fun <Input, Result> Input.reciprocal(): Result = with(divide) { this@reci
  * @param Right The type of the right operand (divisor).
  * @param Result The type of the result (remainder).
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface Remainder<in Left, in Right, out Result> : KoneContext {
     /**
@@ -369,6 +378,7 @@ public operator fun <Left, Right, Result> Left.rem(other: Right): Result = with(
  * @param Right The type of the right operand (divisor).
  * @param Result The type of the result containing both quotient and remainder.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface DivideRemainder<in Left, in Right, out Result> : KoneContext {
     /**
@@ -415,6 +425,7 @@ public infix fun <Left, Right, Result> Left.divrem(other: Right): Result = with(
  * @param Exponent The type of the exponent.
  * @param Result The type of the result.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface Power<in Base, in Exponent, out Result> : KoneContext {
     /**

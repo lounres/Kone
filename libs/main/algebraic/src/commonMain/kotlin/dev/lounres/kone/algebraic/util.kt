@@ -17,6 +17,7 @@ import dev.lounres.kone.relations.gt
 import dev.lounres.kone.relations.leq
 import dev.lounres.kone.relations.lt
 import dev.lounres.kone.relations.neq
+import kotlinx.library.watchdog.IntentionallyExhaustive
 
 
 /**
@@ -120,6 +121,7 @@ public fun <Number> Number.isNonNegative(): Boolean = this geq monoid.zero
  *
  * @param signInt The integer representation of the sign: -1 for negative, 0 for zero, 1 for positive.
  */
+@IntentionallyExhaustive(reason = API_DESIGN)
 public enum class Sign(
     private val signInt: Int
 ) {

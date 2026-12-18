@@ -8,6 +8,7 @@ package dev.lounres.kone.algebraic
 import dev.lounres.kone.algebraic.util.doublingTimes
 import dev.lounres.kone.contexts.KoneContextInclude
 import dev.lounres.kone.contextsKeys.GenerateKoneContextKey
+import kotlinx.library.watchdog.IntentionallyOpen
 
 
 /**
@@ -15,6 +16,7 @@ import dev.lounres.kone.contextsKeys.GenerateKoneContextKey
  *
  * @param Number The type of elements of the group.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface Group<Number> : Monoid<Number> {
     // region Number-Int operations
@@ -93,6 +95,7 @@ public interface Group<Number> : Monoid<Number> {
  *
  * @param Number The type of elements of the group.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface CommutativeGroup<Number> : Group<Number>, CommutativeMonoid<Number> {
     /**

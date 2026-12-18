@@ -8,6 +8,7 @@ package dev.lounres.kone.algebraic
 import dev.lounres.kone.algebraic.util.doublingTimes
 import dev.lounres.kone.contexts.KoneContextInclude
 import dev.lounres.kone.contextsKeys.GenerateKoneContextKey
+import kotlinx.library.watchdog.IntentionallyOpen
 
 
 /**
@@ -15,6 +16,7 @@ import dev.lounres.kone.contextsKeys.GenerateKoneContextKey
  *
  * @param Number The type of elements of the monoid.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface Monoid<Number> : Semigroup<Number> {
     // region Constants
@@ -83,6 +85,7 @@ public interface Monoid<Number> : Semigroup<Number> {
  *
  * @param Number The type of elements of the commutative monoid.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface CommutativeMonoid<Number> : Monoid<Number>, CommutativeSemigroup<Number> {
     /**

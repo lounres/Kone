@@ -8,6 +8,7 @@ package dev.lounres.kone.algebraic
 import dev.lounres.kone.contexts.KoneContext
 import dev.lounres.kone.contexts.KoneContextInclude
 import dev.lounres.kone.contextsKeys.GenerateKoneContextKey
+import kotlinx.library.watchdog.IntentionallyOpen
 
 
 /**
@@ -15,6 +16,7 @@ import dev.lounres.kone.contextsKeys.GenerateKoneContextKey
  *
  * @param Number The type of elements of the semigroup.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface Semigroup<Number> : KoneContext {
     // region Number-Number operations
@@ -38,6 +40,7 @@ public interface Semigroup<Number> : KoneContext {
  *
  * @param Number The type of elements of the commutative semigroup.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface CommutativeSemigroup<Number> : Semigroup<Number> {
     /**

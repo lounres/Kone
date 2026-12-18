@@ -9,6 +9,7 @@ import dev.lounres.kone.algebraic.util.doublingTimes
 import dev.lounres.kone.contexts.KoneContextInclude
 import dev.lounres.kone.contexts.invoke
 import dev.lounres.kone.contextsKeys.GenerateKoneContextKey
+import kotlinx.library.watchdog.IntentionallyOpen
 
 
 /**
@@ -16,6 +17,7 @@ import dev.lounres.kone.contextsKeys.GenerateKoneContextKey
  *
  * @param Number The type of elements of the ring.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface Ring<Number> : Semiring<Number>, CommutativeGroup<Number> {
     // region Integers conversion
@@ -307,6 +309,7 @@ public interface Ring<Number> : Semiring<Number>, CommutativeGroup<Number> {
  *
  * @param Number The type of elements of the ring.
  */
+@IntentionallyOpen(reason = API_DESIGN)
 @GenerateKoneContextKey
 public interface CommutativeRing<Number> : Ring<Number>, CommutativeSemiring<Number> {
     /**
