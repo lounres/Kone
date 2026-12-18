@@ -12,6 +12,7 @@ import dev.lounres.kone.collections.set.KoneLinkedReifiedSet
 import dev.lounres.kone.collections.set.KoneLinkedSet
 import dev.lounres.kone.collections.set.KoneReifiedSet
 import dev.lounres.kone.collections.set.KoneSet
+import kotlin.jvm.JvmInline
 
 
 /**
@@ -106,27 +107,50 @@ public sealed interface SearchSegmentResult<out SearchTreeNode> {
      * Represents a case when the search tree is empty.
      * In that case, the object is returned.
      */
-    public data object Empty : SearchSegmentResult<Nothing>
+    public object Empty : SearchSegmentResult<Nothing> {
+        override fun toString(): String = "SearchSegmentResult.Empty"
+        override fun equals(other: Any?): Boolean = other is Empty
+    }
     /**
      * Represents a case when the priority coincides with some node's priority.
      * In that case, the class's instance with the node is returned.
      */
-    public data class Coincidence<out SearchTreeNode>(val value: SearchTreeNode) : SearchSegmentResult<SearchTreeNode>
+    @WillBecomeValue
+    public class Coincidence<out SearchTreeNode>(public val value: SearchTreeNode) : SearchSegmentResult<SearchTreeNode> {
+        override fun toString(): String = "SearchSegmentResult.Coincidence(value=$value)"
+        override fun equals(other: Any?): Boolean = other is Coincidence<*> && value == other.value
+        override fun hashCode(): Int = value.hashCode()
+    }
     /**
      * Represents a case when the priority is strictly less than the minimal priority.
      * In that case, the class's instance with the minimal noded is returned.
      */
-    public data class LessThanMinimum<out SearchTreeNode>(val minimum: SearchTreeNode) : SearchSegmentResult<SearchTreeNode>
+    @WillBecomeValue
+    public class LessThanMinimum<out SearchTreeNode>(public val minimum: SearchTreeNode) : SearchSegmentResult<SearchTreeNode> {
+        override fun toString(): String = "SearchSegmentResult.LessThanMinimum(minimum=$minimum)"
+        override fun equals(other: Any?): Boolean = other is LessThanMinimum<*> && minimum == other.minimum
+        override fun hashCode(): Int = minimum.hashCode()
+    }
     /**
      * Represents a case when the priority is strictly greater than the maximal priority.
      * In that case, the class's instance with the maximal noded is returned.
      */
-    public data class GreaterThanMaximum<out SearchTreeNode>(val maximum: SearchTreeNode) : SearchSegmentResult<SearchTreeNode>
+    @WillBecomeValue
+    public class GreaterThanMaximum<out SearchTreeNode>(public val maximum: SearchTreeNode) : SearchSegmentResult<SearchTreeNode> {
+        override fun toString(): String = "SearchSegmentResult.GreaterThanMaximum(maximum=$maximum)"
+        override fun equals(other: Any?): Boolean = other is GreaterThanMaximum<*> && maximum == other.maximum
+        override fun hashCode(): Int = maximum.hashCode()
+    }
     /**
      * Represents a case when the priority lies strictly between priorities of two neighbour nodes.
      * In that case the class's instance with the [lowerBound][Between.lowerBound] and [upperBound][Between.upperBound] nodes is returned.
      */
-    public data class Between<out SearchTreeNode>(val lowerBound: SearchTreeNode, val upperBound: SearchTreeNode) : SearchSegmentResult<SearchTreeNode>
+    @WillBecomeValue
+    public class Between<out SearchTreeNode>(public val lowerBound: SearchTreeNode, public val upperBound: SearchTreeNode) : SearchSegmentResult<SearchTreeNode> {
+        override fun toString(): String = "SearchSegmentResult.Between(lowerBound=$lowerBound, upperBound=$upperBound)"
+        override fun equals(other: Any?): Boolean = other is Between<*> && lowerBound == other.lowerBound && upperBound == other.upperBound
+        override fun hashCode(): Int = lowerBound.hashCode() * 31 + upperBound.hashCode()
+    }
 }
 
 /**
@@ -142,7 +166,7 @@ public sealed interface SearchSegmentResult<out SearchTreeNode> {
  *         then \(C_0 \leqslant P_1 \leqslant C_1 \leqslant ... \leqslant C_{n-1} \leqslant P_n \leqslant C_n\)
  *         where \(C \leqslant P\) (\(P \leqslant C\)) means that all the priorities in a subtree with root \(C\) are less (greater) or equal to \(P\).
  *
- * This interface's inheritors must have some specific structure that provides optimised search.
+ * This interface's inheritors must have some specific structure that provides optimized search.
  * Without it (or with bad time complexity like \(O(n)\)) the interface should not be used.
  *
  * @usesMathJax
