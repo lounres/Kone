@@ -32,7 +32,7 @@ internal class KoneMutableArrayReification<Element>(
         else reificationException()
 }
 
-public fun <Element> KoneMutableArray.Companion.reification(elementReification: Reification<Element>): Reification<KoneMutableArray<Element>> =
+public fun <Element> Reification.Companion.defaultForKoneMutableArray(elementReification: Reification<Element>): Reification<KoneMutableArray<Element>> =
     KoneMutableArrayReification(elementReification)
 
 internal class KoneArrayReification<Element>(
@@ -51,7 +51,7 @@ internal class KoneArrayReification<Element>(
         else reificationException()
 }
 
-public fun <Element> KoneArray.Companion.reification(elementReification: Reification<Element>): Reification<KoneArray<Element>> =
+public fun <Element> Reification.Companion.defaultForKoneArray(elementReification: Reification<Element>): Reification<KoneArray<Element>> =
     KoneArrayReification(elementReification)
 
 internal class KoneMutableBooleanArrayReification(
@@ -70,7 +70,7 @@ internal class KoneMutableBooleanArrayReification(
         else reificationException()
 }
 
-public fun KoneMutableBooleanArray.Companion.reification(elementReification: Reification<Boolean>): Reification<KoneMutableBooleanArray> =
+public fun Reification.Companion.defaultForKoneMutableBooleanArray(elementReification: Reification<Boolean>): Reification<KoneMutableBooleanArray> =
     KoneMutableBooleanArrayReification(elementReification)
 
 internal class KoneBooleanArrayReification(
@@ -89,7 +89,7 @@ internal class KoneBooleanArrayReification(
         else reificationException()
 }
 
-public fun KoneBooleanArray.Companion.reification(elementReification: Reification<Boolean>): Reification<KoneBooleanArray> =
+public fun Reification.Companion.defaultForKoneBooleanArray(elementReification: Reification<Boolean>): Reification<KoneBooleanArray> =
     KoneBooleanArrayReification(elementReification)
 
 internal class KoneMutableCharArrayReification(
@@ -108,7 +108,7 @@ internal class KoneMutableCharArrayReification(
         else reificationException()
 }
 
-public fun KoneMutableCharArray.Companion.reification(elementReification: Reification<Char>): Reification<KoneMutableCharArray> =
+public fun Reification.Companion.defaultForKoneMutableCharArray(elementReification: Reification<Char>): Reification<KoneMutableCharArray> =
     KoneMutableCharArrayReification(elementReification)
 
 internal class KoneCharArrayReification(
@@ -127,7 +127,7 @@ internal class KoneCharArrayReification(
         else reificationException()
 }
 
-public fun KoneCharArray.Companion.reification(elementReification: Reification<Char>): Reification<KoneCharArray> =
+public fun Reification.Companion.defaultForKoneCharArray(elementReification: Reification<Char>): Reification<KoneCharArray> =
     KoneCharArrayReification(elementReification)
 
 internal class KoneMutableByteArrayReification(
@@ -146,7 +146,7 @@ internal class KoneMutableByteArrayReification(
         else reificationException()
 }
 
-public fun KoneMutableByteArray.Companion.reification(elementReification: Reification<Byte>): Reification<KoneMutableByteArray> =
+public fun Reification.Companion.defaultForKoneMutableByteArray(elementReification: Reification<Byte>): Reification<KoneMutableByteArray> =
     KoneMutableByteArrayReification(elementReification)
 
 internal class KoneByteArrayReification(
@@ -165,7 +165,7 @@ internal class KoneByteArrayReification(
         else reificationException()
 }
 
-public fun KoneByteArray.Companion.reification(elementReification: Reification<Byte>): Reification<KoneByteArray> =
+public fun Reification.Companion.defaultForKoneByteArray(elementReification: Reification<Byte>): Reification<KoneByteArray> =
     KoneByteArrayReification(elementReification)
 
 internal class KoneMutableShortArrayReification(
@@ -184,7 +184,7 @@ internal class KoneMutableShortArrayReification(
         else reificationException()
 }
 
-public fun KoneMutableShortArray.Companion.reification(elementReification: Reification<Short>): Reification<KoneMutableShortArray> =
+public fun Reification.Companion.defaultForKoneMutableShortArray(elementReification: Reification<Short>): Reification<KoneMutableShortArray> =
     KoneMutableShortArrayReification(elementReification)
 
 internal class KoneShortArrayReification(
@@ -203,7 +203,7 @@ internal class KoneShortArrayReification(
         else reificationException()
 }
 
-public fun KoneShortArray.Companion.reification(elementReification: Reification<Short>): Reification<KoneShortArray> =
+public fun Reification.Companion.defaultForKoneShortArray(elementReification: Reification<Short>): Reification<KoneShortArray> =
     KoneShortArrayReification(elementReification)
 
 internal class KoneMutableIntArrayReification(
@@ -222,7 +222,7 @@ internal class KoneMutableIntArrayReification(
         else reificationException()
 }
 
-public fun KoneMutableIntArray.Companion.reification(elementReification: Reification<Int>): Reification<KoneMutableIntArray> =
+public fun Reification.Companion.defaultForKoneMutableIntArray(elementReification: Reification<Int>): Reification<KoneMutableIntArray> =
     KoneMutableIntArrayReification(elementReification)
 
 internal class KoneIntArrayReification(
@@ -241,7 +241,7 @@ internal class KoneIntArrayReification(
         else reificationException()
 }
 
-public fun KoneIntArray.Companion.reification(elementReification: Reification<Int>): Reification<KoneIntArray> =
+public fun Reification.Companion.defaultForKoneIntArray(elementReification: Reification<Int>): Reification<KoneIntArray> =
     KoneIntArrayReification(elementReification)
 
 internal class KoneMutableLongArrayReification(
@@ -260,7 +260,7 @@ internal class KoneMutableLongArrayReification(
         else reificationException()
 }
 
-public fun KoneMutableLongArray.Companion.reification(elementReification: Reification<Long>): Reification<KoneMutableLongArray> =
+public fun Reification.Companion.defaultForKoneMutableLongArray(elementReification: Reification<Long>): Reification<KoneMutableLongArray> =
     KoneMutableLongArrayReification(elementReification)
 
 internal class KoneLongArrayReification(
@@ -279,7 +279,7 @@ internal class KoneLongArrayReification(
         else reificationException()
 }
 
-public fun KoneLongArray.Companion.reification(elementReification: Reification<Long>): Reification<KoneLongArray> =
+public fun Reification.Companion.defaultForKoneLongArray(elementReification: Reification<Long>): Reification<KoneLongArray> =
     KoneLongArrayReification(elementReification)
 
 internal class KoneMutableFloatArrayReification(
@@ -298,7 +298,7 @@ internal class KoneMutableFloatArrayReification(
         else reificationException()
 }
 
-public fun KoneMutableFloatArray.Companion.reification(elementReification: Reification<Float>): Reification<KoneMutableFloatArray> =
+public fun Reification.Companion.defaultForKoneMutableFloatArray(elementReification: Reification<Float>): Reification<KoneMutableFloatArray> =
     KoneMutableFloatArrayReification(elementReification)
 
 internal class KoneFloatArrayReification(
@@ -317,7 +317,7 @@ internal class KoneFloatArrayReification(
         else reificationException()
 }
 
-public fun KoneFloatArray.Companion.reification(elementReification: Reification<Float>): Reification<KoneFloatArray> =
+public fun Reification.Companion.defaultForKoneFloatArray(elementReification: Reification<Float>): Reification<KoneFloatArray> =
     KoneFloatArrayReification(elementReification)
 
 internal class KoneMutableDoubleArrayReification(
@@ -336,7 +336,7 @@ internal class KoneMutableDoubleArrayReification(
         else reificationException()
 }
 
-public fun KoneMutableDoubleArray.Companion.reification(elementReification: Reification<Double>): Reification<KoneMutableDoubleArray> =
+public fun Reification.Companion.defaultForKoneMutableDoubleArray(elementReification: Reification<Double>): Reification<KoneMutableDoubleArray> =
     KoneMutableDoubleArrayReification(elementReification)
 
 internal class KoneDoubleArrayReification(
@@ -355,7 +355,7 @@ internal class KoneDoubleArrayReification(
         else reificationException()
 }
 
-public fun KoneDoubleArray.Companion.reification(elementReification: Reification<Double>): Reification<KoneDoubleArray> =
+public fun Reification.Companion.defaultForKoneDoubleArray(elementReification: Reification<Double>): Reification<KoneDoubleArray> =
     KoneDoubleArrayReification(elementReification)
 
 internal class KoneMutableUByteArrayReification(
@@ -374,7 +374,7 @@ internal class KoneMutableUByteArrayReification(
         else reificationException()
 }
 
-public fun KoneMutableUByteArray.Companion.reification(elementReification: Reification<UByte>): Reification<KoneMutableUByteArray> =
+public fun Reification.Companion.defaultForKoneMutableUByteArray(elementReification: Reification<UByte>): Reification<KoneMutableUByteArray> =
     KoneMutableUByteArrayReification(elementReification)
 
 internal class KoneUByteArrayReification(
@@ -393,7 +393,7 @@ internal class KoneUByteArrayReification(
         else reificationException()
 }
 
-public fun KoneUByteArray.Companion.reification(elementReification: Reification<UByte>): Reification<KoneUByteArray> =
+public fun Reification.Companion.defaultForKoneUByteArray(elementReification: Reification<UByte>): Reification<KoneUByteArray> =
     KoneUByteArrayReification(elementReification)
 
 internal class KoneMutableUShortArrayReification(
@@ -412,7 +412,7 @@ internal class KoneMutableUShortArrayReification(
         else reificationException()
 }
 
-public fun KoneMutableUShortArray.Companion.reification(elementReification: Reification<UShort>): Reification<KoneMutableUShortArray> =
+public fun Reification.Companion.defaultForKoneMutableUShortArray(elementReification: Reification<UShort>): Reification<KoneMutableUShortArray> =
     KoneMutableUShortArrayReification(elementReification)
 
 internal class KoneUShortArrayReification(
@@ -431,7 +431,7 @@ internal class KoneUShortArrayReification(
         else reificationException()
 }
 
-public fun KoneUShortArray.Companion.reification(elementReification: Reification<UShort>): Reification<KoneUShortArray> =
+public fun Reification.Companion.defaultForKoneUShortArray(elementReification: Reification<UShort>): Reification<KoneUShortArray> =
     KoneUShortArrayReification(elementReification)
 
 internal class KoneMutableUIntArrayReification(
@@ -450,7 +450,7 @@ internal class KoneMutableUIntArrayReification(
         else reificationException()
 }
 
-public fun KoneMutableUIntArray.Companion.reification(elementReification: Reification<UInt>): Reification<KoneMutableUIntArray> =
+public fun Reification.Companion.defaultForKoneMutableUIntArray(elementReification: Reification<UInt>): Reification<KoneMutableUIntArray> =
     KoneMutableUIntArrayReification(elementReification)
 
 internal class KoneUIntArrayReification(
@@ -469,7 +469,7 @@ internal class KoneUIntArrayReification(
         else reificationException()
 }
 
-public fun KoneUIntArray.Companion.reification(elementReification: Reification<UInt>): Reification<KoneUIntArray> =
+public fun Reification.Companion.defaultForKoneUIntArray(elementReification: Reification<UInt>): Reification<KoneUIntArray> =
     KoneUIntArrayReification(elementReification)
 
 internal class KoneMutableULongArrayReification(
@@ -488,7 +488,7 @@ internal class KoneMutableULongArrayReification(
         else reificationException()
 }
 
-public fun KoneMutableULongArray.Companion.reification(elementReification: Reification<ULong>): Reification<KoneMutableULongArray> =
+public fun Reification.Companion.defaultForKoneMutableULongArray(elementReification: Reification<ULong>): Reification<KoneMutableULongArray> =
     KoneMutableULongArrayReification(elementReification)
 
 internal class KoneULongArrayReification(
@@ -507,5 +507,5 @@ internal class KoneULongArrayReification(
         else reificationException()
 }
 
-public fun KoneULongArray.Companion.reification(elementReification: Reification<ULong>): Reification<KoneULongArray> =
+public fun Reification.Companion.defaultForKoneULongArray(elementReification: Reification<ULong>): Reification<KoneULongArray> =
     KoneULongArrayReification(elementReification)
