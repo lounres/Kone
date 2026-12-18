@@ -24,6 +24,16 @@ import kotlinx.library.watchdog.IntentionallyBooleanParameter
 public inline fun <reified Element> KoneMutableArray.Companion.generate(size: UInt, initializer: (index: UInt) -> Element): KoneMutableArray<Element> =
     KoneMutableArray(Array(size.toInt()) { initializer(it.toUInt()) })
 
+/**
+ * Returns a [KoneMutableArray] of elements produced by the [initializer] on indices from [indices].
+ *
+ * The size of the array is `indices.last - indices.first + 1u`;
+ * if the value is non-positive, an empty array is returned.
+ * The element with index `i` (from `0` to `size` exclusive) is `initializer(I)`
+ * where `I` is `i`-th element in [indices] (from `indices.first` to `indices.last` inclusive).
+ * All [initializer] invocations are computed consecutively on values from `indices.first` to `indices.last` inclusive
+ * in their order starting with `indices.first`.
+ */
 public inline fun <reified Element> KoneMutableArray.Companion.generate(indices: UIntRange, initializer: (index: UInt) -> Element): KoneMutableArray<Element> =
     if (indices.first > indices.last) KoneMutableArray(emptyArray())
     else KoneMutableArray(Array((indices.last - indices.first + 1u).toInt()) { initializer(it.toUInt() + indices.first) })
@@ -38,10 +48,29 @@ public inline fun <reified Element> KoneMutableArray.Companion.generate(indices:
 public inline fun <reified Element> KoneArray.Companion.generate(size: UInt, initializer: (index: UInt) -> Element): KoneArray<Element> =
     KoneArray(Array(size.toInt()) { initializer(it.toUInt()) })
 
+/**
+ * Returns a [KoneArray] of elements produced by the [initializer] on indices from [indices].
+ *
+ * The size of the array is `indices.last - indices.first + 1u`;
+ * if the value is non-positive, an empty array is returned.
+ * The element with index `i` (from `0` to `size` exclusive) is `initializer(I)`
+ * where `I` is `i`-th element in [indices] (from `indices.first` to `indices.last` inclusive).
+ * All [initializer] invocations are computed consecutively on values from `indices.first` to `indices.last` inclusive
+ * in their order starting with `indices.first`.
+ */
 public inline fun <reified Element> KoneArray.Companion.generate(indices: UIntRange, initializer: (index: UInt) -> Element): KoneArray<Element> =
     if (indices.first > indices.last) KoneArray(emptyArray())
     else KoneArray(Array((indices.last + 1u - indices.first).toInt()) { initializer(it.toUInt() + indices.first) })
 
+/**
+ * Returns a [KoneMutableArray] of provided [size] of elements induced by the [inducer].
+ *
+ * The first element (if there is one) is [initialElement].
+ * The element with index `i` (from `1` to [size] exclusive) is `inducer(i, a[i-1])`
+ * where `a[i-1]` denotes previous element in the array.
+ * All [inducer] invocations are computed consecutively on values from `1` to [size] exclusive
+ * in their order starting with `1`.
+ */
 public inline fun <reified Element> KoneMutableArray.Companion.induce(size: UInt, initialElement: Element, inducer: (index: UInt, previous: Element) -> Element): KoneMutableArray<Element> =
     if (size == 0u) KoneMutableArray(emptyArray())
     else {
@@ -49,6 +78,18 @@ public inline fun <reified Element> KoneMutableArray.Companion.induce(size: UInt
         KoneMutableArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
+/**
+ * Returns a [KoneMutableArray] of elements induced by the [inducer] on indices from [indices].
+ *
+ * The size of the array is `indices.last - indices.first + 1u`;
+ * if the value is non-positive, an empty array is returned.
+ * The first element (if there is one) is [initialElement].
+ * The element with index `i` (from `0` to `size` exclusive) is `inducer(I, a[i-1])`
+ * where `I` is `i`-th element in [indices] (from `indices.first` to `indices.last` inclusive)
+ * and `a[i-1]` denotes previous element in the array.
+ * All [inducer] invocations are computed consecutively on values from `indices.first + 1u` to `indices.last` inclusive
+ * in their order starting with `indices.first + 1u`.
+ */
 public inline fun <reified Element> KoneMutableArray.Companion.induce(indices: UIntRange, initialElement: Element, inducer: (index: UInt, previous: Element) -> Element): KoneMutableArray<Element> =
     if (indices.first > indices.last) KoneMutableArray(emptyArray())
     else {
@@ -56,6 +97,15 @@ public inline fun <reified Element> KoneMutableArray.Companion.induce(indices: U
         KoneMutableArray.generate(indices.last - indices.first + 1u) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
+/**
+ * Returns a [KoneArray] of provided [size] of elements induced by the [inducer].
+ *
+ * The first element (if there is one) is [initialElement].
+ * The element with index `i` (from `1` to [size] exclusive) is `inducer(i, a[i-1])`
+ * where `a[i-1]` denotes previous element in the array.
+ * All [inducer] invocations are computed consecutively on values from `1` to [size] exclusive
+ * in their order starting with `1`.
+ */
 public inline fun <reified Element> KoneArray.Companion.induce(size: UInt, initialElement: Element, inducer: (index: UInt, previous: Element) -> Element): KoneArray<Element> =
     if (size == 0u) KoneArray(emptyArray())
     else {
@@ -63,6 +113,18 @@ public inline fun <reified Element> KoneArray.Companion.induce(size: UInt, initi
         KoneArray.generate(size) { if (it == 0u) current else inducer(it, current).also { new -> current = new } }
     }
 
+/**
+ * Returns a [KoneArray] of elements induced by the [inducer] on indices from [indices].
+ *
+ * The size of the array is `indices.last - indices.first + 1u`;
+ * if the value is non-positive, an empty array is returned.
+ * The first element (if there is one) is [initialElement].
+ * The element with index `i` (from `0` to `size` exclusive) is `inducer(I, a[i-1])`
+ * where `I` is `i`-th element in [indices] (from `indices.first` to `indices.last` inclusive)
+ * and `a[i-1]` denotes previous element in the array.
+ * All [inducer] invocations are computed consecutively on values from `indices.first + 1u` to `indices.last` inclusive
+ * in their order starting with `indices.first + 1u`.
+ */
 public inline fun <reified Element> KoneArray.Companion.induce(indices: UIntRange, initialElement: Element, inducer: (index: UInt, previous: Element) -> Element): KoneArray<Element> =
     if (indices.first > indices.last) KoneArray(emptyArray())
     else {
@@ -70,33 +132,73 @@ public inline fun <reified Element> KoneArray.Companion.induce(indices: UIntRang
         KoneArray.generate(indices.last - indices.first + 1u) { if (it == 0u) current else inducer(it + indices.first, current).also { new -> current = new } }
     }
 
+/**
+ * Returns a [KoneMutableArray] of provided [size] filled with the [element].
+ */
 public inline fun <reified Element> KoneMutableArray.Companion.fill(size: UInt, element: Element): KoneMutableArray<Element> =
     KoneMutableArray.generate(size) { element }
 
+/**
+ * Returns a [KoneMutableArray] of size `indices.last - indices.first + 1u` filled with the [element].
+ *
+ * If the "size" is non-positive, an empty array is returned.
+ */
 public inline fun <reified Element> KoneMutableArray.Companion.fill(indices: UIntRange, element: Element): KoneMutableArray<Element> =
     KoneMutableArray.generate(indices) { element }
 
+/**
+ * Returns a [KoneArray] of provided [size] filled with the [element].
+ */
 public inline fun <reified Element> KoneArray.Companion.fill(size: UInt, element: Element): KoneArray<Element> =
     KoneArray.generate(size) { element }
 
+/**
+ * Returns a [KoneArray] of size `indices.last - indices.first + 1u` filled with the [element].
+ *
+ * If the "size" is non-positive, an empty array is returned.
+ */
 public inline fun <reified Element> KoneArray.Companion.fill(indices: UIntRange, element: Element): KoneArray<Element> =
     KoneArray.generate(indices) { element }
 
+/**
+ * Returns an empty [KoneMutableArray].
+ */
 public inline fun <reified Element> KoneMutableArray.Companion.empty(): KoneMutableArray<Element> = KoneMutableArray(emptyArray())
 
+/**
+ * Returns an empty [KoneArray].
+ */
 public inline fun <reified Element> KoneArray.Companion.empty(): KoneArray<Element> = KoneArray(emptyArray())
 
+/**
+ * Returns a [KoneMutableArray] with provided [elements].
+ */
 public inline fun <reified Element> KoneMutableArray.Companion.of(vararg elements: Element): KoneMutableArray<Element> =
     KoneMutableArray(elements as Array<Element>)
 
+/**
+ * Returns a [KoneArray] with provided [elements].
+ */
 public inline fun <reified Element> KoneArray.Companion.of(vararg elements: Element): KoneArray<Element> =
     KoneArray(elements as Array<Element>)
 
+/**
+ * Returns a [KoneMutableArray] with element from the iterable.
+ *
+ * The [KoneIterable]'s [size][KoneIterable.size] is used as a size of the new array.
+ * The content is retrieved by iterating over the iterable.
+ */
 public inline fun <reified Element> KoneIterable<Element>.toKoneMutableArray(): KoneMutableArray<Element> {
     val iterator = iterator()
     return KoneMutableArray.generate(size) { iterator.getAndMoveNext() }
 }
 
+/**
+ * Returns a [KoneArray] with element from the iterable.
+ *
+ * The [KoneIterable]'s [size][KoneIterable.size] is used as a size of the new array.
+ * The content is retrieved by iterating over the iterable.
+ */
 public inline fun <reified Element> KoneIterable<Element>.toKoneArray(): KoneArray<Element> {
     val iterator = iterator()
     return KoneArray.generate(size) { iterator.getAndMoveNext() }
