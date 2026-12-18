@@ -13,6 +13,7 @@ import dev.lounres.kone.collections.iterator.KoneLinearIterator
 import dev.lounres.kone.collections.iterator.KoneSettableLinearIterator
 import dev.lounres.kone.collections.list.KoneList
 import dev.lounres.kone.collections.list.KoneSettableList
+import kotlinx.library.watchdog.IntentionallyMutableCollection
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline
 
@@ -25,7 +26,10 @@ import kotlin.jvm.JvmInline
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @JvmInline
-public value class KoneArray<out Element>(internal val array: Array<out Element>): KoneList<Element> {
+public value class KoneArray<out Element>(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: Array<out Element>,
+): KoneList<Element> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
 
@@ -89,7 +93,10 @@ public value class KoneArray<out Element>(internal val array: Array<out Element>
  */
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @JvmInline
-public value class KoneMutableArray<Element>(internal val array: Array<Element>): KoneSettableList<Element> {
+public value class KoneMutableArray<Element>(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: Array<Element>,
+): KoneSettableList<Element> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
 
@@ -149,7 +156,10 @@ public value class KoneMutableArray<Element>(internal val array: Array<Element>)
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneBooleanArray(internal val array: BooleanArray): KoneList<Boolean> {
+public value class KoneBooleanArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: BooleanArray,
+): KoneList<Boolean> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -214,7 +224,10 @@ public value class KoneBooleanArray(internal val array: BooleanArray): KoneList<
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneMutableBooleanArray(internal val array: BooleanArray): KoneSettableList<Boolean> {
+public value class KoneMutableBooleanArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: BooleanArray,
+): KoneSettableList<Boolean> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -273,7 +286,10 @@ public value class KoneMutableBooleanArray(internal val array: BooleanArray): Ko
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneCharArray(internal val array: CharArray): KoneList<Char> {
+public value class KoneCharArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: CharArray,
+): KoneList<Char> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -338,7 +354,10 @@ public value class KoneCharArray(internal val array: CharArray): KoneList<Char> 
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneMutableCharArray(internal val array: CharArray): KoneSettableList<Char> {
+public value class KoneMutableCharArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: CharArray,
+): KoneSettableList<Char> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -397,7 +416,10 @@ public value class KoneMutableCharArray(internal val array: CharArray): KoneSett
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneByteArray(internal val array: ByteArray): KoneList<Byte> {
+public value class KoneByteArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: ByteArray,
+): KoneList<Byte> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -462,7 +484,10 @@ public value class KoneByteArray(internal val array: ByteArray): KoneList<Byte> 
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneMutableByteArray(internal val array: ByteArray): KoneSettableList<Byte> {
+public value class KoneMutableByteArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: ByteArray,
+): KoneSettableList<Byte> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -521,7 +546,10 @@ public value class KoneMutableByteArray(internal val array: ByteArray): KoneSett
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneShortArray(internal val array: ShortArray): KoneList<Short> {
+public value class KoneShortArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: ShortArray,
+): KoneList<Short> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
 
@@ -586,7 +614,10 @@ public value class KoneShortArray(internal val array: ShortArray): KoneList<Shor
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneMutableShortArray(internal val array: ShortArray): KoneSettableList<Short> {
+public value class KoneMutableShortArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: ShortArray,
+): KoneSettableList<Short> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
 
@@ -645,7 +676,10 @@ public value class KoneMutableShortArray(internal val array: ShortArray): KoneSe
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneIntArray(internal val array: IntArray): KoneList<Int> {
+public value class KoneIntArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: IntArray,
+): KoneList<Int> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -710,7 +744,10 @@ public value class KoneIntArray(internal val array: IntArray): KoneList<Int> {
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneMutableIntArray(internal val array: IntArray): KoneSettableList<Int> {
+public value class KoneMutableIntArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: IntArray,
+): KoneSettableList<Int> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -769,7 +806,10 @@ public value class KoneMutableIntArray(internal val array: IntArray): KoneSettab
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneLongArray(internal val array: LongArray): KoneList<Long> {
+public value class KoneLongArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: LongArray,
+): KoneList<Long> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -834,7 +874,10 @@ public value class KoneLongArray(internal val array: LongArray): KoneList<Long> 
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneMutableLongArray(internal val array: LongArray): KoneSettableList<Long> {
+public value class KoneMutableLongArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: LongArray,
+): KoneSettableList<Long> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -893,7 +936,10 @@ public value class KoneMutableLongArray(internal val array: LongArray): KoneSett
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneFloatArray(internal val array: FloatArray): KoneList<Float> {
+public value class KoneFloatArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: FloatArray,
+): KoneList<Float> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -958,7 +1004,10 @@ public value class KoneFloatArray(internal val array: FloatArray): KoneList<Floa
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneMutableFloatArray(internal val array: FloatArray): KoneSettableList<Float> {
+public value class KoneMutableFloatArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: FloatArray,
+): KoneSettableList<Float> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -1017,7 +1066,10 @@ public value class KoneMutableFloatArray(internal val array: FloatArray): KoneSe
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneDoubleArray(internal val array: DoubleArray): KoneList<Double> {
+public value class KoneDoubleArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: DoubleArray,
+): KoneList<Double> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -1082,7 +1134,10 @@ public value class KoneDoubleArray(internal val array: DoubleArray): KoneList<Do
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneMutableDoubleArray(internal val array: DoubleArray): KoneSettableList<Double> {
+public value class KoneMutableDoubleArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: DoubleArray,
+): KoneSettableList<Double> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -1141,7 +1196,10 @@ public value class KoneMutableDoubleArray(internal val array: DoubleArray): Kone
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneUByteArray(internal val array: UByteArray): KoneList<UByte> {
+public value class KoneUByteArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: UByteArray,
+): KoneList<UByte> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -1206,7 +1264,10 @@ public value class KoneUByteArray(internal val array: UByteArray): KoneList<UByt
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneMutableUByteArray(internal val array: UByteArray): KoneSettableList<UByte> {
+public value class KoneMutableUByteArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: UByteArray,
+): KoneSettableList<UByte> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -1265,7 +1326,10 @@ public value class KoneMutableUByteArray(internal val array: UByteArray): KoneSe
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneUShortArray(internal val array: UShortArray): KoneList<UShort> {
+public value class KoneUShortArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: UShortArray,
+): KoneList<UShort> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -1330,7 +1394,10 @@ public value class KoneUShortArray(internal val array: UShortArray): KoneList<US
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneMutableUShortArray(internal val array: UShortArray): KoneSettableList<UShort> {
+public value class KoneMutableUShortArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: UShortArray,
+): KoneSettableList<UShort> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -1389,7 +1456,10 @@ public value class KoneMutableUShortArray(internal val array: UShortArray): Kone
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneUIntArray(internal val array: UIntArray): KoneList<UInt> {
+public value class KoneUIntArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: UIntArray,
+): KoneList<UInt> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -1454,7 +1524,10 @@ public value class KoneUIntArray(internal val array: UIntArray): KoneList<UInt> 
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneMutableUIntArray(internal val array: UIntArray): KoneSettableList<UInt> {
+public value class KoneMutableUIntArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: UIntArray,
+): KoneSettableList<UInt> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -1513,7 +1586,10 @@ public value class KoneMutableUIntArray(internal val array: UIntArray): KoneSett
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneULongArray(internal val array: ULongArray): KoneList<ULong> {
+public value class KoneULongArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: ULongArray,
+): KoneList<ULong> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> E): this(Array(size.toInt()) { init(it.toUInt()) })
     
@@ -1578,7 +1654,10 @@ public value class KoneULongArray(internal val array: ULongArray): KoneList<ULon
 @OptIn(DelicateCollectionsInheritanceAPI::class)
 @Serializable
 @JvmInline
-public value class KoneMutableULongArray(internal val array: ULongArray): KoneSettableList<ULong> {
+public value class KoneMutableULongArray(
+    @IntentionallyMutableCollection(reason = API_DESIGN)
+    internal val array: ULongArray,
+): KoneSettableList<ULong> {
     // FIXME: KT-30915
 //    public constructor(size: UInt, init: (UInt) -> ULong): this(ULongArray(size.toInt()) { init(it.toUInt()) })
     
