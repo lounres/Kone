@@ -9,6 +9,75 @@ import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.list.*
 
 
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
+public interface KoneListFactory {
+    public fun <Element> empty(): KoneList<Element>
+    public fun <Element> prepareFor(size: UInt): ElementsAcceptor<Element>
+
+    @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
+    public interface ElementsAcceptor<Element> {
+        public val elementsNumber: UInt
+        public fun accept(element: Element)
+        public fun submit(): KoneList<Element>
+    }
+}
+
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
+public interface KoneSettableListFactory : KoneListFactory {
+    override fun <Element> empty(): KoneSettableList<Element>
+    override fun <Element> prepareFor(size: UInt): ElementsAcceptor<Element>
+
+    @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
+    public interface ElementsAcceptor<Element> : KoneListFactory.ElementsAcceptor<Element> {
+        override val elementsNumber: UInt
+        override fun accept(element: Element)
+        override fun submit(): KoneSettableList<Element>
+    }
+}
+
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
+public interface KoneResizableMutableListFactory : KoneSettableListFactory {
+    override fun <Element> empty(): KoneMutableList<Element>
+    override fun <Element> prepareFor(size: UInt): ElementsAcceptor<Element>
+
+    @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
+    public interface ElementsAcceptor<Element> : KoneSettableListFactory.ElementsAcceptor<Element> {
+        override val elementsNumber: UInt
+        override fun accept(element: Element)
+        override fun submit(): KoneMutableList<Element>
+    }
+}
+
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
+public interface KoneGrowableMutableListFactory : KoneSettableListFactory {
+    override fun <Element> empty(): KoneGrowableMutableList<Element>
+    public fun <Element> empty(initialCapacity: UInt): KoneMutableList<Element>
+    override fun <Element> prepareFor(size: UInt): ElementsAcceptor<Element>
+    public fun <Element> prepareFor(initialCapacity: UInt, size: UInt): ElementsAcceptor<Element>
+
+    @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
+    public interface ElementsAcceptor<Element> : KoneSettableListFactory.ElementsAcceptor<Element> {
+        override val elementsNumber: UInt
+        override fun accept(element: Element)
+        override fun submit(): KoneGrowableMutableList<Element>
+    }
+}
+
+@SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
+public interface KoneFixedCapacityMutableListFactory : KoneSettableListFactory {
+    override fun <Element> empty(): KoneMutableList<Element>
+    public fun <Element> empty(initialCapacity: UInt): KoneMutableList<Element>
+    override fun <Element> prepareFor(size: UInt): ElementsAcceptor<Element>
+    public fun <Element> prepareFor(initialCapacity: UInt, size: UInt): ElementsAcceptor<Element>
+
+    @SubclassOptInRequired(DelicateCollectionsInheritanceAPI::class)
+    public interface ElementsAcceptor<Element> : KoneSettableListFactory.ElementsAcceptor<Element> {
+        override val elementsNumber: UInt
+        override fun accept(element: Element)
+        override fun submit(): KoneMutableList<Element>
+    }
+}
+
 /**
  * Represents a companion object (not in the Kotlin meaning but in common one) of [KoneList] inheritor type
  * that abstract API of this type of lists creation.

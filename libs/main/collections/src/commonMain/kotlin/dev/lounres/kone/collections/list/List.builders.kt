@@ -14,6 +14,8 @@ import dev.lounres.kone.collections.array.KoneMutableArray
 import dev.lounres.kone.collections.iterable.KoneIterable
 import dev.lounres.kone.collections.iterator.KoneIterator
 import dev.lounres.kone.collections.iterator.getAndMoveNext
+import dev.lounres.kone.collections.list.contexts.KoneListFactory
+import dev.lounres.kone.collections.list.contexts.KoneSettableListFactory
 import dev.lounres.kone.collections.list.empty.KoneEmptySettableNoddedList
 import dev.lounres.kone.collections.list.implementations.*
 import dev.lounres.kone.collections.list.singleton.KoneSingletonSettableList
@@ -24,6 +26,92 @@ import dev.lounres.kone.collections.utils.toOptimizedNoddedList
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 
+
+// TODO: Should 'generate'/'induce'/etc. on 'indices: UIntRange' be replaced with just contextual map?
+
+public inline fun <Element> KoneListFactory.generate(size: UInt, initializer: (index: UInt) -> Element): KoneList<Element> =
+    if (size == 0u) empty()
+    else prepareFor<Element>(size = size)
+        .apply { for (i in 0u ..< size) accept(initializer(i)) }
+        .submit()
+
+public inline fun <Element> KoneListFactory.generate(indices: UIntRange, initializer: (index: UInt) -> Element): KoneList<Element> =
+    if (indices.first > indices.last) empty()
+    else prepareFor<Element>(size = indices.last - indices.first + 1u)
+        .apply { for (i in indices) accept(initializer(i)) }
+        .submit()
+
+public inline fun <Element> KoneSettableListFactory.generate(size: UInt, initializer: (index: UInt) -> Element): KoneSettableList<Element> =
+    if (size == 0u) empty()
+    else prepareFor<Element>(size = size)
+        .apply { for (i in 0u ..< size) accept(initializer(i)) }
+        .submit()
+
+public inline fun <Element> KoneSettableListFactory.generate(indices: UIntRange, initializer: (index: UInt) -> Element): KoneSettableList<Element> =
+    if (indices.first > indices.last) empty()
+    else prepareFor<Element>(size = indices.last - indices.first + 1u)
+        .apply { for (i in indices) accept(initializer(i)) }
+        .submit()
+
+// FIXME: Continue me!!!
+
+public inline fun <Element> KoneListFactory.induce(size: UInt, initialElement: Element, initializer: (index: UInt, previous: Element) -> Element): KoneList<Element> =
+    if (size == 0u) empty()
+    else prepareFor<Element>(size = size)
+        .apply {
+            var current = initialElement
+            for (i in 0u ..< size)
+                accept(if (i == 0u) initialElement else initializer(i, current).also { new -> current = new })
+        }
+        .submit()
+
+public inline fun <Element> KoneListFactory.induce(indices: UIntRange, initialElement: Element, initializer: (index: UInt, previous: Element) -> Element): KoneList<Element> =
+    if (indices.first > indices.last) empty()
+    else prepareFor<Element>(size = indices.last - indices.first + 1u)
+        .apply {
+            var current = initialElement
+            for (i in indices)
+                accept(if (i == indices.first) initialElement else initializer(i, current).also { new -> current = new })
+        }
+        .submit()
+
+public inline fun <Element> KoneSettableListFactory.induce(size: UInt, initialElement: Element, initializer: (index: UInt, previous: Element) -> Element): KoneSettableList<Element> =
+    if (size == 0u) empty()
+    else prepareFor<Element>(size = size)
+        .apply {
+            var current = initialElement
+            for (i in 0u ..< size)
+                accept(if (i == 0u) initialElement else initializer(i, current).also { new -> current = new })
+        }
+        .submit()
+
+public inline fun <Element> KoneSettableListFactory.induce(indices: UIntRange, initialElement: Element, initializer: (index: UInt, previous: Element) -> Element): KoneSettableList<Element> =
+    if (indices.first > indices.last) empty()
+    else prepareFor<Element>(size = indices.last - indices.first + 1u)
+        .apply {
+            var current = initialElement
+            for (i in indices)
+                accept(if (i == indices.first) initialElement else initializer(i, current).also { new -> current = new })
+        }
+        .submit()
+
+// FIXME: Continue me!!!
+
+public fun <Element> KoneListFactory.fill(size: UInt, element: Element): KoneList<Element> =
+    if (size == 0u) empty()
+    else prepareFor<Element>(size = size)
+        .apply { for (_ in 0u ..< size) accept(element) }
+        .submit()
+
+public fun <Element> KoneSettableListFactory.fill(size: UInt, element: Element): KoneSettableList<Element> =
+    if (size == 0u) empty()
+    else prepareFor<Element>(size = size)
+        .apply { for (_ in 0u ..< size) accept(element) }
+        .submit()
+
+// FIXME: Continue me!!!
+
+// ==================================================== OLD BUILDERS NEXT =============================================
 
 // TODO: Add builders for nodded lists
 

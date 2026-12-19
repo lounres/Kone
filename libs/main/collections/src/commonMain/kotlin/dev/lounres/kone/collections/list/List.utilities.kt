@@ -175,14 +175,14 @@ public fun <Element> KoneMutableList<Element>.remove(element: Element) {
 /**
  * Iterates over the collection and retains only the elements matching the [predicate].
  */
-public inline fun <Element> KoneMutableList<Element>.retainAllThatIndexed(predicate: (index: UInt, element: Element) -> Boolean) {
-    removeAllThatIndexed { index, element -> !predicate(index, element) }
+public inline fun <Element> KoneMutableList<Element>.retainAllThat(predicate: (element: Element) -> Boolean) {
+    removeAllThat { element -> !predicate(element) }
 }
 /**
  * Iterates over the collection and retains only the elements matching the [predicate].
  */
-public inline fun <Element> KoneMutableList<Element>.retainAllThat(predicate: (element: Element) -> Boolean) {
-    removeAllThat { element -> !predicate(element) }
+public inline fun <Element> KoneMutableList<Element>.retainAllThatIndexed(predicate: (index: UInt, element: Element) -> Boolean) {
+    removeAllThatIndexed { index, element -> !predicate(index, element) }
 }
 
 /**
