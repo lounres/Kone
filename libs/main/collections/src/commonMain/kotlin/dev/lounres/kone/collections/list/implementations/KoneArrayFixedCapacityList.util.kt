@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.list.implementations
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.array.KoneMutableArray
 import dev.lounres.kone.collections.array.generate
 import dev.lounres.kone.collections.iterable.serializers.KoneIterableSerializerTemplate
@@ -84,6 +85,7 @@ public inline fun <Element> KoneArrayFixedCapacityList.Companion.induce(capacity
 /**
  * Producer of [KoneArrayFixedCapacityList].
  */
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 internal object KoneArrayFixedCapacityListProducer : KoneFixedCapacityMutableListProducer {
     override fun <Element> produce(capacity: UInt): KoneArrayFixedCapacityList<Element> = KoneArrayFixedCapacityList(capacity)
     override fun <Element> produceBy(initialCapacity: UInt, number: UInt, builder: (UInt) -> Element): KoneMutableList<Element> =

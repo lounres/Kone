@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.heap.implementations
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.accessExtremumOfEmptyHeapException
 import dev.lounres.kone.collections.array.KoneMutableArray
 import dev.lounres.kone.collections.array.generate
@@ -41,6 +42,7 @@ import dev.lounres.kone.scope
  *
  * @usesMathJax
  */
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 public class KoneFibonacciGCMinimumHeap<Element, Priority> @PublishedApi internal constructor(
     internal val priorityOrder: Order<Priority>,
     numberOfChildren: UInt,

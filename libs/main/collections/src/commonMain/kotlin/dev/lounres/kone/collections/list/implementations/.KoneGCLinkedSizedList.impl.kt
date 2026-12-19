@@ -488,6 +488,7 @@ public class KoneGCLinkedSizedList<Element> @PublishedApi internal constructor(
         override fun toString(): String = "${super.toString()}[next node = $nextNode, next index = $_nextIndex]"
     }
     
+    @OptIn(DelicateSeveralElementsInserterAPI::class)
     internal class SeveralElementsInserter<Element>(
         private val list: KoneGCLinkedSizedList<Element>,
         private var currentNode: Node<Element>?,
@@ -510,6 +511,7 @@ public class KoneGCLinkedSizedList<Element> @PublishedApi internal constructor(
         }
     }
     
+    @OptIn(DelicateBulkElementsRemoverAPI::class)
     internal class BulkElementsRemover<Element>(
         private val list: KoneGCLinkedSizedList<Element>,
     ) : KoneBulkElementsRemover<Element> {

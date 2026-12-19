@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.list.implementations
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.array.KoneMutableArray
 import dev.lounres.kone.collections.array.generate
 import dev.lounres.kone.collections.iterable.serializers.KoneIterableSerializerTemplate
@@ -54,6 +55,7 @@ public inline fun <Element> KoneArrayFixedCapacityNoddedList.Companion.generate(
 /**
  * Producer of [KoneArrayFixedCapacityNoddedList].
  */
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 internal object KoneArrayFixedCapacityNoddedListProducer : KoneFixedCapacityMutableNoddedListProducer {
     override fun <Element> produce(capacity: UInt): KoneArrayFixedCapacityNoddedList<Element> =
         KoneArrayFixedCapacityNoddedList(capacity)

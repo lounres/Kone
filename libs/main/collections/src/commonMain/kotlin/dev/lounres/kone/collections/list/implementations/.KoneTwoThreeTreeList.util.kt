@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.list.implementations
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.array.KoneArray
 import dev.lounres.kone.collections.array.generate
 import dev.lounres.kone.collections.iterable.serializers.KoneIterableSerializerTemplate
@@ -50,6 +51,7 @@ public inline fun <Element> KoneTwoThreeTreeList.Companion.induce(size: UInt, in
 public inline fun <Element> KoneTwoThreeTreeList.Companion.induce(indices: UIntRange, initialElement: Element, inducer: (index: UInt, previous: Element) -> Element): KoneTwoThreeTreeList<Element> =
     KoneTwoThreeTreeList(KoneArraySettableList.induce(indices, initialElement, inducer))
 
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 internal object KoneTwoThreeTreeListProducer : KoneResizableMutableNoddedListProducer {
     override fun <Element> produce(): KoneTwoThreeTreeList<Element> = KoneTwoThreeTreeList()
     override fun <Element> produceBy(number: UInt, builder: (UInt) -> Element): KoneTwoThreeTreeList<Element> =

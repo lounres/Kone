@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.interop
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.array.*
 import dev.lounres.kone.collections.iterator.KoneIterator
 import dev.lounres.kone.collections.list.*
@@ -399,6 +400,7 @@ public fun <Element> Collection<Element>.toKoneList(): KoneList<Element> =
 
 // region Wrappers
 
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 private class IteratorAsKoneIteratorWrapper<Element>(
     private val source: Iterator<Element>,
 ) : KoneIterator<Element> {

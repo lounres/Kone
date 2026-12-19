@@ -5,11 +5,13 @@
 
 package dev.lounres.kone.collections.iterator.empty
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.iterator.KoneSettableLinearIterator
 import dev.lounres.kone.collections.noNextElementInIteratorException
 import dev.lounres.kone.collections.noPreviousElementInIteratorException
 
 
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 internal object KoneEmptySettableLinearIterator: KoneSettableLinearIterator<Nothing> {
     override fun hasNext(): Boolean = false
     override fun getNext(): Nothing = noNextElementInIteratorException()

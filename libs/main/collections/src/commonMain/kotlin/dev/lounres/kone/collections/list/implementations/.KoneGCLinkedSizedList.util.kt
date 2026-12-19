@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.list.implementations
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.disposedInstanceException
 import dev.lounres.kone.collections.iterable.serializers.KoneIterableSerializerTemplate
 import dev.lounres.kone.collections.list.KoneMutableNoddedList
@@ -76,6 +77,7 @@ public inline fun <Element> KoneGCLinkedSizedList.Companion.induce(indices: UInt
     return result
 }
 
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 internal object KoneGCLinkedSizedListProducer : KoneResizableMutableNoddedListProducer {
     override fun <Element> produce(): KoneGCLinkedSizedList<Element> = KoneGCLinkedSizedList()
     override fun <Element> produceBy(number: UInt, builder: (UInt) -> Element): KoneMutableNoddedList<Element> = KoneGCLinkedSizedList.generate(number, builder)

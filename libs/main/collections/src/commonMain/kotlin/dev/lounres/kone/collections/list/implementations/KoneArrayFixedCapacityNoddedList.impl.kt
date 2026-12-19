@@ -358,6 +358,7 @@ public class KoneArrayFixedCapacityNoddedList<Element> @PublishedApi internal co
         override fun toString(): String = "${super.toString()}[current index = $currentIndex]"
     }
     
+    @OptIn(DelicateSeveralElementsInserterAPI::class)
     internal class SeveralElementsInserter<Element>(
         val list: KoneArrayFixedCapacityNoddedList<Element>,
         var currentListIndex: UInt,
@@ -378,6 +379,7 @@ public class KoneArrayFixedCapacityNoddedList<Element> @PublishedApi internal co
         }
     }
     
+    @OptIn(DelicateBulkElementsRemoverAPI::class)
     internal class BulkElementsRemover<Element>(
         val list: KoneArrayFixedCapacityNoddedList<Element>,
     ) : KoneBulkElementsRemover<Element> {

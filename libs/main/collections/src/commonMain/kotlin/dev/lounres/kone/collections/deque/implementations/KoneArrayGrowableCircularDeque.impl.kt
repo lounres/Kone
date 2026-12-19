@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.deque.implementations
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.Disposable
 import dev.lounres.kone.collections.array.KoneMutableArray
 import dev.lounres.kone.collections.array.generate
@@ -14,7 +15,6 @@ import dev.lounres.kone.collections.emptyDequeAccessException
 import dev.lounres.kone.collections.implementations.MAX_CAPACITY
 import dev.lounres.kone.collections.implementations.powerOf2ArraySizeGreaterOrEqualTo
 import dev.lounres.kone.repeat
-import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 
 
 // TODO: Add implementation description.
@@ -37,7 +37,7 @@ import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
  *
  * @usesMathJax
  */
-@IntentionallyWithoutEqualsHashCodeOrToString(reason = API_DESIGN)
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 @Suppress("UNCHECKED_CAST")
 public class KoneArrayGrowableCircularDeque<Element> internal constructor(
     size: UInt,
@@ -162,5 +162,16 @@ public class KoneArrayGrowableCircularDeque<Element> internal constructor(
             start = if (start == sizeUpperBound - 1u) 0u else start + 1u
         }
         size = 0u
+    }
+    
+    // TODO: Override 'toString', 'equals', and 'hashCode'
+    override fun toString(): String {
+        return super.toString()
+    }
+    override fun equals(other: Any?): Boolean {
+        return super.equals(other)
+    }
+    override fun hashCode(): Int {
+        return super.hashCode()
     }
 }

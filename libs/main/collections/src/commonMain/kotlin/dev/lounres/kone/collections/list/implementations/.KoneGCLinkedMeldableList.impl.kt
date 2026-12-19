@@ -481,6 +481,7 @@ public class KoneGCLinkedMeldableList<Element> @PublishedApi internal constructo
         override fun toString(): String = "${super.toString()}[next node = $nextNode, previous node = $previousNode, next index = $_nextIndex]"
     }
     
+    @OptIn(DelicateSeveralElementsInserterAPI::class)
     internal class SeveralElementsInserter<Element>(
         private val list: KoneGCLinkedMeldableList<Element>,
         private var currentNode: Node<Element>?,
@@ -499,6 +500,7 @@ public class KoneGCLinkedMeldableList<Element> @PublishedApi internal constructo
         override fun close() {}
     }
     
+    @OptIn(DelicateBulkElementsRemoverAPI::class)
     internal class BulkElementsRemover<Element>(
         list: KoneGCLinkedMeldableList<Element>,
     ) : KoneBulkElementsRemover<Element> {

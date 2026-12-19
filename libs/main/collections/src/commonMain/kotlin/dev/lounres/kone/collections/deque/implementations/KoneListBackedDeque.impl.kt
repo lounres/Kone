@@ -5,6 +5,7 @@
 
 package dev.lounres.kone.collections.deque.implementations
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.deque.KoneDeque
 import dev.lounres.kone.collections.emptyDequeAccessException
 import dev.lounres.kone.collections.list.KoneMutableList
@@ -34,6 +35,7 @@ import kotlin.jvm.JvmInline
  *
  * @usesMathJax
  */
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 @JvmInline
 public value class KoneListBackedDeque<Element>(internal val data: KoneMutableList<Element>) : KoneDeque<Element> {
     override val size: UInt get() = data.size
@@ -57,4 +59,15 @@ public value class KoneListBackedDeque<Element>(internal val data: KoneMutableLi
     override fun removeAll() {
         data.removeAll()
     }
+    
+    // TODO: Override 'toString', 'equals', and 'hashCode'
+//    override fun toString(): String {
+//        return super.toString()
+//    }
+//    override fun equals(other: Any?): Boolean {
+//        return super.equals(other)
+//    }
+//    override fun hashCode(): Int {
+//        return super.hashCode()
+//    }
 }

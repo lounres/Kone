@@ -5,11 +5,13 @@
 
 package dev.lounres.kone.collections.iterable.empty
 
+import dev.lounres.kone.collections.DelicateCollectionsInheritanceAPI
 import dev.lounres.kone.collections.iterable.KoneLinearIterable
 import dev.lounres.kone.collections.iterator.KoneLinearIterator
 import dev.lounres.kone.collections.iterator.empty.KoneEmptySettableLinearIterator
 
 
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 internal open class KoneEmptySettableLinearIterableTemplate<out Element> : KoneLinearIterable<Element> {
     override val size: UInt get() = 0u
     override fun iterator(): KoneLinearIterator<Element> = KoneEmptySettableLinearIterator

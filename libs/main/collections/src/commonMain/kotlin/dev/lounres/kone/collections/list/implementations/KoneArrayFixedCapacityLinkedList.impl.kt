@@ -405,6 +405,7 @@ public class KoneArrayFixedCapacityLinkedList<Element> internal constructor(
         override fun toString(): String = "${super.toString()}[current index = $currentIndex, actual current index = $actualCurrentIndex]"
     }
     
+    @OptIn(DelicateSeveralElementsInserterAPI::class)
     internal object ZeroElementsInserter : KoneSeveralElementsInserter<Any?> {
         override val newElementsNumber: UInt get() = 0u
         override fun insert(element: Any?) {
@@ -413,6 +414,7 @@ public class KoneArrayFixedCapacityLinkedList<Element> internal constructor(
         override fun close() {}
     }
     
+    @OptIn(DelicateSeveralElementsInserterAPI::class)
     internal class EndAppendingSeveralElementsInserter<Element>(
         private val list: KoneArrayFixedCapacityLinkedList<Element>,
         override val newElementsNumber: UInt,
@@ -430,6 +432,7 @@ public class KoneArrayFixedCapacityLinkedList<Element> internal constructor(
         }
     }
     
+    @OptIn(DelicateSeveralElementsInserterAPI::class)
     internal class InsideSeveralElementsInserter<Element>(
         private val list: KoneArrayFixedCapacityLinkedList<Element>,
         private val index: UInt,
@@ -463,6 +466,7 @@ public class KoneArrayFixedCapacityLinkedList<Element> internal constructor(
         }
     }
     
+    @OptIn(DelicateBulkElementsRemoverAPI::class)
     internal class BulkElementsRemover<Element>(
         private val list: KoneArrayFixedCapacityLinkedList<Element>,
     ) : KoneBulkElementsRemover<Element> {

@@ -262,6 +262,7 @@ public class KoneArrayFixedCapacityList<Element> @PublishedApi internal construc
         override fun toString(): String = "${super.toString()}[current index = $currentIndex]"
     }
     
+    @OptIn(DelicateSeveralElementsInserterAPI::class)
     internal class SeveralElementsInserter<Element>(
         val list: KoneArrayFixedCapacityList<Element>,
         var currentListIndex: UInt,
@@ -281,6 +282,7 @@ public class KoneArrayFixedCapacityList<Element> @PublishedApi internal construc
         }
     }
     
+    @OptIn(DelicateBulkElementsRemoverAPI::class)
     internal class BulkElementsRemover<Element>(
         val list: KoneArrayFixedCapacityList<Element>,
     ) : KoneBulkElementsRemover<Element> {
