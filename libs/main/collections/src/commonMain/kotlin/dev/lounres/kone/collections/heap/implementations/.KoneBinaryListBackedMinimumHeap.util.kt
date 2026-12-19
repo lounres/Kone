@@ -15,6 +15,11 @@ import dev.lounres.kone.relations.Order
 import kotlinx.library.watchdog.IntentionallyInconsistentParameterOrder
 
 
+/**
+ * Instantiates [KoneBinaryListBackedMinimumHeap] with provided [priorityOrder].
+ *
+ * [KoneArrayResizableList] is used as a backing list.
+ */
 public fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     priorityOrder: Order<Priority>,
 ): KoneBinaryListBackedMinimumHeap<Element, Priority> =
@@ -23,6 +28,19 @@ public fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
         data = KoneArrayResizableList(),
     )
 
+/**
+ * Instantiates [KoneBinaryListBackedMinimumHeap] with provided [priorityOrder] of provided [size]
+ * filling it with elements provided by [elementInitializer]
+ * and corresponding priorities provided by [priorityInitializer].
+ *
+ * "`i`-th" element-priority pair of the heap is constructed
+ * by calling both [elementInitializer] and [priorityInitializer] on the `i`.
+ * Actual history of [elementInitializer] and [priorityInitializer] calls is the following one:
+ * `priorityInitializer(0)`, `elementInitializer(0)`, `priorityInitializer(1)`, `elementInitializer(1)`,
+ * ..., `priorityInitializer(size - 1u)`, `elementInitializer(size - 1u)`.
+ *
+ * [KoneArrayResizableList] is used as a backing list.
+ */
 public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     priorityOrder: Order<Priority>,
     size: UInt,
@@ -46,6 +64,17 @@ public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     return result
 }
 
+/**
+ * Instantiates [KoneBinaryListBackedMinimumHeap] with provided [priorityOrder] of provided [size]
+ * filling it with elements-priorities pairs provided by [heapEntryInitializer].
+ *
+ * "`i`-th" element-priority pair of the heap is constructed
+ * by calling [heapEntryInitializer] on the `i`.
+ * Actual history of [heapEntryInitializer] calls is the following one:
+ * `heapEntryInitializer(0)`, `heapEntryInitializer(1)`, ..., `heapEntryInitializer(size - 1u)`.
+ *
+ * [KoneArrayResizableList] is used as a backing list.
+ */
 public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     priorityOrder: Order<Priority>,
     size: UInt,
@@ -71,6 +100,10 @@ public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     return result
 }
 
+/**
+ * Instantiates [KoneBinaryListBackedMinimumHeap] with provided [priorityOrder]
+ * which is backed by list produced by [listProducer].
+ */
 public fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     priorityOrder: Order<Priority>,
     listProducer: KoneResizableMutableListProducer,
@@ -80,6 +113,20 @@ public fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
         data = listProducer.produce(),
     )
 
+/**
+ * Instantiates [KoneBinaryListBackedMinimumHeap] with provided [priorityOrder] of provided [size]
+ * filling it with elements provided by [elementInitializer]
+ * and corresponding priorities provided by [priorityInitializer]
+ * and which is backed by list produced by [listProducer].
+ *
+ * "`i`-th" element-priority pair of the heap is constructed
+ * by calling both [elementInitializer] and [priorityInitializer] on the `i`.
+ * Actual history of [elementInitializer] and [priorityInitializer] calls is the following one:
+ * `priorityInitializer(0)`, `elementInitializer(0)`, `priorityInitializer(1)`, `elementInitializer(1)`,
+ * ..., `priorityInitializer(size - 1u)`, `elementInitializer(size - 1u)`.
+ *
+ * [KoneArrayResizableList] is used as a backing list.
+ */
 public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     priorityOrder: Order<Priority>,
     listProducer: KoneResizableMutableListProducer,
@@ -104,6 +151,18 @@ public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     return result
 }
 
+/**
+ * Instantiates [KoneBinaryListBackedMinimumHeap] with provided [priorityOrder] of provided [size]
+ * filling it with elements-priorities pairs provided by [heapEntryInitializer]
+ * and which is backed by list produced by [listProducer].
+ *
+ * "`i`-th" element-priority pair of the heap is constructed
+ * by calling [heapEntryInitializer] on the `i`.
+ * Actual history of [heapEntryInitializer] calls is the following one:
+ * `heapEntryInitializer(0)`, `heapEntryInitializer(1)`, ..., `heapEntryInitializer(size - 1u)`.
+ *
+ * [KoneArrayResizableList] is used as a backing list.
+ */
 public inline fun <Element, Priority> KoneBinaryListBackedMinimumHeap(
     priorityOrder: Order<Priority>,
     listProducer: KoneResizableMutableListProducer,

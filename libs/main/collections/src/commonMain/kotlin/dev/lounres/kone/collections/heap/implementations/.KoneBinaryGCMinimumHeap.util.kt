@@ -9,6 +9,9 @@ import dev.lounres.kone.collections.heap.HeapEntry
 import dev.lounres.kone.relations.Order
 
 
+/**
+ * Instantiates [KoneBinaryGCMinimumHeap] with provided [priorityOrder].
+ */
 public fun <Element, Priority> KoneBinaryGCMinimumHeap(priorityOrder: Order<Priority>): KoneBinaryGCMinimumHeap<Element, Priority> =
     KoneBinaryGCMinimumHeap(
         priorityOrder = priorityOrder,
@@ -16,6 +19,17 @@ public fun <Element, Priority> KoneBinaryGCMinimumHeap(priorityOrder: Order<Prio
         lastHolder = null,
     )
 
+/**
+ * Instantiates [KoneBinaryGCMinimumHeap] with provided [priorityOrder] of provided [size]
+ * filling it with elements provided by [elementInitializer]
+ * and corresponding priorities provided by [priorityInitializer].
+ *
+ * "`i`-th" element-priority pair of the heap is constructed
+ * by calling both [elementInitializer] and [priorityInitializer] on the `i`.
+ * Actual history of [elementInitializer] and [priorityInitializer] calls is the following one:
+ * `priorityInitializer(0)`, `elementInitializer(0)`, `priorityInitializer(1)`, `elementInitializer(1)`,
+ * ..., `priorityInitializer(size - 1u)`, `elementInitializer(size - 1u)`.
+ */
 public inline fun <Element, Priority> KoneBinaryGCMinimumHeap(
     priorityOrder: Order<Priority>,
     size: UInt,
@@ -77,6 +91,15 @@ public inline fun <Element, Priority> KoneBinaryGCMinimumHeap(
     return result
 }
 
+/**
+ * Instantiates [KoneBinaryGCMinimumHeap] with provided [priorityOrder] of provided [size]
+ * filling it with elements-priorities pairs provided by [heapEntryInitializer].
+ *
+ * "`i`-th" element-priority pair of the heap is constructed
+ * by calling [heapEntryInitializer] on the `i`.
+ * Actual history of [heapEntryInitializer] calls is the following one:
+ * `heapEntryInitializer(0)`, `heapEntryInitializer(1)`, ..., `heapEntryInitializer(size - 1u)`.
+ */
 public inline fun <Element, Priority> KoneBinaryGCMinimumHeap(
     priorityOrder: Order<Priority>,
     size: UInt,

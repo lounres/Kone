@@ -42,6 +42,7 @@ import dev.lounres.kone.relations.lt
  *
  * @usesMathJax
  */
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 public class KoneBinaryListBackedMinimumHeap<Element, Priority> @PublishedApi internal constructor(
     public val priorityOrder: Order<Priority>,
     data: KoneMutableList<Node<Element, Priority>>?,

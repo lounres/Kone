@@ -30,12 +30,24 @@ public fun MinimumHeap<*, *>.isNotEmpty(): Boolean = !isEmpty()
  * Checks if the heap is not empty.
  */
 public fun MaximumHeap<*, *>.isNotEmpty(): Boolean = !isEmpty()
+/**
+ * Creates and returns reified set that consists of nodes of that heap (at the moment).
+ *
+ * Because there is exactly one instance of heap node corresponding to each entry in the heap,
+ * the collection is a reified set which equality is the absolute equality.
+ */
 public val <Element, Priority> MinimumHeap<Element, Priority>.nodes: KoneReifiedSet<HeapNode<Element, Priority>>
     get() = nodesView.toKoneReifiedSet(
         elementReification = Reification.defaultFor(),
         elementEquality = Equality.absoluteFor(),
         elementHashing = Hashing.defaultFor(),
     )
+/**
+ * Creates and returns reified set that consists of nodes of that heap (at the moment).
+ *
+ * Because there is exactly one instance of heap node corresponding to each entry in the heap,
+ * the collection is a reified set which equality is the absolute equality.
+ */
 public val <Element, Priority> MaximumHeap<Element, Priority>.nodes: KoneReifiedSet<HeapNode<Element, Priority>>
     get() = nodesView.toKoneReifiedSet(
         elementReification = Reification.defaultFor(),

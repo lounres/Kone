@@ -41,6 +41,7 @@ import dev.lounres.kone.relations.lt
  *
  * @usesMathJax
  */
+@OptIn(DelicateCollectionsInheritanceAPI::class)
 public class KoneBinaryGCMinimumHeap<Element, Priority> @PublishedApi internal constructor(
     internal val priorityOrder: Order<Priority>,
     @PublishedApi
